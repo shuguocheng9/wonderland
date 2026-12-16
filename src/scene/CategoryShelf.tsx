@@ -8,36 +8,42 @@ import { t } from '../scene-stage/ui-strings'
 import { createContactShadowTexture } from '../book3d/scene/textures'
 import type { LocaleCode } from '../scene-stage/locales'
 import { SHELF_CENTER } from '../flow/config'
+import { useAssetTexture } from '../book3d/asset-slots'
+import {
+  SHELF_BOOK_GAP,
+  SHELF_BOOK_H,
+  SHELF_BOOK_W,
+  useShelfArtLayout,
+  type ShelfArtLayout,
+} from './artLayout'
 
 /**
- * 分类书架（v7）。
+ * 分类书架（v8）。
  *
  * 设计约束：
- *   1. 任何时刻只显示“当前分类”的一座书架，书目、书名、封面、机械全部同源；
- *   2. 书架中央留出空白壁龛，摆 2–4 本独立的真实 3D 绘本（有厚度、书脊、硬封面、纸口）；
- *   3. 两侧翼的藏书只做装饰，没有热区，点它们不会选错书；
- *   4. 底部木架 + 接触阴影，书本是“立在板上”，不是飘着的卡片。
+ *   1. 环境墙不再是程序化木架：01-shelf.png 作为高清底图（DOM 层），
+ *      本组件只负责“壁龛里的东西”，像素级对齐见 artLayout.ts；
+ *   2. 壁龛中央摆 2–4 本真实 3D 绘本（有厚度、圆书脊、硬封面、纸口），
+ *      悬停前移 + 金色反光，只有被选中的那本会被抽出；
+ *   3. 底图里的背景藏书只是画面，没有任何热区；
+ *   4. 壁龛铭牌仍按当前分类动态绘制，和书架内容同源。
+ *   5. 万一底图加载失败，自动回落到 v7 的程序化书架，不会出现“书浮在虚空里”。
  */
 
 const SHELF_W = 6.8
 const SHELF_H = 4.9
 const SHELF_D = 0.62
 const NICHE_W = 5.05
-/** 中央壁龛的层板高度（书本底面）。 */
+/** 无底图时的程序化层板高度（书本底面）。 */
 const BOOK_BOARD_Y = 1.55
-const BOOK_H = 0.86
-const BOOK_W = 1.15
-const BOOK_T = 0.13
-const BOOK_GAP = 1.24
-/** 合拢书在《立体书》模型里从书脊向 +x 展开，槽位要把书心对准壁龛中心。 */
-const SPINE_TO_CENTER = 0.64
 
 const GOLD = '#c9a468'
 
 /** 书本封面：皮革底 + 金色压纹边框 + 动态书名 + 状态角标。 */
 function createBookCoverTexture(meta: BookMeta, locale: Locale) {
-  const W = 320
-  const H = 448
+  // 画布宽高比 = 封面几何宽高比（1.15 : 0.86），避免文字被横向拉伸
+  const W = 448
+  const H = 336
   const canvas = document.createElement('canvas')
   canvas.width = W
   canvas.height = H
@@ -69,7 +75,7 @@ function createBookCoverTexture(meta: BookMeta, locale: Locale) {
   // 中央大字（书口图案）
   ctx.globalAlpha = 0.16
   ctx.fillStyle = meta.cover.ink
-  ctx.font = '600 210px "Noto Serif SC", "Songti SC", serif'
+  ctx.font = '600 160px "Noto Serif SC", "Songti SC", serif'
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
   ctx.fillText(meta.cover.glyph, W / 2, H * 0.5)
@@ -80,29 +86,29 @@ function createBookCoverTexture(meta: BookMeta, locale: Locale) {
   ctx.fillStyle = meta.cover.ink
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
-  const size = title.length > 10 ? 24 : title.length > 7 ? 30 : 38
+  const size = title.length > 10 ? 19 : title.length > 7 ? 24 : 30
   ctx.font = `600 ${size}px "Noto Serif SC", "Songti SC", serif`
-  ctx.fillText(title, W / 2, H * 0.58, W - 80)
+  ctx.fillText(title, W / 2, H * 0.58, W - 96)
 
   // 出版社小字
   ctx.globalAlpha = 0.7
-  ctx.font = '500 13px "Noto Serif SC", serif'
+  ctx.font = '500 10px "Noto Serif SC", serif'
   ctx.fillText('WONDERLAND', W / 2, H * 0.72)
   ctx.globalAlpha = 1
 
   // 状态角标
   if (meta.status !== 'ready') {
     ctx.fillStyle = 'rgba(10,14,18,0.72)'
-    ctx.fillRect(0, H - 58, W, 58)
+    ctx.fillRect(0, H - 44, W, 44)
     ctx.fillStyle = GOLD
-    ctx.font = '600 20px "Noto Serif SC", serif'
-    ctx.fillText(t('inProduction', locale as LocaleCode), W / 2, H - 29)
+    ctx.font = '600 15px "Noto Serif SC", serif'
+    ctx.fillText(t('inProduction', locale as LocaleCode), W / 2, H - 22)
   } else if (meta.reviewLocked) {
     ctx.fillStyle = 'rgba(10,14,18,0.72)'
-    ctx.fillRect(0, H - 58, W, 58)
+    ctx.fillRect(0, H - 44, W, 44)
     ctx.fillStyle = '#9fe6d5'
-    ctx.font = '600 20px "Noto Serif SC", serif'
-    ctx.fillText(t('reviewLocked', locale as LocaleCode), W / 2, H - 29)
+    ctx.font = '600 15px "Noto Serif SC", serif'
+    ctx.fillText(t('reviewLocked', locale as LocaleCode), W / 2, H - 22)
   }
 
   const tex = new THREE.CanvasTexture(canvas)
@@ -117,6 +123,7 @@ interface ShelfBookProps {
   locale: Locale
   position: [number, number, number]
   lean: number
+  scale: number
   hovered: boolean
   hidden: boolean
   onHover: (bookId: string | null) => void
@@ -129,16 +136,23 @@ function ShelfBook({
   locale,
   position,
   lean,
+  scale,
   hovered,
   hidden,
   onHover,
   onSelect,
 }: ShelfBookProps) {
   const group = useRef<THREE.Group>(null)
+  const baseZ = useRef(position[2])
   const shadow = useMemo(() => createContactShadowTexture(), [])
   const coverTex = useMemo(() => createBookCoverTexture(meta, locale), [meta, locale])
   useEffect(() => () => coverTex.dispose(), [coverTex])
   useEffect(() => () => shadow.dispose(), [shadow])
+
+  useEffect(() => {
+    baseZ.current = position[2]
+    if (group.current) group.current.position.z = position[2]
+  }, [position])
 
   const coverMat = useMemo(
     () =>
@@ -158,7 +172,8 @@ function ShelfBook({
   useFrame((_state, delta) => {
     const node = group.current
     if (!node) return
-    const targetZ = hovered ? 0.14 : 0
+    // 悬停 = 在原有 z 上向前推出一点，而不是把 z 拉向 0（会把书推到镜头后面）
+    const targetZ = baseZ.current + (hovered ? 0.14 : 0)
     node.position.z += (targetZ - node.position.z) * Math.min(1, delta * 8)
     const targetLean = lean + (hovered ? -0.05 : 0)
     node.rotation.z += (targetLean - node.rotation.z) * Math.min(1, delta * 8)
@@ -173,6 +188,7 @@ function ShelfBook({
     <group
       ref={group}
       position={position}
+      scale={scale}
       name={`shelf-book-${meta.bookId}`}
       onPointerEnter={(event) => {
         event.stopPropagation()
@@ -194,12 +210,18 @@ function ShelfBook({
         <meshBasicMaterial map={shadow} transparent opacity={0.72} depthWrite={false} />
       </mesh>
 
+      {/* 壁龛背板方向的柔和落影：让书不是“贴”在底图上，而是站在壁龛里 */}
+      <mesh position={[-0.03, SHELF_BOOK_H * 0.5 - 0.02, -0.075]} scale={[1.18, 1.02, 1]}>
+        <planeGeometry args={[SHELF_BOOK_W, SHELF_BOOK_H]} />
+        <meshBasicMaterial map={shadow} transparent opacity={0.32} depthWrite={false} />
+      </mesh>
+
       {/* 书芯（纸张切边）：三面奶油白 */}
       <RoundedBox
-        args={[BOOK_W - 0.035, BOOK_H - 0.03, BOOK_T - 0.022]}
+        args={[SHELF_BOOK_W - 0.035, SHELF_BOOK_H - 0.03, 0.108]}
         radius={0.006}
         smoothness={2}
-        position={[0.008, BOOK_H / 2, 0]}
+        position={[0.008, SHELF_BOOK_H / 2, 0]}
         castShadow
         receiveShadow
       >
@@ -208,20 +230,20 @@ function ShelfBook({
 
       {/* 前封面（朝观众） */}
       <RoundedBox
-        args={[BOOK_W, BOOK_H, 0.02]}
+        args={[SHELF_BOOK_W, SHELF_BOOK_H, 0.02]}
         radius={0.008}
         smoothness={2}
-        position={[0, BOOK_H / 2, BOOK_T / 2 - 0.012]}
+        position={[0, SHELF_BOOK_H / 2, 0.053]}
         castShadow
         receiveShadow
         material={coverMat}
       />
       {/* 封底 */}
       <RoundedBox
-        args={[BOOK_W, BOOK_H, 0.016]}
+        args={[SHELF_BOOK_W, SHELF_BOOK_H, 0.016]}
         radius={0.007}
         smoothness={2}
-        position={[0, BOOK_H / 2, -BOOK_T / 2 + 0.01]}
+        position={[0, SHELF_BOOK_H / 2, -0.055]}
         castShadow
       >
         <meshStandardMaterial color={meta.cover.deep} roughness={0.7} metalness={0.04} />
@@ -229,25 +251,25 @@ function ShelfBook({
 
       {/* 书脊：圆润装订 + 三道烫金 */}
       <RoundedBox
-        args={[0.05, BOOK_H, BOOK_T]}
+        args={[0.05, SHELF_BOOK_H, 0.13]}
         radius={0.02}
         smoothness={3}
-        position={[-BOOK_W / 2 + 0.014, BOOK_H / 2, 0]}
+        position={[-SHELF_BOOK_W / 2 + 0.014, SHELF_BOOK_H / 2, 0]}
         castShadow
       >
         <meshStandardMaterial color={meta.cover.deep} roughness={0.58} metalness={0.05} />
       </RoundedBox>
       {[0.18, 0.5, 0.82].map((ratio) => (
-        <mesh key={ratio} position={[-BOOK_W / 2 + 0.014, BOOK_H * ratio, 0]}>
-          <boxGeometry args={[0.052, 0.012, BOOK_T + 0.002]} />
+        <mesh key={ratio} position={[-SHELF_BOOK_W / 2 + 0.014, SHELF_BOOK_H * ratio, 0]}>
+          <boxGeometry args={[0.052, 0.012, 0.132]} />
           <meshStandardMaterial color={GOLD} metalness={0.85} roughness={0.3} />
         </mesh>
       ))}
 
       {/* 悬停金色反光：薄薄一层高光片 */}
       {hovered ? (
-        <mesh position={[0, BOOK_H / 2, BOOK_T / 2 + 0.001]}>
-          <planeGeometry args={[BOOK_W - 0.02, BOOK_H - 0.02]} />
+        <mesh position={[0, SHELF_BOOK_H / 2, 0.064]}>
+          <planeGeometry args={[SHELF_BOOK_W - 0.02, SHELF_BOOK_H - 0.02]} />
           <meshBasicMaterial
             color="#ffe6b0"
             transparent
@@ -291,7 +313,7 @@ function createShelfLabelTexture(text: string) {
   return tex
 }
 
-/** 两侧装饰藏书：只有书脊，没有热区。 */
+/** 两侧装饰藏书：只有书脊，没有热区（仅程序化回落时使用）。 */
 function DecorRow({
   y,
   width,
@@ -349,33 +371,10 @@ function DecorRow({
   )
 }
 
-export function CategoryShelf({
-  categoryId,
-  locale,
-  selectedBookId,
-  onSelect,
-}: {
-  categoryId: string | null
-  locale: Locale
-  selectedBookId: string | null
-  onSelect: (meta: BookMeta) => void
-}) {
-  const [hoveredBookId, setHoveredBookId] = useState<string | null>(null)
-  const books = useMemo(() => getBooksByCategory(categoryId), [categoryId])
-
-  // 书本沿中央壁龛均匀排布；数量 2–4 本。
-  const gap = BOOK_GAP
-  const startX = -((books.length - 1) * gap) / 2
-
-  const [x, , z] = SHELF_CENTER
-  const frontZ = z + SHELF_D / 2
-  const category = getCategory(categoryId)
-  const labelText = category ? pickLocalized(category.title, locale) : ''
-  const labelTexture = useMemo(() => createShelfLabelTexture(labelText), [labelText])
-  useEffect(() => () => labelTexture.dispose(), [labelTexture])
-
+/** 无底图时回落的程序化书架（v7 结构，仅在 01-shelf 加载失败时出现）。 */
+function ProceduralShelfShell() {
   return (
-    <group position={[x, 0, z]} name="category-shelf" userData={{ categoryId }}>
+    <>
       {/* 背板：墨绿皮革 + 竖向木肋 */}
       <mesh position={[0, SHELF_H / 2 + 0.1, -SHELF_D / 2 + 0.03]} receiveShadow>
         <boxGeometry args={[SHELF_W - 0.18, SHELF_H, 0.06]} />
@@ -412,16 +411,8 @@ export function CategoryShelf({
       >
         <meshStandardMaterial color="#4a3020" roughness={0.6} />
       </RoundedBox>
-      <mesh position={[0, SHELF_H + 0.16, frontZ - 0.02]}>
-        <boxGeometry args={[SHELF_W + 0.22, 0.03, 0.03]} />
-        <meshStandardMaterial color={GOLD} metalness={0.8} roughness={0.32} />
-      </mesh>
-      <mesh position={[0, 0.06, frontZ - 0.02]} receiveShadow>
-        <boxGeometry args={[SHELF_W + 0.2, 0.12, SHELF_D]} />
-        <meshStandardMaterial color="#432b1c" roughness={0.72} />
-      </mesh>
 
-      {/* 层板：中央空白壁龛用一整块，两侧翼各三层 */}
+      {/* 层板 */}
       <mesh position={[0, BOOK_BOARD_Y, 0.02]} receiveShadow castShadow>
         <boxGeometry args={[NICHE_W + 0.12, 0.055, SHELF_D - 0.04]} />
         <meshStandardMaterial color="#6b4a30" roughness={0.72} />
@@ -432,13 +423,6 @@ export function CategoryShelf({
           <meshStandardMaterial color="#6b4a30" roughness={0.74} />
         </mesh>
       ))}
-
-      {/* 中央壁龛内的暖光背衬 */}
-      <mesh position={[0, BOOK_BOARD_Y + 0.95, -SHELF_D / 2 + 0.1]}>
-        <planeGeometry args={[NICHE_W - 0.06, 1.9]} />
-        <meshBasicMaterial color="#0f1d18" transparent opacity={0.55} depthWrite={false} />
-      </mesh>
-      <pointLight position={[0, BOOK_BOARD_Y + 0.9, 0.35]} intensity={2.6} distance={2.6} decay={2} color="#ffe3b4" />
 
       {/* 两侧装饰书（无热区） */}
       {[
@@ -451,24 +435,79 @@ export function CategoryShelf({
       ].map((row) => (
         <DecorRow key={`${row.x}-${row.y}`} {...row} />
       ))}
+    </>
+  )
+}
+
+export function CategoryShelf({
+  categoryId,
+  locale,
+  selectedBookId,
+  onSelect,
+}: {
+  categoryId: string | null
+  locale: Locale
+  selectedBookId: string | null
+  onSelect: (meta: BookMeta) => void
+}) {
+  const [hoveredBookId, setHoveredBookId] = useState<string | null>(null)
+  const books = useMemo(() => getBooksByCategory(categoryId), [categoryId])
+  const shelfArt = useAssetTexture('bookshelf')
+  const layout = useShelfArtLayout(books.length)
+
+  const category = getCategory(categoryId)
+  const labelText = category ? pickLocalized(category.title, locale) : ''
+  const labelTexture = useMemo(() => createShelfLabelTexture(labelText), [labelText])
+  useEffect(() => () => labelTexture.dispose(), [labelTexture])
+
+  const artReady = Boolean(shelfArt)
+  const [x, , z] = SHELF_CENTER
+  const originX = artReady ? 0 : x
+  const originZ = artReady ? 0 : z
+
+  return (
+    <group
+      position={[originX, 0, originZ]}
+      name="category-shelf"
+      userData={{ categoryId, artBacked: artReady }}
+    >
+      {artReady ? null : <ProceduralShelfShell />}
 
       {/* 中央壁龛：2–4 本真实 3D 绘本 */}
-      {books.map((book, index) => (
-        <ShelfBook
-          key={book.bookId}
-          meta={book}
-          locale={locale}
-          position={[startX + index * gap, BOOK_BOARD_Y + 0.028, 0.05]}
-          lean={index === 0 ? 0.03 : index === books.length - 1 ? -0.03 : 0}
-          hovered={hoveredBookId === book.bookId}
-          hidden={selectedBookId === book.bookId}
-          onHover={setHoveredBookId}
-          onSelect={onSelect}
-        />
-      ))}
+      {books.map((book, index) => {
+        const localX = (index - (books.length - 1) / 2) * SHELF_BOOK_GAP
+        const position: [number, number, number] = artReady
+          ? [layout.centerX + localX * layout.scale, layout.boardY + 0.003, layout.bookZ]
+          : [localX, BOOK_BOARD_Y + 0.028, 0.05]
+        return (
+          <ShelfBook
+            key={book.bookId}
+            meta={book}
+            locale={locale}
+            position={position}
+            lean={index === 0 ? 0.03 : index === books.length - 1 ? -0.03 : 0}
+            scale={artReady ? layout.scale : 1}
+            hovered={hoveredBookId === book.bookId}
+            hidden={selectedBookId === book.bookId}
+            onHover={setHoveredBookId}
+            onSelect={onSelect}
+          />
+        )
+      })}
 
-      {/* 壁龛顶部小铭牌：只写当前分类，和书架内容同源 */}
-      <mesh position={[0, BOOK_BOARD_Y + 1.72, -SHELF_D / 2 + 0.1]}>
+      {/* 壁龛铭牌：只写当前分类，和书架内容同源 */}
+      <mesh
+        position={
+          artReady
+            ? [
+                layout.centerX,
+                layout.boardY + SHELF_BOOK_H * layout.scale + 0.3 * layout.scale,
+                layout.bookZ - 0.06,
+              ]
+            : [0, BOOK_BOARD_Y + 1.72, -SHELF_D / 2 + 0.1]
+        }
+        scale={artReady ? layout.scale : 1}
+      >
         <planeGeometry args={[1.7, 0.34]} />
         <meshStandardMaterial map={labelTexture} metalness={0.45} roughness={0.42} />
       </mesh>
@@ -476,15 +515,20 @@ export function CategoryShelf({
   )
 }
 
-/**
- * 某本书在书架中央空区的世界位姿（抽书起点）。
- * BookRig 用它作为转场第一段的起点，保证“书从架上来”没有瞬移。
- */
-export function getShelfSlot(categoryId: string | null, bookId: string | null): [number, number, number] {
+/** 无底图时的书本位姿（仅回落渲染使用）。 */
+export function getFallbackShelfSlot(
+  categoryId: string | null,
+  bookId: string | null,
+): [number, number, number] {
   const books = getBooksByCategory(categoryId)
   const index = Math.max(0, books.findIndex((book) => book.bookId === bookId))
-  const x = (index - (books.length - 1) / 2) * BOOK_GAP
-  return [x - SPINE_TO_CENTER, BOOK_BOARD_Y + 0.03, SHELF_CENTER[2] + SHELF_D / 2]
+  const bookX = (index - (books.length - 1) / 2) * SHELF_BOOK_GAP
+  return [
+    SHELF_CENTER[0] + bookX - 0.64,
+    BOOK_BOARD_Y + 0.03,
+    SHELF_CENTER[2] + SHELF_D / 2,
+  ]
 }
 
-export const SHELF_BOOK_SIZE = { width: BOOK_W, height: BOOK_H, thickness: BOOK_T }
+export const SHELF_BOOK_SIZE = { width: SHELF_BOOK_W, height: SHELF_BOOK_H, thickness: 0.13 }
+export type { ShelfArtLayout }

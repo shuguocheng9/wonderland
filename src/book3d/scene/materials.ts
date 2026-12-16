@@ -396,8 +396,11 @@ export interface GoldFoilTextures {
 
 const goldCache = new Map<string, GoldFoilTextures>()
 
-export function createGoldFoilTextures(data: Book3DData): GoldFoilTextures {
-  const key = `${data.title}|${data.subtitle ?? ''}|${data.author ?? ''}`
+export function createGoldFoilTextures(
+  data: Book3DData,
+  { withArtFrame = true }: { withArtFrame?: boolean } = {},
+): GoldFoilTextures {
+  const key = `${data.title}|${data.subtitle ?? ''}|${data.author ?? ''}|${withArtFrame ? 'frame' : 'plain'}`
   const cached = goldCache.get(key)
   if (cached) return cached
   const W = 1024
@@ -440,32 +443,34 @@ export function createGoldFoilTextures(data: Book3DData): GoldFoilTextures {
     drawSparkle(ctx, W / 2 + dir * 146, 88, 6)
   }
 
-  // 3:4 封面插画槽的烫金画框（画面本身由独立贴图槽提供，缺图时用程序化占位）
-  // 画框内不画任何文字/图案，书名列在画框下方，由同一张动态 Canvas 绘制。
-  ctx.lineWidth = 2.4
-  roundRect(ctx, 368, 108, 288, 400, 6)
-  ctx.stroke()
-  ctx.lineWidth = 1
-  roundRect(ctx, 376, 116, 272, 384, 4)
-  ctx.stroke()
-  // 四角小装饰
-  for (const [x, y, sx, sy] of [
-    [376, 116, 1, 1],
-    [648, 116, -1, 1],
-    [376, 508, 1, -1],
-    [648, 508, -1, -1],
-  ] as const) {
-    ctx.save()
-    ctx.translate(x, y)
-    ctx.scale(sx, sy)
-    ctx.lineWidth = 1.6
-    ctx.beginPath()
-    ctx.moveTo(0, 26)
-    ctx.lineTo(0, 0)
-    ctx.lineTo(26, 0)
+  // 3:4 封面插画槽的烫金画框：仅在「没有官方封面底图」时绘制。
+  // 官方 03-cover 自带金框与纹样，再叠一层会变成双框，故由调用方关闭。
+  if (withArtFrame) {
+    ctx.lineWidth = 2.4
+    roundRect(ctx, 368, 108, 288, 400, 6)
     ctx.stroke()
-    drawSparkle(ctx, 12, 12, 4)
-    ctx.restore()
+    ctx.lineWidth = 1
+    roundRect(ctx, 376, 116, 272, 384, 4)
+    ctx.stroke()
+    // 四角小装饰
+    for (const [x, y, sx, sy] of [
+      [376, 116, 1, 1],
+      [648, 116, -1, 1],
+      [376, 508, 1, -1],
+      [648, 508, -1, -1],
+    ] as const) {
+      ctx.save()
+      ctx.translate(x, y)
+      ctx.scale(sx, sy)
+      ctx.lineWidth = 1.6
+      ctx.beginPath()
+      ctx.moveTo(0, 26)
+      ctx.lineTo(0, 0)
+      ctx.lineTo(26, 0)
+      ctx.stroke()
+      drawSparkle(ctx, 12, 12, 4)
+      ctx.restore()
+    }
   }
 
   // 主标题（书名永远动态绘制，不写死在插画贴图里）

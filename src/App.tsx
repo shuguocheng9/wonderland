@@ -13,6 +13,7 @@ import { probeWebGL2 } from './engine/shared/webgl'
 import { getQualitySettings } from './engine/shared/quality'
 import { INTRO_POSE } from './flow/config'
 import { UnifiedScene } from './scene/UnifiedScene'
+import { ArtBackdrop } from './scene/ArtBackdrop'
 import { SceneStage } from './scene-stage/SceneStage'
 import { isMuted, playPageTurn, setMuted, startAmbience, subscribeMuted } from './scene-stage/ambience'
 import { canTurn, useFlowStore } from './flow/flow-store'
@@ -66,6 +67,7 @@ export default function App() {
   const bookId = useFlowStore((state) => state.bookId)
   const bookPage = useFlowStore((state) => state.bookPage)
   const committedPage = useFlowStore((state) => state.committedPage)
+  const readingEnv = useFlowStore((state) => state.readingEnv)
   const toast = useFlowStore((state) => state.toast)
   const lastInteraction = useFlowStore((state) => state.lastInteraction)
   const locale = useLocaleStore((state) => state.locale)
@@ -222,22 +224,25 @@ export default function App() {
       data-book-id={bookId ?? ''}
     >
       <div className="scene-layer">
-        {showFallback ? (
-          <Fallback reason={contextLost ? 'WebGL 上下文丢失' : (probe.reason ?? 'WebGL 2.0 不可用')} />
-        ) : (
-          <SceneErrorBoundary fallback={<Fallback reason="场景初始化失败，已停止渲染" />}>
-            <SceneCanvas
-              key={qualityTier}
-              quality={quality}
-              initialCamera={{ position: [...INTRO_POSE.position], fov: INTRO_POSE.fov }}
-              frameloop={phase === 'LIBRARY' ? 'demand' : 'always'}
-              onContextLost={() => setContextLost(true)}
-              onReady={() => setSceneReady(true)}
-            >
-              <UnifiedScene qualityTier={qualityTier} />
-            </SceneCanvas>
-          </SceneErrorBoundary>
-        )}
+        {!showFallback ? <ArtBackdrop phase={phase} readingEnv={readingEnv} /> : null}
+        <div className="canvas-layer">
+          {showFallback ? (
+            <Fallback reason={contextLost ? 'WebGL 上下文丢失' : (probe.reason ?? 'WebGL 2.0 不可用')} />
+          ) : (
+            <SceneErrorBoundary fallback={<Fallback reason="场景初始化失败，已停止渲染" />}>
+              <SceneCanvas
+                key={qualityTier}
+                quality={quality}
+                initialCamera={{ position: [...INTRO_POSE.position], fov: INTRO_POSE.fov }}
+                frameloop={phase === 'LIBRARY' ? 'demand' : 'always'}
+                onContextLost={() => setContextLost(true)}
+                onReady={() => setSceneReady(true)}
+              >
+                <UnifiedScene qualityTier={qualityTier} />
+              </SceneCanvas>
+            </SceneErrorBoundary>
+          )}
+        </div>
       </div>
 
       {!showFallback ? <SceneStage sceneReady={sceneReady} /> : null}

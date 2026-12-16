@@ -1,28 +1,25 @@
 import { useEffect, useState } from 'react'
 import * as THREE from 'three'
+import { COVER_ART, DESK_ART, SHELF_ART } from '../content/art-assets'
 
 /**
- * v5 预留资产槽位（本轮无美术参考图，全部留空 → 程序化占位）。
+ * 美术资产槽位（v8：四张官方图已真实到位）。
  *
- * 替换方式（不改组件、不硬编码路径）：
- *   1) 把图片放进 `public/assets/v5/…`；
- *   2) 只改本文件的 URL 常量；
- *   3) 缺图 / 404 / 解码失败时自动回落到占位渲染，不抛错。
+ *   - coverArt    03-cover.png 3:4 墨绿皮革烫金封面 → 封面基础颜色贴图；
+ *                 书名/作者仍由 CanvasTexture 动态绘制，禁止写进图里。
+ *   - readingDesk 02-desk.png 阅读桌环境底图 → 阅读态 DOM 底图 + 3D 阴影接收平面；
+ *   - bookshelf   01-shelf.png 分类书架高清背景 → 分类页 DOM 底图 + 壁龛像素对齐。
  *
- * 也可以在运行时（验收/预览）注入：
- *   window.__wonderlandAssetSlots = { coverArt: '/assets/v5/cover.png' }
- *
- * 槽位约定：
- *   - coverArt   3:4 竖版封面插画；书名/作者由 CanvasTexture 动态绘制，禁止写进图里。
- *   - readingDesk 阅读桌环境底图（桌面材质）；缺图时用程序化木纹/亚麻桌面。
- *   - bookshelf  书架环境底图（分类书架背景）；缺图时沿用既有 3D 图书馆。
+ * 路径统一走 `import.meta.env.BASE_URL`（GitHub Pages 的 `/wonderland/` 前缀），
+ * 任何槽位缺图 / 404 / 解码失败都会自动回落到程序化材质，不抛错。
+ * 运行时仍可覆盖（验收用）：window.__wonderlandAssetSlots = { coverArt: '...' }
  */
 export type AssetSlotKey = 'coverArt' | 'readingDesk' | 'bookshelf'
 
 export const BOOK_ASSET_SLOTS: Record<AssetSlotKey, string> = {
-  coverArt: '',
-  readingDesk: '',
-  bookshelf: '',
+  coverArt: COVER_ART.src,
+  readingDesk: DESK_ART.src,
+  bookshelf: SHELF_ART.src,
 }
 
 export function getAssetSlotUrl(key: AssetSlotKey): string {

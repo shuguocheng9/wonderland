@@ -39,6 +39,8 @@ export interface FramingResult {
 }
 
 const DEG = Math.PI / 180
+/** 书本体（不含立体纸艺）的厚度上限：用于量“书本占宽”，避免把纸艺外挑算进书宽。 */
+const BOOK_SKIN = 0.07
 
 function contentCorners(spec: FramingSpec) {
   const s = spec.stageScale
@@ -48,6 +50,20 @@ function contentCorners(spec: FramingSpec) {
   const corners: THREE.Vector3[] = []
   for (const x of [-hx, hx]) {
     for (const y of [0, top]) {
+      for (const z of [-hz, hz]) corners.push(new THREE.Vector3(x, y, z))
+    }
+  }
+  return corners
+}
+
+/** 仅书本（跨页 + 封面厚度）的包围盒角点：占宽比以它为准。 */
+function bookCorners(spec: FramingSpec) {
+  const s = spec.stageScale
+  const hx = PAGE_W * s
+  const hz = (PAGE_H / 2) * s
+  const corners: THREE.Vector3[] = []
+  for (const x of [-hx, hx]) {
+    for (const y of [0, BOOK_SKIN * s]) {
       for (const z of [-hz, hz]) corners.push(new THREE.Vector3(x, y, z))
     }
   }
@@ -100,39 +116,42 @@ function projectCorners(
 }
 
 export function solveReadingFraming(aspect: number, spec: FramingSpec): FramingResult {
-  const corners = contentCorners(spec)
+  const content = contentCorners(spec)
+  const book = bookCorners(spec)
   const tanV = Math.tan((spec.fov * DEG) / 2)
   const tanH = tanV * Math.max(0.2, aspect)
-  const halfW = PAGE_W * spec.stageScale * 1.01
-  // 先按目标占宽比估算距离
+  const halfW = PAGE_W * spec.stageScale
+  // 按目标占宽比估算初始距离（halfW 是跨页的半宽，NDC 半幅 = 1）
   let distance = halfW / (Math.max(0.2, spec.widthRatio) * tanH)
   const { up } = basis(spec.elevationDeg)
+  const cosElev = Math.cos(spec.elevationDeg * DEG)
   let pan = 0
   let projection: Projection = {
     ndc: { minX: 0, maxX: 0, minY: 0, maxY: 0 },
     centerY: 0.5,
   }
-  for (let i = 0; i < 8; i += 1) {
+  for (let i = 0; i < 14; i += 1) {
     const e = spec.elevationDeg * DEG
     // 机位：目标点上方 elevation 角，正前方；pan 沿相机上轴平移
     const base = new THREE.Vector3(0, 0.03 + Math.sin(e) * distance, Math.cos(e) * distance)
     const cameraLocal = base.add(up.clone().multiplyScalar(pan))
-    projection = projectCorners(corners, cameraLocal, spec.centerY, spec, aspect)
-    const { ndc } = projection
-    const overX = Math.max(Math.abs(ndc.minX), Math.abs(ndc.maxX)) / spec.safeNdc
-    const overY = Math.max(Math.abs(ndc.minY), Math.abs(ndc.maxY)) / spec.safeNdc
-    const over = Math.max(overX, overY)
-    if (over > 1.001) {
-      distance *= over
+
+    // ① 书本占宽：以书本体（不含纸艺外挑）的投影宽度收敛到目标值
+    const bookProjection = projectCorners(book, cameraLocal, spec.centerY, spec, aspect)
+    const widths = (bookProjection.ndc.maxX - bookProjection.ndc.minX) / 2
+    if (Number.isFinite(widths) && Math.abs(widths - spec.widthRatio) > 0.004) {
+      distance *= Math.min(1.25, Math.max(0.8, widths / spec.widthRatio))
       continue
     }
-    // 纵向取景：把包围盒中心挪到 centerY
+
+    // ② 纵向取景：把「书 + 纸艺」包围盒中心挪到 centerY
+    projection = projectCorners(content, cameraLocal, spec.centerY, spec, aspect)
+    const { ndc } = projection
     const mid = (ndc.minY + ndc.maxY) / 2
-    const desired = (1 - spec.centerY * 2) * 1 // NDC 中心
+    const desired = 1 - spec.centerY * 2
     const delta = mid - desired
     if (Math.abs(delta) > 0.004) {
-      const depth = distance
-      pan += (delta * depth * tanV) / Math.cos(spec.elevationDeg * DEG)
+      pan += (delta * distance * tanV) / cosElev
       continue
     }
     break
@@ -142,6 +161,7 @@ export function solveReadingFraming(aspect: number, spec: FramingSpec): FramingR
     up.clone().multiplyScalar(pan),
   )
   const targetLocal = new THREE.Vector3(0, 0.03, 0).add(up.clone().multiplyScalar(pan))
+  const finalBook = projectCorners(book, cameraLocal, spec.centerY, spec, aspect)
   return {
     pose: {
       position: [cameraLocal.x, cameraLocal.y, cameraLocal.z],
@@ -149,7 +169,7 @@ export function solveReadingFraming(aspect: number, spec: FramingSpec): FramingR
       fov: spec.fov,
     },
     distance,
-    measuredWidthRatio: (projection.ndc.maxX - projection.ndc.minX) / 2,
+    measuredWidthRatio: (finalBook.ndc.maxX - finalBook.ndc.minX) / 2,
     ndc: projection.ndc,
   }
 }

@@ -1,9 +1,12 @@
-import { useEffect, useLayoutEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import { Book } from '../book3d/scene/Book'
 import type { Scene3DHotspot } from '../book3d/types'
-import { getShelfSlot } from './CategoryShelf'
+import { getFallbackShelfSlot } from './CategoryShelf'
+import { shelfSlotFor, useShelfArtLayout } from './artLayout'
+import { useAssetTexture } from '../book3d/asset-slots'
+import { getBooksByCategory } from '../content/catalog'
 import {
   BOOK_CLOSEUP_POSITION,
   BOOK_SLOT_ROTATION,
@@ -81,6 +84,17 @@ export function BookRig({
   const setReadingEnv = useFlowStore((state) => state.setReadingEnv)
   const bookData = getBook3DData(bookId)
 
+  // 与 CategoryShelf 完全同源的书架槽位：01-shelf 底图壁龛 + 视口反解。
+  const shelfArt = useAssetTexture('bookshelf')
+  const categoryBooks = useMemo(() => getBooksByCategory(categoryId), [categoryId])
+  const shelfLayout = useShelfArtLayout(categoryBooks.length)
+  const shelfSlot = (id: string | null): [number, number, number] => {
+    if (!shelfArt) return getFallbackShelfSlot(categoryId, id)
+    const index = Math.max(0, categoryBooks.findIndex((book) => book.bookId === id))
+    return shelfSlotFor(shelfLayout, index, categoryBooks.length)
+  }
+  const slotScale = shelfArt ? shelfLayout.scale : 1
+
   const startedAt = useRef<number | null>(null)
   const swapped = useRef(false)
   const placeSettled = useRef(false)
@@ -93,10 +107,10 @@ export function BookRig({
     const group = groupRef.current
     if (!group) return
     if (phase !== 'BOOK_SELECTED') return
-    const slot = getShelfSlot(categoryId, bookId)
+    const slot = shelfSlot(bookId)
     group.position.set(...slot)
     group.rotation.set(...BOOK_SLOT_ROTATION)
-    group.scale.setScalar(1)
+    group.scale.setScalar(slotScale)
     startedAt.current = performance.now()
     swapped.current = false
     placeSettled.current = false
@@ -135,7 +149,7 @@ export function BookRig({
     if (phase === 'BOOK_SELECTED' && startedAt.current !== null) {
       const frozen = readFreezeBook()
       const t = frozen ?? (now - startedAt.current) / 1000
-      const slot = getShelfSlot(categoryId, bookId)
+      const slot = shelfSlot(bookId)
       const p0 = new THREE.Vector3(...slot)
       const p1 = p0.clone().add(new THREE.Vector3(0, 0.1, 0.72))
       const p2 = new THREE.Vector3(
@@ -149,7 +163,8 @@ export function BookRig({
         const k = easeOutCubic(clamp01(t / T_PULL))
         group.position.lerpVectors(p0, p1, k)
         group.rotation.set(lerp(0.015, -0.1, k), lerp(0, -0.22, k), 0)
-        group.scale.setScalar(1)
+        // 从与架上实体书等大的缩放开始抽出，避免抽出瞬间跳大
+        group.scale.setScalar(lerp(slotScale, 1, k))
       } else if (t < T_FACE) {
         const k = easeInOutCubic(clamp01((t - T_PULL) / (T_FACE - T_PULL)))
         group.position.lerpVectors(p1, p2, k)
@@ -186,7 +201,7 @@ export function BookRig({
       }
     } else if (phase === 'BOOK_CLOSING' && returnStart.current !== null) {
       const k = easeInOutCubic(clamp01((now - returnStart.current) / 1100))
-      const slot = getShelfSlot(categoryId, bookId)
+      const slot = shelfSlot(bookId)
       const target = new THREE.Vector3(...slot)
       group.position.lerpVectors(fromPose.current.position, target, k)
       group.rotation.set(
@@ -194,7 +209,7 @@ export function BookRig({
         lerp(fromPose.current.rotation.y, BOOK_SLOT_ROTATION[1], k),
         lerp(fromPose.current.rotation.z, BOOK_SLOT_ROTATION[2], k),
       )
-      group.scale.setScalar(lerp(fromPose.current.scale, 1, k))
+      group.scale.setScalar(lerp(fromPose.current.scale, slotScale, k))
       if (k >= 1) {
         returnStart.current = null
         useFlowStore.getState().finishClose()

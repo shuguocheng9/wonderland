@@ -55,6 +55,82 @@ button {
   inset: 0;
 }
 
+/* ---------- 官方美术底图（在 WebGL 画布之下） ---------- */
+
+.art-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #0a0d0b;
+}
+
+.art-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 460ms ease;
+}
+
+.art-layer.is-on {
+  opacity: 1;
+}
+
+.art-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* 分类书架：铺满视口，壁龛居中（与 CategoryShelf 的 cover 适配一致） */
+.art-img--cover {
+  object-fit: cover;
+  object-position: center center;
+}
+
+/* 竖屏：底图整体上移 17%，让壁龛避开底部抽屉面板；
+   该数值与 src/content/art-assets.ts 的 PORTRAIT_SHELF_LIFT 必须一致 */
+@media (max-aspect-ratio: 85/100) {
+  .art-img--cover {
+    transform: translateY(-17%);
+  }
+}
+
+/* 阅读桌：柔焦铺满 + contain 主图，保证桌面/台灯/建筑不被裁切 */
+.art-img--desk-fill {
+  object-fit: cover;
+  filter: blur(26px) brightness(0.42) saturate(0.9);
+  transform: scale(1.08);
+}
+
+.art-img--desk-main {
+  object-fit: contain;
+  object-position: center center;
+}
+
+/* 竖屏无法在 16:9 的原图里同时保住桌面与台灯：改为铺满，
+   焦点压到桌面与书的位置，避免出现细长的一条“图片带” */
+@media (max-aspect-ratio: 85/100) {
+  .art-img--desk-main {
+    object-fit: cover;
+    object-position: center 46%;
+  }
+
+  .art-img--desk-fill {
+    opacity: 0;
+  }
+}
+
+.canvas-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
 .scene-layer::after {
   content: '';
   position: absolute;

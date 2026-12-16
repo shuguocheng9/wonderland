@@ -48,7 +48,8 @@ export function SceneCanvas({
       frameloop={frameloop}
       gl={{
         antialias: quality.antialias,
-        alpha: false,
+        // 阅读/分类环境由官方美术底图（DOM）承担，画布必须透明才能叠在图片之上。
+        alpha: true,
         powerPreference: 'high-performance',
         stencil: false,
         depth: true,
@@ -73,7 +74,9 @@ export function SceneCanvas({
         if (quality.shadows) {
           gl.shadowMap.type = THREE.PCFSoftShadowMap
         }
-        scene.background = new THREE.Color('#070b16')
+        // 透明画布：不设 scene.background，环境由 DOM 美术底图提供。
+        scene.background = null
+        gl.setClearColor(0x000000, 0)
         setCreated(true)
         requestAnimationFrame(() => onReady?.())
       }}

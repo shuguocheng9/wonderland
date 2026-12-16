@@ -9,7 +9,6 @@ import { getPopupFoldMs, getPopupUnfoldMs, PopUpScene } from './PopUpScene'
 import type { Phase } from '../../flow/flow-store'
 import {
   createContactShadowTexture,
-  createCoverArtPlaceholder,
   createInsideCoverTexture,
   createLeftPageTexture,
   createTableTexture,
@@ -21,6 +20,7 @@ import {
   useOptionalTexture,
 } from './materials'
 import { useAssetTexture } from '../asset-slots'
+import { createArtCoverTexture } from './artCover'
 import type { QualityTier } from '../../engine/contracts'
 import {
   BlockShadow,
@@ -228,10 +228,13 @@ export function Book({
     visual.slots.coverRoughness,
     THREE.NoColorSpace,
   )
-  // 封面 3:4 插画槽：缺图时使用程序化占位画面；书名始终由动态烫金文字层叠加
+  // 封面 3:4 官方美术（03-cover）→ 封面基础颜色贴图：皮革底色 + 烫金纹样，
+  // 书名仍由动态烫金文字层叠加（不得写死在贴图里）。
   const slotCoverArt = useAssetTexture('coverArt')
-  const coverArtFallback = useMemo(() => createCoverArtPlaceholder(), [])
-  useEffect(() => () => coverArtFallback.dispose(), [coverArtFallback])
+  const artCoverMap = useMemo(
+    () => (slotCoverArt?.image ? createArtCoverTexture(slotCoverArt.image as CanvasImageSource) : null),
+    [slotCoverArt],
+  )
 
   const closedCoverY = PAGE_BASE_Y + n * SHEET_T + COVER_T / 2 + BLOCK_GAP
   const openCoverY = COVER_T / 2
@@ -253,9 +256,10 @@ export function Book({
     insideFront.wrapS = THREE.RepeatWrapping
     insideFront.repeat.x = -1
     insideFront.offset.x = 1
-    const gold = createGoldFoilTextures(bookData)
+    // 官方封面已自带金框与纹样，此时不再叠 3:4 画框，避免双框
+    const gold = createGoldFoilTextures(bookData, { withArtFrame: !artCoverMap })
     return { insideFront, insideBack, gold }
-  }, [bookData])
+  }, [bookData, artCoverMap])
 
   useEffect(() => {
     return () => {
@@ -332,11 +336,25 @@ export function Book({
       map: coverTextures.insideBack,
       color: '#f0e5cc',
     })
-    const coverArt = new THREE.MeshBasicMaterial({
-      map: slotCoverArt ?? coverArtFallback,
-      toneMapped: false,
-    })
-    return { leather, gold, goldSolid, insideFront, insideBack, coverArt }
+    // 封面基础颜色贴图（来自 03-cover）：皮革法线/凹凸/粗糙仍复用同一套皮革材质
+    const coverBase = artCoverMap
+      ? new THREE.MeshPhysicalMaterial({
+          map: artCoverMap,
+          normalMap: leatherMaps.normalMap,
+          bumpMap: leatherMaps.bumpMap,
+          roughnessMap: leatherMaps.roughnessMap,
+          color: '#ffffff',
+          roughness: visual.leather.roughness - 0.06,
+          metalness: 0.02,
+          clearcoat: 0.4,
+          clearcoatRoughness: 0.48,
+          normalScale: new THREE.Vector2(visual.leather.normalScale * 0.7, visual.leather.normalScale * 0.7),
+          bumpScale: visual.leather.bumpScale * 0.8,
+          envMap: coverEnv ?? undefined,
+          envMapIntensity: 0.85,
+        })
+      : null
+    return { leather, gold, goldSolid, insideFront, insideBack, coverBase }
   }, [
     coverTextures,
     coverEnv,
@@ -345,8 +363,7 @@ export function Book({
     slotCoverNormal,
     slotCoverBump,
     slotCoverRoughness,
-    slotCoverArt,
-    coverArtFallback,
+    artCoverMap,
     visual,
   ])
 
@@ -357,7 +374,7 @@ export function Book({
       coverMaterials.goldSolid.dispose()
       coverMaterials.insideFront.dispose()
       coverMaterials.insideBack.dispose()
-      coverMaterials.coverArt.dispose()
+      coverMaterials.coverBase?.dispose()
     }
   }, [coverMaterials])
 
@@ -707,15 +724,17 @@ export function Book({
           onClick={handleCoverClick}
         />
 
-        {/* 封面 3:4 插画槽（缺图时显示程序化占位画面） */}
-        <mesh
-          position={[PAGE_W / 2, COVER_T / 2 + 0.0016, -0.091]}
-          rotation={[-Math.PI / 2, 0, 0]}
-          material={coverMaterials.coverArt}
-          onClick={handleCoverClick}
-        >
-          <planeGeometry args={[0.36, 0.48]} />
-        </mesh>
+        {/* 封面基础颜色贴图：03-cover 的皮革 + 烫金星纹（书名不在此贴图内） */}
+        {coverMaterials.coverBase ? (
+          <mesh
+            position={[PAGE_W / 2, COVER_T / 2 + 0.0016, 0]}
+            rotation={[-Math.PI / 2, 0, 0]}
+            material={coverMaterials.coverBase}
+            onClick={handleCoverClick}
+          >
+            <planeGeometry args={[PAGE_W - 0.016, PAGE_H - 0.016]} />
+          </mesh>
+        ) : null}
 
         {/* 金色烫印：书名/边框/花饰（书名由 CanvasTexture 动态绘制） */}
         <mesh

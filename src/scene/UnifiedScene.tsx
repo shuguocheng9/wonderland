@@ -12,7 +12,7 @@ import { CategoryShelf } from './CategoryShelf'
 import { BookRig } from './BookRig'
 import { CameraRig } from './CameraRig'
 import { FlowDirector } from './FlowDirector'
-import { ReadingDesk, ShelfBackdrop } from './EnvironmentSlots'
+import { ReadingDesk } from './EnvironmentSlots'
 import { ReadingRoom } from './ReadingRoom'
 import { PORTRAIT_BOOK_SCALE } from '../flow/config'
 import { getHotspotChips, getSheetCount } from '../flow/bookData'
@@ -122,8 +122,9 @@ export function UnifiedScene({ qualityTier }: { qualityTier: QualityTier }) {
       return null
     }
     ;(window as unknown as { __probeHotspot?: typeof probe }).__probeHotspot = probe
+    // QA 探针：只读场景引用，用于统计 drawcall / 书本屏幕占比，不参与渲染逻辑
+    ;(window as unknown as { __wonderlandScene?: THREE.Scene }).__wonderlandScene = threeScene
   }, [gl, camera, threeScene])
-
   const handleSelect = (meta: BookMeta) => {
     ;(window as unknown as { __lastUiAction?: unknown }).__lastUiAction = {
       action: `book:${meta.bookId}`,
@@ -240,13 +241,18 @@ export function UnifiedScene({ qualityTier }: { qualityTier: QualityTier }) {
     <>
       <PerfSampler />
 
-      {/* 图书馆只在大厅/分类机位存在；进入阅读后完全卸载，避免巨架背景 */}
+      {/* 图书馆几何只在大厅机位存在：分类页已换成 01-shelf 官方底图（DOM），
+          进入阅读后连灯带几何一起卸载，避免巨架背景压在新底图上 */}
       {!readingEnv ? (
         <>
           <fog attach="fog" args={['#251d14', 22, 60]} />
           <LibraryLighting quality={settings} />
-          <LibraryRoom quality={settings} />
-          <DustMotes reducedMotion={false} count={Math.round(settings.dustCount * 0.5)} />
+          {phase === 'LIBRARY' ? (
+            <>
+              <LibraryRoom quality={settings} />
+              <DustMotes reducedMotion={false} count={Math.round(settings.dustCount * 0.5)} />
+            </>
+          ) : null}
         </>
       ) : null}
 
@@ -260,8 +266,6 @@ export function UnifiedScene({ qualityTier }: { qualityTier: QualityTier }) {
           onSelect={handleSelect}
         />
       ) : null}
-
-      {phase === 'CATEGORY' ? <ShelfBackdrop visible /> : null}
 
       {inBookFlow ? (
         <BookRig
