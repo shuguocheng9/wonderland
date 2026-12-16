@@ -35,7 +35,6 @@ import vineMidUrl from '../assets/scene/interior-vine-mid-crop.webp'
 import vineRightUrl from '../assets/scene/interior-vine-right-crop.webp'
 import fogCoolUrl from '../assets/scene/fog-cool.webp'
 import fogWarmUrl from '../assets/scene/fog-warm.webp'
-import { COVER_ART, DESK_ART, SHELF_ART } from '../content/art-assets'
 
 const ASSETS = [
   exteriorUrl,
@@ -52,10 +51,6 @@ const ASSETS = [
   vineRightUrl,
   fogCoolUrl,
   fogWarmUrl,
-  // 官方美术底图：进分类页/阅读页之前就下载完，避免底图晚到造成跳变
-  SHELF_ART.src,
-  DESK_ART.src,
-  COVER_ART.src,
 ]
 
 let assetsPromise: Promise<void> | null = null
