@@ -1,0 +1,2667 @@
+{
+  "schemaVersion": "1.0.0",
+  "bookId": "fruit-number-adventure",
+  "title": {
+    "zh": "水果王国的数字冒险",
+    "en": "The Fruit Kingdom Number Adventure",
+    "i18nKey": "book.math.fruit.title",
+    "enReview": "pending"
+  },
+  "category": {
+    "id": "math",
+    "slug": "math",
+    "order": 2,
+    "title": {
+      "zh": "学数学",
+      "en": "Math",
+      "i18nKey": "category.math"
+    }
+  },
+  "ageRange": {
+    "primary": "3-5",
+    "variants": [
+      "3-5",
+      "6-8"
+    ],
+    "note": "首期实现 3–5 岁基线：唱数 1–10、点数 1–5、一一对应、比较多少、排序规律；6–8 岁扩展预留。"
+  },
+  "cover": {
+    "image": "/content/books/math/fruit-number-adventure/cover.webp",
+    "titleText": {
+      "zh": "水果王国的数字冒险",
+      "en": "The Fruit Kingdom Number Adventure",
+      "i18nKey": "math.fruit.cover.title",
+      "enReview": "pending"
+    },
+    "authorLine": {
+      "zh": "Wonderland 奇妙星球",
+      "en": "Wonderland",
+      "i18nKey": "publisher.wonderland"
+    },
+    "audio": {
+      "zh-CN": {
+        "text": "水果王国的数字冒险。",
+        "src": "/audio/math/fruit-number-adventure/cover.zh.mp3",
+        "review": "pending"
+      },
+      "en-US": {
+        "text": "The Fruit Kingdom Number Adventure.",
+        "src": "/audio/math/fruit-number-adventure/cover.en.mp3",
+        "review": "pending"
+      }
+    },
+    "elements": [
+      {
+        "elementId": "math-cover-open",
+        "type": "book-cover",
+        "label": {
+          "zh": "水果王国的数字冒险",
+          "en": "The Fruit Kingdom Number Adventure",
+          "i18nKey": "math.fruit.cover.title",
+          "enReview": "pending"
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5,
+          "z": 0.2
+        },
+        "hitArea": {
+          "shape": "rect",
+          "w": 0.6,
+          "h": 0.7
+        },
+        "behavior": {
+          "onTrigger": "open-book",
+          "animation": "cover-open",
+          "revealsText": true
+        },
+        "stage": "L0"
+      }
+    ],
+    "interaction": {
+      "interactionId": "math-fruit-cover",
+      "type": "cover-open",
+      "stage": "L0",
+      "autoPlay": false,
+      "prompt": {
+        "zh": "打开这本书。",
+        "en": "Open the book."
+      },
+      "task": null,
+      "success": {
+        "zh": "封面打开啦。",
+        "en": "The cover opens."
+      },
+      "retry": null,
+      "records": [
+        "cover-open"
+      ]
+    }
+  },
+  "pageImage": {
+    "width": 1920,
+    "height": 1080,
+    "format": "webp",
+    "safeArea": {
+      "x": 0.08,
+      "y": 0.12,
+      "w": 0.84,
+      "h": 0.76
+    },
+    "backgroundToken": "--wl-bg-orchard"
+  },
+  "elements": [
+    {
+      "type": "book-cover",
+      "description": "3D 封面，可开合",
+      "defaultBehavior": "点击翻开"
+    },
+    {
+      "type": "tap-hotspot",
+      "description": "可点击的果实与场景热点",
+      "defaultBehavior": "点数、播放旁白"
+    },
+    {
+      "type": "drag-item",
+      "description": "可拖拽的水果、餐盘与车厢",
+      "defaultBehavior": "拖到目标位置并吸附"
+    },
+    {
+      "type": "counter",
+      "description": "点数计数器",
+      "defaultBehavior": "每点一次增加一个圆点"
+    },
+    {
+      "type": "balance",
+      "description": "天平",
+      "defaultBehavior": "按两侧数量倾斜"
+    },
+    {
+      "type": "sticker",
+      "description": "完成后的贴纸反馈",
+      "defaultBehavior": "收集到贴纸册"
+    }
+  ],
+  "audio": {
+    "defaultLocale": "zh-CN",
+    "locales": [
+      "zh-CN",
+      "en-US"
+    ],
+    "voiceStatus": "TTS 占位，真人录音与 TTS 选型待确认；英文数词与指令待审校。",
+    "baseDir": "/audio/math/fruit-number-adventure/",
+    "tracks": [
+      {
+        "key": "fruit-number-adventure.cover.zh-cn",
+        "pageId": "cover",
+        "locale": "zh-CN",
+        "text": "水果王国的数字冒险。",
+        "src": "/audio/math/fruit-number-adventure/cover.zh.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "fruit-number-adventure.cover.en-us",
+        "pageId": "cover",
+        "locale": "en-US",
+        "text": "The Fruit Kingdom Number Adventure.",
+        "src": "/audio/math/fruit-number-adventure/cover.en.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "fruit-number-adventure.toc.zh-cn",
+        "pageId": "toc",
+        "locale": "zh-CN",
+        "text": "目录。八页，慢慢数。",
+        "src": "/audio/math/fruit-number-adventure/toc.zh.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "fruit-number-adventure.toc.en-us",
+        "pageId": "toc",
+        "locale": "en-US",
+        "text": "Contents. Eight pages to count.",
+        "src": "/audio/math/fruit-number-adventure/toc.en.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "fruit-number-adventure.p01.zh-cn",
+        "pageId": "p01",
+        "locale": "zh-CN",
+        "text": "一、二、三……十。果园里有五个果子。",
+        "src": "/audio/math/fruit-number-adventure/p01.zh.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "fruit-number-adventure.p01.en-us",
+        "pageId": "p01",
+        "locale": "en-US",
+        "text": "One, two, three... ten. There are five fruits.",
+        "src": "/audio/math/fruit-number-adventure/p01.en.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "fruit-number-adventure.p02.zh-cn",
+        "pageId": "p02",
+        "locale": "zh-CN",
+        "text": "摘一个，数一个。一、二、三、四、五。",
+        "src": "/audio/math/fruit-number-adventure/p02.zh.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "fruit-number-adventure.p02.en-us",
+        "pageId": "p02",
+        "locale": "en-US",
+        "text": "Pick one, count one. One, two, three, four, five.",
+        "src": "/audio/math/fruit-number-adventure/p02.en.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "fruit-number-adventure.p03.zh-cn",
+        "pageId": "p03",
+        "locale": "zh-CN",
+        "text": "一只小猴，一个果子。",
+        "src": "/audio/math/fruit-number-adventure/p03.zh.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "fruit-number-adventure.p03.en-us",
+        "pageId": "p03",
+        "locale": "en-US",
+        "text": "One monkey, one fruit.",
+        "src": "/audio/math/fruit-number-adventure/p03.en.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "fruit-number-adventure.p04.zh-cn",
+        "pageId": "p04",
+        "locale": "zh-CN",
+        "text": "拖一拖，一个对一个。",
+        "src": "/audio/math/fruit-number-adventure/p04.zh.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "fruit-number-adventure.p04.en-us",
+        "pageId": "p04",
+        "locale": "en-US",
+        "text": "Drag them: one for each.",
+        "src": "/audio/math/fruit-number-adventure/p04.en.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "fruit-number-adventure.p05.zh-cn",
+        "pageId": "p05",
+        "locale": "zh-CN",
+        "text": "看看天平，哪边多？",
+        "src": "/audio/math/fruit-number-adventure/p05.zh.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "fruit-number-adventure.p05.en-us",
+        "pageId": "p05",
+        "locale": "en-US",
+        "text": "Look at the balance. Which side has more?",
+        "src": "/audio/math/fruit-number-adventure/p05.en.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "fruit-number-adventure.p06.zh-cn",
+        "pageId": "p06",
+        "locale": "zh-CN",
+        "text": "左边三个，右边一个。左边多。",
+        "src": "/audio/math/fruit-number-adventure/p06.zh.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "fruit-number-adventure.p06.en-us",
+        "pageId": "p06",
+        "locale": "en-US",
+        "text": "Three on the left, one on the right. The left has more.",
+        "src": "/audio/math/fruit-number-adventure/p06.en.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "fruit-number-adventure.p07.zh-cn",
+        "pageId": "p07",
+        "locale": "zh-CN",
+        "text": "大、小、大、小。下一个呢？",
+        "src": "/audio/math/fruit-number-adventure/p07.zh.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "fruit-number-adventure.p07.en-us",
+        "pageId": "p07",
+        "locale": "en-US",
+        "text": "Big, small, big, small. What comes next?",
+        "src": "/audio/math/fruit-number-adventure/p07.en.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "fruit-number-adventure.p08.zh-cn",
+        "pageId": "p08",
+        "locale": "zh-CN",
+        "text": "找一找，补上少的车厢。",
+        "src": "/audio/math/fruit-number-adventure/p08.zh.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "fruit-number-adventure.p08.en-us",
+        "pageId": "p08",
+        "locale": "en-US",
+        "text": "Find it and fill the missing car.",
+        "src": "/audio/math/fruit-number-adventure/p08.en.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "fruit-number-adventure.back-cover.zh-cn",
+        "pageId": "back-cover",
+        "locale": "zh-CN",
+        "text": "果园长大啦！",
+        "src": "/audio/math/fruit-number-adventure/back-cover.zh.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "fruit-number-adventure.back-cover.en-us",
+        "pageId": "back-cover",
+        "locale": "en-US",
+        "text": "The orchard has grown!",
+        "src": "/audio/math/fruit-number-adventure/back-cover.en.mp3",
+        "review": "pending"
+      }
+    ]
+  },
+  "interaction": {
+    "autoNarration": {
+      "3-5": true,
+      "6-8": false
+    },
+    "zeroFailure": true,
+    "maxAnimationSeconds": 4,
+    "skippable": true,
+    "feedbackStyle": "水果贴纸、果园长大；无倒计时、无排名。",
+    "recordPolicy": "仅记录完成/未完成与是否手口一致；不记录错误次数、不设限时、不显示分数。"
+  },
+  "quiz": {
+    "quizId": "math-fruit-book-quiz",
+    "title": {
+      "zh": "数一数，比一比",
+      "en": "Count and Compare"
+    },
+    "scope": "book",
+    "scoring": "none",
+    "allowRetry": true,
+    "items": [
+      {
+        "itemId": "bq1",
+        "type": "single-choice",
+        "question": {
+          "zh": "篮子里有五个果子，是几个？",
+          "en": "There are five fruits. Which one?"
+        },
+        "feedback": {
+          "correct": {
+            "zh": "真棒！",
+            "en": "Great!"
+          },
+          "retry": {
+            "zh": "再试一次，没关系。",
+            "en": "Let's try again."
+          }
+        },
+        "scoring": "none",
+        "options": [
+          {
+            "optionId": "a",
+            "label": {
+              "zh": "五个",
+              "en": "Five"
+            },
+            "correct": true
+          },
+          {
+            "optionId": "b",
+            "label": {
+              "zh": "三个",
+              "en": "Three"
+            },
+            "correct": false
+          },
+          {
+            "optionId": "c",
+            "label": {
+              "zh": "两个",
+              "en": "Two"
+            },
+            "correct": false
+          }
+        ]
+      },
+      {
+        "itemId": "bq2",
+        "type": "single-choice",
+        "question": {
+          "zh": "三只小兔，每只一个胡萝卜，要几个？",
+          "en": "Three rabbits, one carrot each. How many carrots?"
+        },
+        "feedback": {
+          "correct": {
+            "zh": "真棒！",
+            "en": "Great!"
+          },
+          "retry": {
+            "zh": "再试一次，没关系。",
+            "en": "Let's try again."
+          }
+        },
+        "scoring": "none",
+        "options": [
+          {
+            "optionId": "a",
+            "label": {
+              "zh": "三个",
+              "en": "Three"
+            },
+            "correct": true
+          },
+          {
+            "optionId": "b",
+            "label": {
+              "zh": "两个",
+              "en": "Two"
+            },
+            "correct": false
+          },
+          {
+            "optionId": "c",
+            "label": {
+              "zh": "四个",
+              "en": "Four"
+            },
+            "correct": false
+          }
+        ]
+      },
+      {
+        "itemId": "bq3",
+        "type": "single-choice",
+        "question": {
+          "zh": "天平沉下去的一边，果子是？",
+          "en": "The lower side of the balance has..."
+        },
+        "feedback": {
+          "correct": {
+            "zh": "真棒！",
+            "en": "Great!"
+          },
+          "retry": {
+            "zh": "再试一次，没关系。",
+            "en": "Let's try again."
+          }
+        },
+        "scoring": "none",
+        "options": [
+          {
+            "optionId": "a",
+            "label": {
+              "zh": "多",
+              "en": "More"
+            },
+            "correct": true
+          },
+          {
+            "optionId": "b",
+            "label": {
+              "zh": "少",
+              "en": "Fewer"
+            },
+            "correct": false
+          },
+          {
+            "optionId": "c",
+            "label": {
+              "zh": "一样多",
+              "en": "The same"
+            },
+            "correct": false
+          }
+        ]
+      }
+    ]
+  },
+  "translations": {
+    "defaultLocale": "zh-CN",
+    "locales": [
+      "zh-CN",
+      "en-US"
+    ],
+    "fallback": "zh-CN",
+    "status": "中文为源语言；英文以任务指令与数词为主，待母语审校。",
+    "review": {
+      "en": {
+        "status": "pending",
+        "note": "书名、任务指令、比较词英文待审校。"
+      }
+    },
+    "notes": [
+      "阿拉伯数字默认不显示，英文数词与中文数量表达保持一致。",
+      "英文版不改变数学任务本身，只替换指令与数词。"
+    ]
+  },
+  "pages": [
+    {
+      "pageId": "cover",
+      "pageNumber": 1,
+      "pageType": "cover",
+      "title": {
+        "zh": "水果王国的数字冒险",
+        "en": "The Fruit Kingdom Number Adventure",
+        "i18nKey": "math.fruit.cover.title",
+        "enReview": "pending"
+      },
+      "knowledgePoint": null,
+      "pageImage": {
+        "src": "/content/books/math/fruit-number-adventure/cover.webp",
+        "alt": {
+          "zh": "水果王国的数字冒险",
+          "en": "The Fruit Kingdom Number Adventure"
+        }
+      },
+      "elements": [
+        {
+          "elementId": "math-cover-open",
+          "type": "book-cover",
+          "label": {
+            "zh": "水果王国的数字冒险",
+            "en": "The Fruit Kingdom Number Adventure",
+            "i18nKey": "math.fruit.cover.title",
+            "enReview": "pending"
+          },
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5,
+            "z": 0.2
+          },
+          "hitArea": {
+            "shape": "rect",
+            "w": 0.6,
+            "h": 0.7
+          },
+          "behavior": {
+            "onTrigger": "open-book",
+            "animation": "cover-open",
+            "revealsText": true
+          },
+          "stage": "L0"
+        }
+      ],
+      "audio": {
+        "zh-CN": {
+          "text": "水果王国的数字冒险。",
+          "src": "/audio/math/fruit-number-adventure/cover.zh.mp3",
+          "review": "pending"
+        },
+        "en-US": {
+          "text": "The Fruit Kingdom Number Adventure.",
+          "src": "/audio/math/fruit-number-adventure/cover.en.mp3",
+          "review": "pending"
+        }
+      },
+      "interaction": {
+        "interactionId": "math-fruit-cover",
+        "type": "cover-open",
+        "stage": "L0",
+        "autoPlay": false,
+        "prompt": {
+          "zh": "打开这本书。",
+          "en": "Open the book."
+        },
+        "task": null,
+        "success": {
+          "zh": "封面打开啦。",
+          "en": "The cover opens."
+        },
+        "retry": null,
+        "records": [
+          "cover-open"
+        ]
+      },
+      "quiz": null,
+      "feedback": {
+        "type": "sticker",
+        "sticker": {
+          "zh": "果子贴纸",
+          "en": "Fruit sticker"
+        }
+      }
+    },
+    {
+      "pageId": "toc",
+      "pageNumber": 2,
+      "pageType": "toc",
+      "title": {
+        "zh": "目录",
+        "en": "Contents",
+        "i18nKey": "math.fruit.toc.title"
+      },
+      "knowledgePoint": null,
+      "pageImage": {
+        "src": "/content/books/math/fruit-number-adventure/toc.webp",
+        "alt": {
+          "zh": "目录",
+          "en": "Contents"
+        }
+      },
+      "elements": [],
+      "audio": {
+        "zh-CN": {
+          "text": "目录。八页，慢慢数。",
+          "src": "/audio/math/fruit-number-adventure/toc.zh.mp3",
+          "review": "pending"
+        },
+        "en-US": {
+          "text": "Contents. Eight pages to count.",
+          "src": "/audio/math/fruit-number-adventure/toc.en.mp3",
+          "review": "pending"
+        }
+      },
+      "interaction": {
+        "interactionId": "math-fruit-toc",
+        "type": "toc-navigate",
+        "stage": "L0",
+        "autoPlay": true,
+        "prompt": {
+          "zh": "想看哪一页？",
+          "en": "Which page shall we read?"
+        },
+        "task": null,
+        "success": {
+          "zh": "到这一页啦。",
+          "en": "Here we are."
+        },
+        "retry": null,
+        "records": [
+          "toc-select"
+        ]
+      },
+      "quiz": null,
+      "feedback": {
+        "type": "sticker",
+        "sticker": {
+          "zh": "目录贴纸",
+          "en": "Contents sticker"
+        }
+      },
+      "text": {
+        "zh": "八页，慢慢数。",
+        "en": "Eight pages to count."
+      },
+      "toc": {
+        "entries": [
+          {
+            "targetPageId": "p01",
+            "label": {
+              "zh": "果园里的果子",
+              "en": "Fruits in the Orchard",
+              "i18nKey": "math.fruit.p01.title"
+            }
+          },
+          {
+            "targetPageId": "p02",
+            "label": {
+              "zh": "摘果子数一数",
+              "en": "Pick and Count",
+              "i18nKey": "math.fruit.p02.title"
+            }
+          },
+          {
+            "targetPageId": "p03",
+            "label": {
+              "zh": "小动物的餐盘",
+              "en": "Plates for Little Animals",
+              "i18nKey": "math.fruit.p03.title"
+            }
+          },
+          {
+            "targetPageId": "p04",
+            "label": {
+              "zh": "分果盘",
+              "en": "Share the Plates",
+              "i18nKey": "math.fruit.p04.title"
+            }
+          },
+          {
+            "targetPageId": "p05",
+            "label": {
+              "zh": "天平的两边",
+              "en": "Two Sides of the Balance",
+              "i18nKey": "math.fruit.p05.title"
+            }
+          },
+          {
+            "targetPageId": "p06",
+            "label": {
+              "zh": "比一比谁多",
+              "en": "Which Has More",
+              "i18nKey": "math.fruit.p06.title"
+            }
+          },
+          {
+            "targetPageId": "p07",
+            "label": {
+              "zh": "规律小火车",
+              "en": "The Pattern Train",
+              "i18nKey": "math.fruit.p07.title"
+            }
+          },
+          {
+            "targetPageId": "p08",
+            "label": {
+              "zh": "补上缺失车厢",
+              "en": "Fill the Missing Car",
+              "i18nKey": "math.fruit.p08.title"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "pageId": "p01",
+      "pageNumber": 3,
+      "pageType": "content",
+      "title": {
+        "zh": "果园里的果子",
+        "en": "Fruits in the Orchard",
+        "i18nKey": "math.fruit.p01.title"
+      },
+      "knowledgePoint": {
+        "id": "M1",
+        "level": "L0",
+        "name": {
+          "zh": "唱数与点数 1–10",
+          "en": "Chant and count 1–10"
+        }
+      },
+      "pageImage": {
+        "src": "/content/books/math/fruit-number-adventure/p01.webp",
+        "alt": {
+          "zh": "果园里的果子",
+          "en": "Fruits in the Orchard"
+        }
+      },
+      "elements": [
+        {
+          "elementId": "math-p01-fruit1",
+          "type": "counter",
+          "label": {
+            "zh": "果子",
+            "en": "Fruit"
+          },
+          "anchor": {
+            "x": 0.24,
+            "y": 0.62,
+            "z": 0.2
+          },
+          "hitArea": {
+            "shape": "circle",
+            "radius": 0.05
+          },
+          "behavior": {
+            "onTrigger": "count-along",
+            "animation": "fruit-bounce",
+            "stateChange": "counted-1",
+            "revealsText": true
+          },
+          "bindKnowledgePoint": "M1",
+          "stage": "L0"
+        },
+        {
+          "elementId": "math-p01-fruit2",
+          "type": "counter",
+          "label": {
+            "zh": "果子",
+            "en": "Fruit"
+          },
+          "anchor": {
+            "x": 0.37,
+            "y": 0.62,
+            "z": 0.2
+          },
+          "hitArea": {
+            "shape": "circle",
+            "radius": 0.05
+          },
+          "behavior": {
+            "onTrigger": "count-along",
+            "animation": "fruit-bounce",
+            "stateChange": "counted-2",
+            "revealsText": true
+          },
+          "bindKnowledgePoint": "M1",
+          "stage": "L0"
+        },
+        {
+          "elementId": "math-p01-fruit3",
+          "type": "counter",
+          "label": {
+            "zh": "果子",
+            "en": "Fruit"
+          },
+          "anchor": {
+            "x": 0.5,
+            "y": 0.62,
+            "z": 0.2
+          },
+          "hitArea": {
+            "shape": "circle",
+            "radius": 0.05
+          },
+          "behavior": {
+            "onTrigger": "count-along",
+            "animation": "fruit-bounce",
+            "stateChange": "counted-3",
+            "revealsText": true
+          },
+          "bindKnowledgePoint": "M1",
+          "stage": "L0"
+        },
+        {
+          "elementId": "math-p01-fruit4",
+          "type": "counter",
+          "label": {
+            "zh": "果子",
+            "en": "Fruit"
+          },
+          "anchor": {
+            "x": 0.63,
+            "y": 0.62,
+            "z": 0.2
+          },
+          "hitArea": {
+            "shape": "circle",
+            "radius": 0.05
+          },
+          "behavior": {
+            "onTrigger": "count-along",
+            "animation": "fruit-bounce",
+            "stateChange": "counted-4",
+            "revealsText": true
+          },
+          "bindKnowledgePoint": "M1",
+          "stage": "L0"
+        },
+        {
+          "elementId": "math-p01-fruit5",
+          "type": "counter",
+          "label": {
+            "zh": "果子",
+            "en": "Fruit"
+          },
+          "anchor": {
+            "x": 0.76,
+            "y": 0.62,
+            "z": 0.2
+          },
+          "hitArea": {
+            "shape": "circle",
+            "radius": 0.05
+          },
+          "behavior": {
+            "onTrigger": "count-along",
+            "animation": "fruit-bounce",
+            "stateChange": "counted-5",
+            "revealsText": true
+          },
+          "bindKnowledgePoint": "M1",
+          "stage": "L0"
+        }
+      ],
+      "audio": {
+        "zh-CN": {
+          "text": "一、二、三……十。果园里有五个果子。",
+          "src": "/audio/math/fruit-number-adventure/p01.zh.mp3",
+          "review": "pending"
+        },
+        "en-US": {
+          "text": "One, two, three... ten. There are five fruits.",
+          "src": "/audio/math/fruit-number-adventure/p01.en.mp3",
+          "review": "pending"
+        }
+      },
+      "interaction": {
+        "interactionId": "math-fruit-p01",
+        "type": "chant-count",
+        "stage": "L0",
+        "autoPlay": true,
+        "prompt": {
+          "zh": "一起数到十。",
+          "en": "Let's count to ten."
+        },
+        "task": {
+          "description": {
+            "zh": "点一点，数五个果子",
+            "en": "Tap and count five fruits"
+          },
+          "mode": "tap",
+          "target": 5,
+          "acceptAnyOrder": true,
+          "displayMode": "dots"
+        },
+        "success": {
+          "zh": "数得真棒！",
+          "en": "Great counting!"
+        },
+        "retry": null,
+        "records": [
+          "chant-count",
+          "tap-count"
+        ]
+      },
+      "quiz": {
+        "quizId": "math-fruit-p01-quiz",
+        "title": {
+          "zh": "数一数",
+          "en": "Count"
+        },
+        "scope": "page",
+        "scoring": "none",
+        "allowRetry": true,
+        "items": [
+          {
+            "itemId": "q1",
+            "type": "action",
+            "question": {
+              "zh": "点一点，数出五个果子。",
+              "en": "Tap and count five fruits."
+            },
+            "feedback": {
+              "correct": {
+                "zh": "数到五啦！",
+                "en": "You counted to five!"
+              },
+              "retry": {
+                "zh": "再点一次，慢慢数。",
+                "en": "Tap again and count slowly."
+              }
+            },
+            "scoring": "none"
+          }
+        ]
+      },
+      "feedback": {
+        "type": "sticker",
+        "sticker": {
+          "zh": "苹果贴纸",
+          "en": "Apple sticker"
+        }
+      },
+      "text": {
+        "zh": "唱一唱，从一数到十。",
+        "en": "Let's chant from one to ten."
+      },
+      "explanation": {
+        "zh": "先数一数，再指一指。",
+        "en": "Count first, then point."
+      },
+      "numerals": [
+        {
+          "value": 1,
+          "enabled": false,
+          "audit": "3–5 岁是否显示阿拉伯数字待教研确认；默认仅圆点与实物。"
+        },
+        {
+          "value": 2,
+          "enabled": false,
+          "audit": "3–5 岁是否显示阿拉伯数字待教研确认；默认仅圆点与实物。"
+        },
+        {
+          "value": 3,
+          "enabled": false,
+          "audit": "3–5 岁是否显示阿拉伯数字待教研确认；默认仅圆点与实物。"
+        },
+        {
+          "value": 4,
+          "enabled": false,
+          "audit": "3–5 岁是否显示阿拉伯数字待教研确认；默认仅圆点与实物。"
+        },
+        {
+          "value": 5,
+          "enabled": false,
+          "audit": "3–5 岁是否显示阿拉伯数字待教研确认；默认仅圆点与实物。"
+        }
+      ],
+      "notes": [
+        "3–5 岁默认只显示圆点与实物，不显示阿拉伯数字；唱数到 10，点数到 5。"
+      ]
+    },
+    {
+      "pageId": "p02",
+      "pageNumber": 4,
+      "pageType": "content",
+      "title": {
+        "zh": "摘果子数一数",
+        "en": "Pick and Count",
+        "i18nKey": "math.fruit.p02.title"
+      },
+      "knowledgePoint": {
+        "id": "M1",
+        "level": "L1",
+        "name": {
+          "zh": "唱数与点数 1–10",
+          "en": "Chant and count 1–10"
+        }
+      },
+      "pageImage": {
+        "src": "/content/books/math/fruit-number-adventure/p02.webp",
+        "alt": {
+          "zh": "摘果子数一数",
+          "en": "Pick and Count"
+        }
+      },
+      "elements": [
+        {
+          "elementId": "math-p02-tree",
+          "type": "tap-hotspot",
+          "label": {
+            "zh": "果树",
+            "en": "Fruit tree"
+          },
+          "anchor": {
+            "x": 0.7,
+            "y": 0.4
+          },
+          "hitArea": {
+            "shape": "circle",
+            "radius": 0.14
+          },
+          "behavior": {
+            "onTrigger": "pick-fruit",
+            "animation": "fruit-drop",
+            "stateChange": "picked",
+            "revealsText": true
+          },
+          "bindKnowledgePoint": "M1",
+          "stage": "L1"
+        },
+        {
+          "elementId": "math-p02-basket",
+          "type": "drag-item",
+          "label": {
+            "zh": "篮子",
+            "en": "Basket"
+          },
+          "anchor": {
+            "x": 0.3,
+            "y": 0.72
+          },
+          "hitArea": {
+            "shape": "rect",
+            "w": 0.22,
+            "h": 0.14
+          },
+          "behavior": {
+            "onTrigger": "drop-to-basket",
+            "animation": "basket-fill",
+            "stateChange": "basket-count"
+          },
+          "bindKnowledgePoint": "M1",
+          "stage": "L1"
+        }
+      ],
+      "audio": {
+        "zh-CN": {
+          "text": "摘一个，数一个。一、二、三、四、五。",
+          "src": "/audio/math/fruit-number-adventure/p02.zh.mp3",
+          "review": "pending"
+        },
+        "en-US": {
+          "text": "Pick one, count one. One, two, three, four, five.",
+          "src": "/audio/math/fruit-number-adventure/p02.en.mp3",
+          "review": "pending"
+        }
+      },
+      "interaction": {
+        "interactionId": "math-fruit-p02",
+        "type": "pick-count",
+        "stage": "L1",
+        "autoPlay": true,
+        "prompt": {
+          "zh": "摘一个，数一个。",
+          "en": "Pick one, count one."
+        },
+        "task": {
+          "description": {
+            "zh": "摘五个果子",
+            "en": "Pick five fruits"
+          },
+          "mode": "drag",
+          "target": 5,
+          "acceptAnyOrder": true,
+          "displayMode": "dots"
+        },
+        "success": {
+          "zh": "手口一致，真棒。",
+          "en": "Point and count together."
+        },
+        "retry": {
+          "zh": "慢慢来，再数一次。",
+          "en": "Slowly, count again."
+        },
+        "records": [
+          "point-count",
+          "one-to-one"
+        ]
+      },
+      "quiz": {
+        "quizId": "math-fruit-p02-quiz",
+        "title": {
+          "zh": "想一想",
+          "en": "Think About It"
+        },
+        "scope": "page",
+        "scoring": "none",
+        "allowRetry": true,
+        "items": [
+          {
+            "itemId": "q1",
+            "type": "single-choice",
+            "question": {
+              "zh": "摘了几个果子？",
+              "en": "How many fruits did we pick?"
+            },
+            "feedback": {
+              "correct": {
+                "zh": "五个果子！",
+                "en": "Five fruits!"
+              },
+              "retry": {
+                "zh": "再数一遍篮子里的果子。",
+                "en": "Count the fruits in the basket again."
+              }
+            },
+            "scoring": "none",
+            "options": [
+              {
+                "optionId": "a",
+                "label": {
+                  "zh": "五个",
+                  "en": "Five"
+                },
+                "correct": true
+              },
+              {
+                "optionId": "b",
+                "label": {
+                  "zh": "四个",
+                  "en": "Four"
+                },
+                "correct": false
+              },
+              {
+                "optionId": "c",
+                "label": {
+                  "zh": "三个",
+                  "en": "Three"
+                },
+                "correct": false
+              }
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "type": "sticker",
+        "sticker": {
+          "zh": "果子贴纸",
+          "en": "Fruit sticker"
+        }
+      },
+      "text": {
+        "zh": "摘一个，数一个。",
+        "en": "Pick one, count one."
+      },
+      "explanation": {
+        "zh": "手口一致，点一个数一个。",
+        "en": "Point and count at the same time."
+      },
+      "numerals": [
+        {
+          "value": 1,
+          "enabled": false,
+          "audit": "3–5 岁是否显示阿拉伯数字待教研确认；默认仅圆点与实物。"
+        },
+        {
+          "value": 2,
+          "enabled": false,
+          "audit": "3–5 岁是否显示阿拉伯数字待教研确认；默认仅圆点与实物。"
+        },
+        {
+          "value": 3,
+          "enabled": false,
+          "audit": "3–5 岁是否显示阿拉伯数字待教研确认；默认仅圆点与实物。"
+        },
+        {
+          "value": 4,
+          "enabled": false,
+          "audit": "3–5 岁是否显示阿拉伯数字待教研确认；默认仅圆点与实物。"
+        },
+        {
+          "value": 5,
+          "enabled": false,
+          "audit": "3–5 岁是否显示阿拉伯数字待教研确认；默认仅圆点与实物。"
+        }
+      ]
+    },
+    {
+      "pageId": "p03",
+      "pageNumber": 5,
+      "pageType": "content",
+      "title": {
+        "zh": "小动物的餐盘",
+        "en": "Plates for Little Animals",
+        "i18nKey": "math.fruit.p03.title"
+      },
+      "knowledgePoint": {
+        "id": "M2",
+        "level": "L1",
+        "name": {
+          "zh": "一一对应",
+          "en": "One-to-one matching"
+        }
+      },
+      "pageImage": {
+        "src": "/content/books/math/fruit-number-adventure/p03.webp",
+        "alt": {
+          "zh": "小动物的餐盘",
+          "en": "Plates for Little Animals"
+        }
+      },
+      "elements": [
+        {
+          "elementId": "math-p03-monkey1",
+          "type": "drag-item",
+          "label": {
+            "zh": "小猴",
+            "en": "Little monkey"
+          },
+          "anchor": {
+            "x": 0.25,
+            "y": 0.38
+          },
+          "hitArea": {
+            "shape": "circle",
+            "radius": 0.08
+          },
+          "behavior": {
+            "onTrigger": "observe",
+            "animation": "monkey-wave",
+            "revealsText": true
+          },
+          "bindKnowledgePoint": "M2",
+          "stage": "L1"
+        },
+        {
+          "elementId": "math-p03-monkey2",
+          "type": "drag-item",
+          "label": {
+            "zh": "小猴",
+            "en": "Little monkey"
+          },
+          "anchor": {
+            "x": 0.5,
+            "y": 0.38
+          },
+          "hitArea": {
+            "shape": "circle",
+            "radius": 0.08
+          },
+          "behavior": {
+            "onTrigger": "observe",
+            "animation": "monkey-wave",
+            "revealsText": true
+          },
+          "bindKnowledgePoint": "M2",
+          "stage": "L1"
+        },
+        {
+          "elementId": "math-p03-monkey3",
+          "type": "drag-item",
+          "label": {
+            "zh": "小猴",
+            "en": "Little monkey"
+          },
+          "anchor": {
+            "x": 0.75,
+            "y": 0.38
+          },
+          "hitArea": {
+            "shape": "circle",
+            "radius": 0.08
+          },
+          "behavior": {
+            "onTrigger": "observe",
+            "animation": "monkey-wave",
+            "revealsText": true
+          },
+          "bindKnowledgePoint": "M2",
+          "stage": "L1"
+        },
+        {
+          "elementId": "math-p03-fruit1",
+          "type": "drag-item",
+          "label": {
+            "zh": "果子",
+            "en": "Fruit"
+          },
+          "anchor": {
+            "x": 0.25,
+            "y": 0.66
+          },
+          "hitArea": {
+            "shape": "circle",
+            "radius": 0.06
+          },
+          "behavior": {
+            "onTrigger": "observe",
+            "animation": "fruit-glow"
+          },
+          "bindKnowledgePoint": "M2",
+          "stage": "L1"
+        },
+        {
+          "elementId": "math-p03-fruit2",
+          "type": "drag-item",
+          "label": {
+            "zh": "果子",
+            "en": "Fruit"
+          },
+          "anchor": {
+            "x": 0.5,
+            "y": 0.66
+          },
+          "hitArea": {
+            "shape": "circle",
+            "radius": 0.06
+          },
+          "behavior": {
+            "onTrigger": "observe",
+            "animation": "fruit-glow"
+          },
+          "bindKnowledgePoint": "M2",
+          "stage": "L1"
+        },
+        {
+          "elementId": "math-p03-fruit3",
+          "type": "drag-item",
+          "label": {
+            "zh": "果子",
+            "en": "Fruit"
+          },
+          "anchor": {
+            "x": 0.75,
+            "y": 0.66
+          },
+          "hitArea": {
+            "shape": "circle",
+            "radius": 0.06
+          },
+          "behavior": {
+            "onTrigger": "observe",
+            "animation": "fruit-glow"
+          },
+          "bindKnowledgePoint": "M2",
+          "stage": "L1"
+        }
+      ],
+      "audio": {
+        "zh-CN": {
+          "text": "一只小猴，一个果子。",
+          "src": "/audio/math/fruit-number-adventure/p03.zh.mp3",
+          "review": "pending"
+        },
+        "en-US": {
+          "text": "One monkey, one fruit.",
+          "src": "/audio/math/fruit-number-adventure/p03.en.mp3",
+          "review": "pending"
+        }
+      },
+      "interaction": {
+        "interactionId": "math-fruit-p03",
+        "type": "one-to-one",
+        "stage": "L1",
+        "autoPlay": true,
+        "prompt": {
+          "zh": "一只小猴，一个果子。",
+          "en": "One monkey, one fruit."
+        },
+        "task": null,
+        "success": {
+          "zh": "一个对一个。",
+          "en": "One for each."
+        },
+        "retry": null,
+        "records": [
+          "observe"
+        ]
+      },
+      "quiz": {
+        "quizId": "math-fruit-p03-quiz",
+        "title": {
+          "zh": "想一想",
+          "en": "Think About It"
+        },
+        "scope": "page",
+        "scoring": "none",
+        "allowRetry": true,
+        "items": [
+          {
+            "itemId": "q1",
+            "type": "single-choice",
+            "question": {
+              "zh": "三只小猴，要几个果子？",
+              "en": "Three monkeys need how many fruits?"
+            },
+            "feedback": {
+              "correct": {
+                "zh": "一个对一个，三个。",
+                "en": "One for each: three."
+              },
+              "retry": {
+                "zh": "看看每只小猴的餐盘。",
+                "en": "Look at each monkey's plate."
+              }
+            },
+            "scoring": "none",
+            "options": [
+              {
+                "optionId": "a",
+                "label": {
+                  "zh": "三个",
+                  "en": "Three"
+                },
+                "correct": true
+              },
+              {
+                "optionId": "b",
+                "label": {
+                  "zh": "两个",
+                  "en": "Two"
+                },
+                "correct": false
+              },
+              {
+                "optionId": "c",
+                "label": {
+                  "zh": "四个",
+                  "en": "Four"
+                },
+                "correct": false
+              }
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "type": "sticker",
+        "sticker": {
+          "zh": "小猴贴纸",
+          "en": "Monkey sticker"
+        }
+      },
+      "text": {
+        "zh": "一只小猴，一个果子。",
+        "en": "One monkey, one fruit."
+      },
+      "explanation": {
+        "zh": "每个小动物都有一个。",
+        "en": "Each animal gets one."
+      }
+    },
+    {
+      "pageId": "p04",
+      "pageNumber": 6,
+      "pageType": "content",
+      "title": {
+        "zh": "分果盘",
+        "en": "Share the Plates",
+        "i18nKey": "math.fruit.p04.title"
+      },
+      "knowledgePoint": {
+        "id": "M2",
+        "level": "L2",
+        "name": {
+          "zh": "一一对应",
+          "en": "One-to-one matching"
+        }
+      },
+      "pageImage": {
+        "src": "/content/books/math/fruit-number-adventure/p04.webp",
+        "alt": {
+          "zh": "分果盘",
+          "en": "Share the Plates"
+        }
+      },
+      "elements": [
+        {
+          "elementId": "math-p04-fruit1",
+          "type": "drag-item",
+          "label": {
+            "zh": "水果",
+            "en": "Fruit"
+          },
+          "anchor": {
+            "x": 0.22,
+            "y": 0.3
+          },
+          "hitArea": {
+            "shape": "circle",
+            "radius": 0.05
+          },
+          "behavior": {
+            "onTrigger": "drag-fruit",
+            "animation": "drag",
+            "stateChange": "fruit-dragged-1"
+          },
+          "bindKnowledgePoint": "M2",
+          "stage": "L2"
+        },
+        {
+          "elementId": "math-p04-fruit2",
+          "type": "drag-item",
+          "label": {
+            "zh": "水果",
+            "en": "Fruit"
+          },
+          "anchor": {
+            "x": 0.5,
+            "y": 0.3
+          },
+          "hitArea": {
+            "shape": "circle",
+            "radius": 0.05
+          },
+          "behavior": {
+            "onTrigger": "drag-fruit",
+            "animation": "drag",
+            "stateChange": "fruit-dragged-2"
+          },
+          "bindKnowledgePoint": "M2",
+          "stage": "L2"
+        },
+        {
+          "elementId": "math-p04-fruit3",
+          "type": "drag-item",
+          "label": {
+            "zh": "水果",
+            "en": "Fruit"
+          },
+          "anchor": {
+            "x": 0.78,
+            "y": 0.3
+          },
+          "hitArea": {
+            "shape": "circle",
+            "radius": 0.05
+          },
+          "behavior": {
+            "onTrigger": "drag-fruit",
+            "animation": "drag",
+            "stateChange": "fruit-dragged-3"
+          },
+          "bindKnowledgePoint": "M2",
+          "stage": "L2"
+        },
+        {
+          "elementId": "math-p04-plate1",
+          "type": "drag-item",
+          "label": {
+            "zh": "餐盘",
+            "en": "Plate"
+          },
+          "anchor": {
+            "x": 0.22,
+            "y": 0.62
+          },
+          "hitArea": {
+            "shape": "rect",
+            "w": 0.16,
+            "h": 0.1
+          },
+          "behavior": {
+            "onTrigger": "drop-target",
+            "animation": "plate-glow",
+            "stateChange": "filled-1"
+          },
+          "bindKnowledgePoint": "M2",
+          "stage": "L2"
+        },
+        {
+          "elementId": "math-p04-plate2",
+          "type": "drag-item",
+          "label": {
+            "zh": "餐盘",
+            "en": "Plate"
+          },
+          "anchor": {
+            "x": 0.5,
+            "y": 0.62
+          },
+          "hitArea": {
+            "shape": "rect",
+            "w": 0.16,
+            "h": 0.1
+          },
+          "behavior": {
+            "onTrigger": "drop-target",
+            "animation": "plate-glow",
+            "stateChange": "filled-2"
+          },
+          "bindKnowledgePoint": "M2",
+          "stage": "L2"
+        },
+        {
+          "elementId": "math-p04-plate3",
+          "type": "drag-item",
+          "label": {
+            "zh": "餐盘",
+            "en": "Plate"
+          },
+          "anchor": {
+            "x": 0.78,
+            "y": 0.62
+          },
+          "hitArea": {
+            "shape": "rect",
+            "w": 0.16,
+            "h": 0.1
+          },
+          "behavior": {
+            "onTrigger": "drop-target",
+            "animation": "plate-glow",
+            "stateChange": "filled-3"
+          },
+          "bindKnowledgePoint": "M2",
+          "stage": "L2"
+        }
+      ],
+      "audio": {
+        "zh-CN": {
+          "text": "拖一拖，一个对一个。",
+          "src": "/audio/math/fruit-number-adventure/p04.zh.mp3",
+          "review": "pending"
+        },
+        "en-US": {
+          "text": "Drag them: one for each.",
+          "src": "/audio/math/fruit-number-adventure/p04.en.mp3",
+          "review": "pending"
+        }
+      },
+      "interaction": {
+        "interactionId": "math-fruit-p04",
+        "type": "drag-match",
+        "stage": "L2",
+        "autoPlay": true,
+        "prompt": {
+          "zh": "拖一拖，分果子。",
+          "en": "Drag one fruit to each plate."
+        },
+        "task": {
+          "description": {
+            "zh": "一个对一个",
+            "en": "One for each"
+          },
+          "mode": "drag",
+          "target": 3,
+          "acceptAnyOrder": true,
+          "displayMode": "dots"
+        },
+        "success": {
+          "zh": "每个都有啦。",
+          "en": "Everyone has one."
+        },
+        "retry": {
+          "zh": "再拖一次试试。",
+          "en": "Drag again."
+        },
+        "records": [
+          "drag-complete",
+          "one-to-one"
+        ]
+      },
+      "quiz": null,
+      "feedback": {
+        "type": "sticker",
+        "sticker": {
+          "zh": "餐盘贴纸",
+          "en": "Plate sticker"
+        }
+      },
+      "text": {
+        "zh": "拖一拖，分果子。",
+        "en": "Drag one fruit to each plate."
+      },
+      "explanation": {
+        "zh": "每个盘子放一个。",
+        "en": "Put one fruit on each plate."
+      }
+    },
+    {
+      "pageId": "p05",
+      "pageNumber": 7,
+      "pageType": "content",
+      "title": {
+        "zh": "天平的两边",
+        "en": "Two Sides of the Balance",
+        "i18nKey": "math.fruit.p05.title"
+      },
+      "knowledgePoint": {
+        "id": "M3",
+        "level": "L1",
+        "name": {
+          "zh": "比较多少",
+          "en": "Compare more and fewer"
+        }
+      },
+      "pageImage": {
+        "src": "/content/books/math/fruit-number-adventure/p05.webp",
+        "alt": {
+          "zh": "天平的两边",
+          "en": "Two Sides of the Balance"
+        }
+      },
+      "elements": [
+        {
+          "elementId": "math-p05-left",
+          "type": "balance",
+          "label": {
+            "zh": "左边",
+            "en": "Left side"
+          },
+          "anchor": {
+            "x": 0.32,
+            "y": 0.55
+          },
+          "hitArea": {
+            "shape": "rect",
+            "w": 0.22,
+            "h": 0.2
+          },
+          "behavior": {
+            "onTrigger": "observe",
+            "animation": "balance-tilt",
+            "revealsText": true
+          },
+          "bindKnowledgePoint": "M3",
+          "stage": "L1"
+        },
+        {
+          "elementId": "math-p05-right",
+          "type": "balance",
+          "label": {
+            "zh": "右边",
+            "en": "Right side"
+          },
+          "anchor": {
+            "x": 0.68,
+            "y": 0.55
+          },
+          "hitArea": {
+            "shape": "rect",
+            "w": 0.22,
+            "h": 0.2
+          },
+          "behavior": {
+            "onTrigger": "observe",
+            "animation": "balance-tilt",
+            "revealsText": true
+          },
+          "bindKnowledgePoint": "M3",
+          "stage": "L1"
+        }
+      ],
+      "audio": {
+        "zh-CN": {
+          "text": "看看天平，哪边多？",
+          "src": "/audio/math/fruit-number-adventure/p05.zh.mp3",
+          "review": "pending"
+        },
+        "en-US": {
+          "text": "Look at the balance. Which side has more?",
+          "src": "/audio/math/fruit-number-adventure/p05.en.mp3",
+          "review": "pending"
+        }
+      },
+      "interaction": {
+        "interactionId": "math-fruit-p05",
+        "type": "balance-observe",
+        "stage": "L1",
+        "autoPlay": true,
+        "prompt": {
+          "zh": "看看天平，哪边多？",
+          "en": "Look at the balance. Which side has more?"
+        },
+        "task": null,
+        "success": {
+          "zh": "沉下去的一边更多。",
+          "en": "The lower side has more."
+        },
+        "retry": null,
+        "records": [
+          "observe"
+        ]
+      },
+      "quiz": {
+        "quizId": "math-fruit-p05-quiz",
+        "title": {
+          "zh": "想一想",
+          "en": "Think About It"
+        },
+        "scope": "page",
+        "scoring": "none",
+        "allowRetry": true,
+        "items": [
+          {
+            "itemId": "q1",
+            "type": "single-choice",
+            "question": {
+              "zh": "天平沉下去的一边，果子是？",
+              "en": "The lower side of the balance has..."
+            },
+            "feedback": {
+              "correct": {
+                "zh": "沉下去的一边更多。",
+                "en": "The lower side has more."
+              },
+              "retry": {
+                "zh": "再看看天平的方向。",
+                "en": "Look at the tilt of the balance."
+              }
+            },
+            "scoring": "none",
+            "options": [
+              {
+                "optionId": "a",
+                "label": {
+                  "zh": "多",
+                  "en": "More"
+                },
+                "correct": true
+              },
+              {
+                "optionId": "b",
+                "label": {
+                  "zh": "少",
+                  "en": "Fewer"
+                },
+                "correct": false
+              },
+              {
+                "optionId": "c",
+                "label": {
+                  "zh": "一样多",
+                  "en": "The same"
+                },
+                "correct": false
+              }
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "type": "sticker",
+        "sticker": {
+          "zh": "天平贴纸",
+          "en": "Balance sticker"
+        }
+      },
+      "text": {
+        "zh": "哪边多？哪边少？",
+        "en": "Which side has more? Which has fewer?"
+      },
+      "explanation": {
+        "zh": "沉下去的一边更多。",
+        "en": "The lower side has more."
+      }
+    },
+    {
+      "pageId": "p06",
+      "pageNumber": 8,
+      "pageType": "content",
+      "title": {
+        "zh": "比一比谁多",
+        "en": "Which Has More",
+        "i18nKey": "math.fruit.p06.title"
+      },
+      "knowledgePoint": {
+        "id": "M3",
+        "level": "L2",
+        "name": {
+          "zh": "比较多少",
+          "en": "Compare more and fewer"
+        }
+      },
+      "pageImage": {
+        "src": "/content/books/math/fruit-number-adventure/p06.webp",
+        "alt": {
+          "zh": "比一比谁多",
+          "en": "Which Has More"
+        }
+      },
+      "elements": [
+        {
+          "elementId": "math-p06-left",
+          "type": "balance",
+          "label": {
+            "zh": "左边",
+            "en": "Left side"
+          },
+          "anchor": {
+            "x": 0.32,
+            "y": 0.55
+          },
+          "hitArea": {
+            "shape": "rect",
+            "w": 0.22,
+            "h": 0.2
+          },
+          "behavior": {
+            "onTrigger": "compare",
+            "animation": "balance-tilt",
+            "stateChange": "left-heavier",
+            "revealsText": true
+          },
+          "bindKnowledgePoint": "M3",
+          "stage": "L2"
+        },
+        {
+          "elementId": "math-p06-right",
+          "type": "balance",
+          "label": {
+            "zh": "右边",
+            "en": "Right side"
+          },
+          "anchor": {
+            "x": 0.68,
+            "y": 0.55
+          },
+          "hitArea": {
+            "shape": "rect",
+            "w": 0.22,
+            "h": 0.2
+          },
+          "behavior": {
+            "onTrigger": "compare",
+            "animation": "balance-tilt",
+            "stateChange": "right-lighter",
+            "revealsText": true
+          },
+          "bindKnowledgePoint": "M3",
+          "stage": "L2"
+        }
+      ],
+      "audio": {
+        "zh-CN": {
+          "text": "左边三个，右边一个。左边多。",
+          "src": "/audio/math/fruit-number-adventure/p06.zh.mp3",
+          "review": "pending"
+        },
+        "en-US": {
+          "text": "Three on the left, one on the right. The left has more.",
+          "src": "/audio/math/fruit-number-adventure/p06.en.mp3",
+          "review": "pending"
+        }
+      },
+      "interaction": {
+        "interactionId": "math-fruit-p06",
+        "type": "balance-compare",
+        "stage": "L2",
+        "autoPlay": true,
+        "prompt": {
+          "zh": "比一比，谁更多。",
+          "en": "Compare and see which has more."
+        },
+        "task": {
+          "description": {
+            "zh": "比较两边多少",
+            "en": "Compare the two sides"
+          },
+          "mode": "tap",
+          "target": 1,
+          "acceptAnyOrder": true
+        },
+        "success": {
+          "zh": "左边多，右边少。",
+          "en": "Left has more; right has fewer."
+        },
+        "retry": {
+          "zh": "再看一眼天平。",
+          "en": "Look at the balance again."
+        },
+        "records": [
+          "compare-made"
+        ]
+      },
+      "quiz": {
+        "quizId": "math-fruit-p06-quiz",
+        "title": {
+          "zh": "想一想",
+          "en": "Think About It"
+        },
+        "scope": "page",
+        "scoring": "none",
+        "allowRetry": true,
+        "items": [
+          {
+            "itemId": "q1",
+            "type": "single-choice",
+            "question": {
+              "zh": "左边三个，右边一个，哪边多？",
+              "en": "Three on the left, one on the right. Which has more?"
+            },
+            "feedback": {
+              "correct": {
+                "zh": "左边多。",
+                "en": "The left has more."
+              },
+              "retry": {
+                "zh": "再数一数两边。",
+                "en": "Count both sides again."
+              }
+            },
+            "scoring": "none",
+            "options": [
+              {
+                "optionId": "a",
+                "label": {
+                  "zh": "左边",
+                  "en": "The left"
+                },
+                "correct": true
+              },
+              {
+                "optionId": "b",
+                "label": {
+                  "zh": "右边",
+                  "en": "The right"
+                },
+                "correct": false
+              },
+              {
+                "optionId": "c",
+                "label": {
+                  "zh": "一样多",
+                  "en": "The same"
+                },
+                "correct": false
+              }
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "type": "sticker",
+        "sticker": {
+          "zh": "天平贴纸",
+          "en": "Balance sticker"
+        }
+      },
+      "text": {
+        "zh": "比一比，谁更多。",
+        "en": "Compare and see which has more."
+      },
+      "explanation": {
+        "zh": "三个比一个多。",
+        "en": "Three is more than one."
+      }
+    },
+    {
+      "pageId": "p07",
+      "pageNumber": 9,
+      "pageType": "content",
+      "title": {
+        "zh": "规律小火车",
+        "en": "The Pattern Train",
+        "i18nKey": "math.fruit.p07.title"
+      },
+      "knowledgePoint": {
+        "id": "M9",
+        "level": "L1",
+        "name": {
+          "zh": "排序与规律",
+          "en": "Order and pattern"
+        }
+      },
+      "pageImage": {
+        "src": "/content/books/math/fruit-number-adventure/p07.webp",
+        "alt": {
+          "zh": "规律小火车",
+          "en": "The Pattern Train"
+        }
+      },
+      "elements": [
+        {
+          "elementId": "math-p07-car1",
+          "type": "tap-hotspot",
+          "label": {
+            "zh": "车厢",
+            "en": "Train car"
+          },
+          "anchor": {
+            "x": 0.16,
+            "y": 0.55
+          },
+          "hitArea": {
+            "shape": "rect",
+            "w": 0.12,
+            "h": 0.14
+          },
+          "behavior": {
+            "onTrigger": "observe",
+            "animation": "train-move",
+            "revealsText": true
+          },
+          "bindKnowledgePoint": "M9",
+          "stage": "L1"
+        },
+        {
+          "elementId": "math-p07-car2",
+          "type": "tap-hotspot",
+          "label": {
+            "zh": "车厢",
+            "en": "Train car"
+          },
+          "anchor": {
+            "x": 0.33,
+            "y": 0.55
+          },
+          "hitArea": {
+            "shape": "rect",
+            "w": 0.12,
+            "h": 0.14
+          },
+          "behavior": {
+            "onTrigger": "observe",
+            "animation": "train-move",
+            "revealsText": true
+          },
+          "bindKnowledgePoint": "M9",
+          "stage": "L1"
+        },
+        {
+          "elementId": "math-p07-car3",
+          "type": "tap-hotspot",
+          "label": {
+            "zh": "车厢",
+            "en": "Train car"
+          },
+          "anchor": {
+            "x": 0.5,
+            "y": 0.55
+          },
+          "hitArea": {
+            "shape": "rect",
+            "w": 0.12,
+            "h": 0.14
+          },
+          "behavior": {
+            "onTrigger": "observe",
+            "animation": "train-move",
+            "revealsText": true
+          },
+          "bindKnowledgePoint": "M9",
+          "stage": "L1"
+        },
+        {
+          "elementId": "math-p07-car4",
+          "type": "tap-hotspot",
+          "label": {
+            "zh": "车厢",
+            "en": "Train car"
+          },
+          "anchor": {
+            "x": 0.67,
+            "y": 0.55
+          },
+          "hitArea": {
+            "shape": "rect",
+            "w": 0.12,
+            "h": 0.14
+          },
+          "behavior": {
+            "onTrigger": "observe",
+            "animation": "train-move",
+            "revealsText": true
+          },
+          "bindKnowledgePoint": "M9",
+          "stage": "L1"
+        },
+        {
+          "elementId": "math-p07-car5",
+          "type": "tap-hotspot",
+          "label": {
+            "zh": "车厢",
+            "en": "Train car"
+          },
+          "anchor": {
+            "x": 0.8400000000000001,
+            "y": 0.55
+          },
+          "hitArea": {
+            "shape": "rect",
+            "w": 0.12,
+            "h": 0.14
+          },
+          "behavior": {
+            "onTrigger": "observe",
+            "animation": "train-move",
+            "revealsText": true
+          },
+          "bindKnowledgePoint": "M9",
+          "stage": "L1"
+        }
+      ],
+      "audio": {
+        "zh-CN": {
+          "text": "大、小、大、小。下一个呢？",
+          "src": "/audio/math/fruit-number-adventure/p07.zh.mp3",
+          "review": "pending"
+        },
+        "en-US": {
+          "text": "Big, small, big, small. What comes next?",
+          "src": "/audio/math/fruit-number-adventure/p07.en.mp3",
+          "review": "pending"
+        }
+      },
+      "interaction": {
+        "interactionId": "math-fruit-p07",
+        "type": "pattern-observe",
+        "stage": "L1",
+        "autoPlay": true,
+        "prompt": {
+          "zh": "大、小、大、小。",
+          "en": "Big, small, big, small."
+        },
+        "task": null,
+        "success": {
+          "zh": "下一个是大。",
+          "en": "Next comes big."
+        },
+        "retry": null,
+        "records": [
+          "observe"
+        ]
+      },
+      "quiz": {
+        "quizId": "math-fruit-p07-quiz",
+        "title": {
+          "zh": "想一想",
+          "en": "Think About It"
+        },
+        "scope": "page",
+        "scoring": "none",
+        "allowRetry": true,
+        "items": [
+          {
+            "itemId": "q1",
+            "type": "single-choice",
+            "question": {
+              "zh": "下一个是什么？",
+              "en": "What comes next?"
+            },
+            "feedback": {
+              "correct": {
+                "zh": "下一个是大。",
+                "en": "Next comes big."
+              },
+              "retry": {
+                "zh": "再念一遍规律。",
+                "en": "Say the pattern again."
+              }
+            },
+            "scoring": "none",
+            "options": [
+              {
+                "optionId": "a",
+                "label": {
+                  "zh": "大",
+                  "en": "Big"
+                },
+                "correct": true
+              },
+              {
+                "optionId": "b",
+                "label": {
+                  "zh": "小",
+                  "en": "Small"
+                },
+                "correct": false
+              }
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "type": "sticker",
+        "sticker": {
+          "zh": "小火车贴纸",
+          "en": "Train sticker"
+        }
+      },
+      "text": {
+        "zh": "大、小、大、小。",
+        "en": "Big, small, big, small."
+      },
+      "explanation": {
+        "zh": "大、小，重复出现。",
+        "en": "Big and small repeat."
+      }
+    },
+    {
+      "pageId": "p08",
+      "pageNumber": 10,
+      "pageType": "content",
+      "title": {
+        "zh": "补上缺失车厢",
+        "en": "Fill the Missing Car",
+        "i18nKey": "math.fruit.p08.title"
+      },
+      "knowledgePoint": {
+        "id": "M9",
+        "level": "L2",
+        "name": {
+          "zh": "排序与规律",
+          "en": "Order and pattern"
+        }
+      },
+      "pageImage": {
+        "src": "/content/books/math/fruit-number-adventure/p08.webp",
+        "alt": {
+          "zh": "补上缺失车厢",
+          "en": "Fill the Missing Car"
+        }
+      },
+      "elements": [
+        {
+          "elementId": "math-p08-slot",
+          "type": "drag-item",
+          "label": {
+            "zh": "空车厢",
+            "en": "Empty car"
+          },
+          "anchor": {
+            "x": 0.5,
+            "y": 0.62
+          },
+          "hitArea": {
+            "shape": "rect",
+            "w": 0.14,
+            "h": 0.14
+          },
+          "behavior": {
+            "onTrigger": "drop-target",
+            "animation": "car-fill",
+            "stateChange": "slot-filled"
+          },
+          "bindKnowledgePoint": "M9",
+          "stage": "L2"
+        },
+        {
+          "elementId": "math-p08-piece",
+          "type": "drag-item",
+          "label": {
+            "zh": "大车厢",
+            "en": "Big car"
+          },
+          "anchor": {
+            "x": 0.78,
+            "y": 0.72
+          },
+          "hitArea": {
+            "shape": "rect",
+            "w": 0.12,
+            "h": 0.12
+          },
+          "behavior": {
+            "onTrigger": "drag-piece",
+            "animation": "drag",
+            "stateChange": "piece-dragged"
+          },
+          "bindKnowledgePoint": "M9",
+          "stage": "L2"
+        }
+      ],
+      "audio": {
+        "zh-CN": {
+          "text": "找一找，补上少的车厢。",
+          "src": "/audio/math/fruit-number-adventure/p08.zh.mp3",
+          "review": "pending"
+        },
+        "en-US": {
+          "text": "Find it and fill the missing car.",
+          "src": "/audio/math/fruit-number-adventure/p08.en.mp3",
+          "review": "pending"
+        }
+      },
+      "interaction": {
+        "interactionId": "math-fruit-p08",
+        "type": "pattern-fill",
+        "stage": "L2",
+        "autoPlay": true,
+        "prompt": {
+          "zh": "补上少的车厢。",
+          "en": "Fill in the missing car."
+        },
+        "task": {
+          "description": {
+            "zh": "补上缺失项",
+            "en": "Fill the missing item"
+          },
+          "mode": "drag",
+          "target": 1,
+          "acceptAnyOrder": true
+        },
+        "success": {
+          "zh": "车厢接好啦。",
+          "en": "The train is complete."
+        },
+        "retry": {
+          "zh": "再试一次，找找规律。",
+          "en": "Try again and look for the pattern."
+        },
+        "records": [
+          "drag-complete",
+          "pattern-solved"
+        ]
+      },
+      "quiz": {
+        "quizId": "math-fruit-p08-quiz",
+        "title": {
+          "zh": "做一做",
+          "en": "Let's Do It"
+        },
+        "scope": "page",
+        "scoring": "none",
+        "allowRetry": true,
+        "items": [
+          {
+            "itemId": "q1",
+            "type": "action",
+            "question": {
+              "zh": "把缺失的车厢拖到空位。",
+              "en": "Drag the missing car into place."
+            },
+            "feedback": {
+              "correct": {
+                "zh": "接好啦！",
+                "en": "It fits!"
+              },
+              "retry": {
+                "zh": "再看看前后车厢。",
+                "en": "Look at the cars before and after."
+              }
+            },
+            "scoring": "none"
+          }
+        ]
+      },
+      "feedback": {
+        "type": "sticker",
+        "sticker": {
+          "zh": "小火车贴纸",
+          "en": "Train sticker"
+        }
+      },
+      "text": {
+        "zh": "补上少的车厢。",
+        "en": "Fill in the missing car."
+      },
+      "explanation": {
+        "zh": "按规律补上缺失项。",
+        "en": "Fill the missing item by the pattern."
+      }
+    },
+    {
+      "pageId": "back-cover",
+      "pageNumber": 11,
+      "pageType": "back-cover",
+      "title": {
+        "zh": "果园长大了",
+        "en": "The Orchard Grows",
+        "i18nKey": "math.fruit.back.title"
+      },
+      "knowledgePoint": null,
+      "pageImage": {
+        "src": "/content/books/math/fruit-number-adventure/back-cover.webp",
+        "alt": {
+          "zh": "果园长大了",
+          "en": "The Orchard Grows"
+        }
+      },
+      "elements": [],
+      "audio": {
+        "zh-CN": {
+          "text": "果园长大啦！",
+          "src": "/audio/math/fruit-number-adventure/back-cover.zh.mp3",
+          "review": "pending"
+        },
+        "en-US": {
+          "text": "The orchard has grown!",
+          "src": "/audio/math/fruit-number-adventure/back-cover.en.mp3",
+          "review": "pending"
+        }
+      },
+      "interaction": {
+        "interactionId": "math-fruit-back",
+        "type": "sticker-stamp",
+        "stage": "L0",
+        "autoPlay": false,
+        "prompt": {
+          "zh": "收下果子贴纸。",
+          "en": "Take the fruit sticker."
+        },
+        "task": null,
+        "success": {
+          "zh": "又数了一遍，真好。",
+          "en": "You counted again. Lovely."
+        },
+        "retry": null,
+        "records": [
+          "sticker-earned"
+        ]
+      },
+      "quiz": null,
+      "feedback": {
+        "type": "sticker",
+        "sticker": {
+          "zh": "果子贴纸",
+          "en": "Fruit sticker"
+        }
+      },
+      "text": {
+        "zh": "果园长大啦！",
+        "en": "The orchard has grown!"
+      }
+    }
+  ],
+  "numberScope": {
+    "min": 1,
+    "max": 10,
+    "chantMax": 10,
+    "pointCountMax": 5,
+    "numeralDisplay": {
+      "default": false,
+      "audit": "3–5 岁是否显示阿拉伯数字待教研确认。"
+    }
+  },
+  "extensions": {
+    "arithmeticPreview": {
+      "status": "待教研确认",
+      "rationale": "交付说明要求「简单加减法」；权威首期规格将 M5/M6/M7 排除在 11 页结构外，故以扩展预案提供，不占用页面。",
+      "prerequisite": "M5 数的组成（5 的分合）",
+      "scope": {
+        "min": 1,
+        "max": 5,
+        "operations": [
+          "addition",
+          "subtraction"
+        ],
+        "displayMode": "objects-only"
+      },
+      "note": "仅在完成 M1/M2/M3 后由家长选择进入；不设限时、不记录错误次数。",
+      "activities": [
+        {
+          "activityId": "arith-add-2-1",
+          "type": "addition",
+          "prompt": {
+            "zh": "篮子里有两个苹果，又放进一个。一共几个？",
+            "en": "Two apples in the basket, then one more. How many in all?"
+          },
+          "objects": {
+            "start": 2,
+            "change": 1,
+            "answer": 3
+          },
+          "audio": {
+            "zh-CN": {
+              "text": "两个苹果，再放一个，一共三个。",
+              "src": "/audio/math/fruit-number-adventure/arith-add-2-1.zh.mp3",
+              "review": "pending"
+            },
+            "en-US": {
+              "text": "Two apples, then one more. Three in all.",
+              "src": "/audio/math/fruit-number-adventure/arith-add-2-1.en.mp3",
+              "review": "pending"
+            }
+          }
+        },
+        {
+          "activityId": "arith-sub-3-1",
+          "type": "subtraction",
+          "prompt": {
+            "zh": "盘子里有三个草莓，拿走一个。还剩几个？",
+            "en": "Three strawberries on the plate, take one away. How many are left?"
+          },
+          "objects": {
+            "start": 3,
+            "change": 1,
+            "answer": 2
+          },
+          "audio": {
+            "zh-CN": {
+              "text": "三个草莓，拿走一个，还剩两个。",
+              "src": "/audio/math/fruit-number-adventure/arith-sub-3-1.zh.mp3",
+              "review": "pending"
+            },
+            "en-US": {
+              "text": "Three strawberries, take one away. Two are left.",
+              "src": "/audio/math/fruit-number-adventure/arith-sub-3-1.en.mp3",
+              "review": "pending"
+            }
+          }
+        },
+        {
+          "activityId": "arith-add-2-2",
+          "type": "addition",
+          "prompt": {
+            "zh": "两堆水果，每堆两个。合起来几个？",
+            "en": "Two groups of two fruits. How many together?"
+          },
+          "objects": {
+            "start": 2,
+            "change": 2,
+            "answer": 4
+          },
+          "audio": {
+            "zh-CN": {
+              "text": "两个，再两个，合起来四个。",
+              "src": "/audio/math/fruit-number-adventure/arith-add-2-2.zh.mp3",
+              "review": "pending"
+            },
+            "en-US": {
+              "text": "Two and two together make four.",
+              "src": "/audio/math/fruit-number-adventure/arith-add-2-2.en.mp3",
+              "review": "pending"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "audit": {
+    "status": "部分待审核",
+    "flags": [
+      "阿拉伯数字是否显示待教研确认",
+      "简单加减法为规格外扩展，待教研确认",
+      "英文任务指令待审校"
+    ],
+    "note": "首期 11 页严格覆盖 M1/M2/M3/M9；加减法仅在 extensions 中提供预案。"
+  },
+  "sources": [
+    "product/wonderland-prd.md",
+    "product/book-content-specs.md",
+    "content/wonderland-knowledge-outline.md"
+  ],
+  "notes": [
+    "数字范围 1–10 体现在唱数与 numberScope；3–5 岁点数上限为 5。",
+    "互动含可拖拽水果、点击计数、篮子/餐盘分类。",
+    "首期不含 M5/M6/M7 正式页；简单加减法见 extensions.arithmeticPreview，标记待教研确认。"
+  ]
+}

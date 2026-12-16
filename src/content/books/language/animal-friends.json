@@ -1,0 +1,2295 @@
+{
+  "schemaVersion": "1.0.0",
+  "bookId": "animal-friends",
+  "title": {
+    "zh": "动物朋友",
+    "en": "Animal Friends",
+    "i18nKey": "book.language.animal.title"
+  },
+  "category": {
+    "id": "language",
+    "slug": "language",
+    "order": 3,
+    "title": {
+      "zh": "学语言",
+      "en": "Language",
+      "i18nKey": "category.language"
+    }
+  },
+  "ageRange": {
+    "primary": "3-5",
+    "variants": [
+      "3-5",
+      "6-8"
+    ],
+    "note": "首期实现 3–5 岁基线：L1–L4；6–8 岁的 L5–L10 预留，不在本内容包内。"
+  },
+  "cover": {
+    "image": "/content/books/language/animal-friends/cover.webp",
+    "titleText": {
+      "zh": "动物朋友 / Animal Friends",
+      "en": "Animal Friends",
+      "i18nKey": "language.animal.cover.title"
+    },
+    "authorLine": {
+      "zh": "Wonderland 奇妙星球",
+      "en": "Wonderland",
+      "i18nKey": "publisher.wonderland"
+    },
+    "audio": {
+      "zh-CN": {
+        "text": "动物朋友。",
+        "src": "/audio/language/animal-friends/cover.zh.mp3",
+        "review": "pending"
+      },
+      "en-US": {
+        "text": "Animal Friends.",
+        "src": "/audio/language/animal-friends/cover.en.mp3",
+        "review": "pending"
+      }
+    },
+    "elements": [
+      {
+        "elementId": "lang-cover-open",
+        "type": "book-cover",
+        "label": {
+          "zh": "动物朋友",
+          "en": "Animal Friends",
+          "i18nKey": "language.animal.cover.title"
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5,
+          "z": 0.2
+        },
+        "hitArea": {
+          "shape": "rect",
+          "w": 0.6,
+          "h": 0.7
+        },
+        "behavior": {
+          "onTrigger": "open-book",
+          "animation": "cover-open",
+          "revealsText": true
+        },
+        "stage": "L0"
+      }
+    ],
+    "interaction": {
+      "interactionId": "language-animal-cover",
+      "type": "cover-open",
+      "stage": "L0",
+      "autoPlay": false,
+      "prompt": {
+        "zh": "打开这本书。",
+        "en": "Open the book."
+      },
+      "task": null,
+      "success": {
+        "zh": "封面打开啦。",
+        "en": "The cover opens."
+      },
+      "retry": null,
+      "records": [
+        "cover-open"
+      ]
+    }
+  },
+  "pageImage": {
+    "width": 1920,
+    "height": 1080,
+    "format": "webp",
+    "safeArea": {
+      "x": 0.08,
+      "y": 0.12,
+      "w": 0.84,
+      "h": 0.76
+    },
+    "backgroundToken": "--wl-bg-meadow"
+  },
+  "elements": [
+    {
+      "type": "book-cover",
+      "description": "3D 封面，可开合",
+      "defaultBehavior": "点击翻开"
+    },
+    {
+      "type": "animal",
+      "description": "可点击的 3D 动物",
+      "defaultBehavior": "显示中英文名称并播放发音"
+    },
+    {
+      "type": "sound-button",
+      "description": "播放动物叫声",
+      "defaultBehavior": "播放拟声词"
+    },
+    {
+      "type": "color-swatch",
+      "description": "颜色选择块",
+      "defaultBehavior": "给动物涂色"
+    },
+    {
+      "type": "microphone",
+      "description": "跟读小话筒（默认关闭）",
+      "defaultBehavior": "家长授权后录音跟读，不保存"
+    },
+    {
+      "type": "sticker",
+      "description": "完成后的动物印章",
+      "defaultBehavior": "收集到贴纸册"
+    }
+  ],
+  "audio": {
+    "defaultLocale": "zh-CN",
+    "locales": [
+      "zh-CN",
+      "en-US"
+    ],
+    "voiceStatus": "TTS 占位；真人发音 vs TTS 待产品确认，英文发音待母语审校。",
+    "baseDir": "/audio/language/animal-friends/",
+    "tracks": [
+      {
+        "key": "animal-friends.cover.zh-cn",
+        "pageId": "cover",
+        "locale": "zh-CN",
+        "text": "动物朋友。",
+        "src": "/audio/language/animal-friends/cover.zh.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "animal-friends.cover.en-us",
+        "pageId": "cover",
+        "locale": "en-US",
+        "text": "Animal Friends.",
+        "src": "/audio/language/animal-friends/cover.en.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "animal-friends.toc.zh-cn",
+        "pageId": "toc",
+        "locale": "zh-CN",
+        "text": "目录。八页，认识新朋友。",
+        "src": "/audio/language/animal-friends/toc.zh.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "animal-friends.toc.en-us",
+        "pageId": "toc",
+        "locale": "en-US",
+        "text": "Contents. Eight pages, new friends.",
+        "src": "/audio/language/animal-friends/toc.en.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "animal-friends.p01.zh-cn",
+        "pageId": "p01",
+        "locale": "zh-CN",
+        "text": "草丛里有谁？",
+        "src": "/audio/language/animal-friends/p01.zh.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "animal-friends.p01.en-us",
+        "pageId": "p01",
+        "locale": "en-US",
+        "text": "Who is in the grass?",
+        "src": "/audio/language/animal-friends/p01.en.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "animal-friends.p02.zh-cn",
+        "pageId": "p02",
+        "locale": "zh-CN",
+        "text": "点一点，它是谁？",
+        "src": "/audio/language/animal-friends/p02.zh.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "animal-friends.p02.en-us",
+        "pageId": "p02",
+        "locale": "en-US",
+        "text": "Who is it? It's a cat.",
+        "src": "/audio/language/animal-friends/p02.en.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "animal-friends.p03.zh-cn",
+        "pageId": "p03",
+        "locale": "zh-CN",
+        "text": "听一听，谁在叫？",
+        "src": "/audio/language/animal-friends/p03.zh.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "animal-friends.p03.en-us",
+        "pageId": "p03",
+        "locale": "en-US",
+        "text": "Listen! Woof, woof. Who is calling?",
+        "src": "/audio/language/animal-friends/p03.en.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "animal-friends.p04.zh-cn",
+        "pageId": "p04",
+        "locale": "zh-CN",
+        "text": "听声音，找朋友。",
+        "src": "/audio/language/animal-friends/p04.zh.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "animal-friends.p04.en-us",
+        "pageId": "p04",
+        "locale": "en-US",
+        "text": "Listen! Which animal?",
+        "src": "/audio/language/animal-friends/p04.en.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "animal-friends.p05.zh-cn",
+        "pageId": "p05",
+        "locale": "zh-CN",
+        "text": "红色的小鸟。",
+        "src": "/audio/language/animal-friends/p05.zh.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "animal-friends.p05.en-us",
+        "pageId": "p05",
+        "locale": "en-US",
+        "text": "A red bird.",
+        "src": "/audio/language/animal-friends/p05.en.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "animal-friends.p06.zh-cn",
+        "pageId": "p06",
+        "locale": "zh-CN",
+        "text": "涂一涂，说一说。",
+        "src": "/audio/language/animal-friends/p06.zh.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "animal-friends.p06.en-us",
+        "pageId": "p06",
+        "locale": "en-US",
+        "text": "A blue bird.",
+        "src": "/audio/language/animal-friends/p06.en.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "animal-friends.p07.zh-cn",
+        "pageId": "p07",
+        "locale": "zh-CN",
+        "text": "这是小熊，我喜欢小熊。",
+        "src": "/audio/language/animal-friends/p07.zh.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "animal-friends.p07.en-us",
+        "pageId": "p07",
+        "locale": "en-US",
+        "text": "This is a bear. I like the bear.",
+        "src": "/audio/language/animal-friends/p07.en.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "animal-friends.p08.zh-cn",
+        "pageId": "p08",
+        "locale": "zh-CN",
+        "text": "跟我读一读。",
+        "src": "/audio/language/animal-friends/p08.zh.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "animal-friends.p08.en-us",
+        "pageId": "p08",
+        "locale": "en-US",
+        "text": "This is a bear. I like the bear.",
+        "src": "/audio/language/animal-friends/p08.en.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "animal-friends.back-cover.zh-cn",
+        "pageId": "back-cover",
+        "locale": "zh-CN",
+        "text": "动物朋友，再见！",
+        "src": "/audio/language/animal-friends/back-cover.zh.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "animal-friends.back-cover.en-us",
+        "pageId": "back-cover",
+        "locale": "en-US",
+        "text": "Goodbye, animal friends!",
+        "src": "/audio/language/animal-friends/back-cover.en.mp3",
+        "review": "pending"
+      }
+    ]
+  },
+  "interaction": {
+    "autoNarration": {
+      "3-5": true,
+      "6-8": false
+    },
+    "zeroFailure": true,
+    "maxAnimationSeconds": 4,
+    "skippable": true,
+    "feedbackStyle": "动物印章、贴纸册；不评分、不排名。",
+    "recordPolicy": "仅记录跟读次数与主动说词次数；不做发音评分、不保存录音、不上传。"
+  },
+  "quiz": {
+    "quizId": "language-animal-book-quiz",
+    "title": {
+      "zh": "听一听，说一说",
+      "en": "Listen and Say"
+    },
+    "scope": "book",
+    "scoring": "none",
+    "allowRetry": true,
+    "items": [
+      {
+        "itemId": "bq1",
+        "type": "single-choice",
+        "question": {
+          "zh": "「It's a duck.」说的是哪一只？",
+          "en": "Which one is \"It's a duck.\"?"
+        },
+        "feedback": {
+          "correct": {
+            "zh": "真棒！",
+            "en": "Great!"
+          },
+          "retry": {
+            "zh": "再试一次，没关系。",
+            "en": "Let's try again."
+          }
+        },
+        "scoring": "none",
+        "options": [
+          {
+            "optionId": "a",
+            "label": {
+              "zh": "鸭子",
+              "en": "Duck"
+            },
+            "correct": true
+          },
+          {
+            "optionId": "b",
+            "label": {
+              "zh": "小狗",
+              "en": "Dog"
+            },
+            "correct": false
+          },
+          {
+            "optionId": "c",
+            "label": {
+              "zh": "小鸟",
+              "en": "Bird"
+            },
+            "correct": false
+          }
+        ]
+      },
+      {
+        "itemId": "bq2",
+        "type": "single-choice",
+        "question": {
+          "zh": "a brown bear 是什么颜色？",
+          "en": "What color is a brown bear?"
+        },
+        "feedback": {
+          "correct": {
+            "zh": "真棒！",
+            "en": "Great!"
+          },
+          "retry": {
+            "zh": "再试一次，没关系。",
+            "en": "Let's try again."
+          }
+        },
+        "scoring": "none",
+        "options": [
+          {
+            "optionId": "a",
+            "label": {
+              "zh": "棕色",
+              "en": "Brown"
+            },
+            "correct": true
+          },
+          {
+            "optionId": "b",
+            "label": {
+              "zh": "蓝色",
+              "en": "Blue"
+            },
+            "correct": false
+          },
+          {
+            "optionId": "c",
+            "label": {
+              "zh": "黄色",
+              "en": "Yellow"
+            },
+            "correct": false
+          }
+        ]
+      },
+      {
+        "itemId": "bq3",
+        "type": "single-choice",
+        "question": {
+          "zh": "「I like the bird.」是什么意思？",
+          "en": "What does \"I like the bird.\" mean?"
+        },
+        "feedback": {
+          "correct": {
+            "zh": "真棒！",
+            "en": "Great!"
+          },
+          "retry": {
+            "zh": "再试一次，没关系。",
+            "en": "Let's try again."
+          }
+        },
+        "scoring": "none",
+        "options": [
+          {
+            "optionId": "a",
+            "label": {
+              "zh": "我喜欢小鸟",
+              "en": "I like the bird"
+            },
+            "correct": true
+          },
+          {
+            "optionId": "b",
+            "label": {
+              "zh": "小鸟在飞",
+              "en": "The bird is flying"
+            },
+            "correct": false
+          },
+          {
+            "optionId": "c",
+            "label": {
+              "zh": "小鸟饿了",
+              "en": "The bird is hungry"
+            },
+            "correct": false
+          }
+        ]
+      }
+    ]
+  },
+  "translations": {
+    "defaultLocale": "zh-CN",
+    "locales": [
+      "zh-CN",
+      "en-US"
+    ],
+    "fallback": "zh-CN",
+    "status": "教学级双语：中文负责理解，英文负责听与说；中文先行、英文跟随，待产品验证。",
+    "review": {
+      "en": {
+        "status": "pending",
+        "note": "全部英文文案待母语审校；拟声词与颜色词序待审核。"
+      }
+    },
+    "notes": [
+      "不逐词翻译，不中英混读同一句；同一知识点用同一画面承载。",
+      "切换语言时页文字与该页语音资源同步切换。",
+      "已预留其他语言键位，新增语言不改页面结构。"
+    ]
+  },
+  "pages": [
+    {
+      "pageId": "cover",
+      "pageNumber": 1,
+      "pageType": "cover",
+      "title": {
+        "zh": "动物朋友",
+        "en": "Animal Friends",
+        "i18nKey": "language.animal.cover.title"
+      },
+      "knowledgePoint": null,
+      "pageImage": {
+        "src": "/content/books/language/animal-friends/cover.webp",
+        "alt": {
+          "zh": "动物朋友",
+          "en": "Animal Friends"
+        }
+      },
+      "elements": [
+        {
+          "elementId": "lang-cover-open",
+          "type": "book-cover",
+          "label": {
+            "zh": "动物朋友",
+            "en": "Animal Friends",
+            "i18nKey": "language.animal.cover.title"
+          },
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5,
+            "z": 0.2
+          },
+          "hitArea": {
+            "shape": "rect",
+            "w": 0.6,
+            "h": 0.7
+          },
+          "behavior": {
+            "onTrigger": "open-book",
+            "animation": "cover-open",
+            "revealsText": true
+          },
+          "stage": "L0"
+        }
+      ],
+      "audio": {
+        "zh-CN": {
+          "text": "动物朋友。",
+          "src": "/audio/language/animal-friends/cover.zh.mp3",
+          "review": "pending"
+        },
+        "en-US": {
+          "text": "Animal Friends.",
+          "src": "/audio/language/animal-friends/cover.en.mp3",
+          "review": "pending"
+        }
+      },
+      "interaction": {
+        "interactionId": "language-animal-cover",
+        "type": "cover-open",
+        "stage": "L0",
+        "autoPlay": false,
+        "prompt": {
+          "zh": "打开这本书。",
+          "en": "Open the book."
+        },
+        "task": null,
+        "success": {
+          "zh": "封面打开啦。",
+          "en": "The cover opens."
+        },
+        "retry": null,
+        "records": [
+          "cover-open"
+        ]
+      },
+      "quiz": null,
+      "feedback": {
+        "type": "sticker",
+        "sticker": {
+          "zh": "动物贴纸",
+          "en": "Animal sticker"
+        }
+      }
+    },
+    {
+      "pageId": "toc",
+      "pageNumber": 2,
+      "pageType": "toc",
+      "title": {
+        "zh": "目录",
+        "en": "Contents",
+        "i18nKey": "language.animal.toc.title"
+      },
+      "knowledgePoint": null,
+      "pageImage": {
+        "src": "/content/books/language/animal-friends/toc.webp",
+        "alt": {
+          "zh": "目录",
+          "en": "Contents"
+        }
+      },
+      "elements": [],
+      "audio": {
+        "zh-CN": {
+          "text": "目录。八页，认识新朋友。",
+          "src": "/audio/language/animal-friends/toc.zh.mp3",
+          "review": "pending"
+        },
+        "en-US": {
+          "text": "Contents. Eight pages, new friends.",
+          "src": "/audio/language/animal-friends/toc.en.mp3",
+          "review": "pending"
+        }
+      },
+      "interaction": {
+        "interactionId": "language-animal-toc",
+        "type": "toc-navigate",
+        "stage": "L0",
+        "autoPlay": true,
+        "prompt": {
+          "zh": "想看哪一页？",
+          "en": "Which page shall we read?"
+        },
+        "task": null,
+        "success": {
+          "zh": "到这一页啦。",
+          "en": "Here we are."
+        },
+        "retry": null,
+        "records": [
+          "toc-select"
+        ]
+      },
+      "quiz": null,
+      "feedback": {
+        "type": "sticker",
+        "sticker": {
+          "zh": "目录贴纸",
+          "en": "Contents sticker"
+        }
+      },
+      "text": {
+        "zh": "八页，认识新朋友。",
+        "en": "Eight pages, new friends."
+      },
+      "toc": {
+        "entries": [
+          {
+            "targetPageId": "p01",
+            "label": {
+              "zh": "草丛里的朋友",
+              "en": "Friends in the Grass",
+              "i18nKey": "language.animal.p01.title"
+            }
+          },
+          {
+            "targetPageId": "p02",
+            "label": {
+              "zh": "动物躲猫猫",
+              "en": "Animal Peekaboo",
+              "i18nKey": "language.animal.p02.title"
+            }
+          },
+          {
+            "targetPageId": "p03",
+            "label": {
+              "zh": "谁在叫",
+              "en": "Who Is Calling",
+              "i18nKey": "language.animal.p03.title"
+            }
+          },
+          {
+            "targetPageId": "p04",
+            "label": {
+              "zh": "听声找朋友",
+              "en": "Find the Friend by Sound",
+              "i18nKey": "language.animal.p04.title"
+            }
+          },
+          {
+            "targetPageId": "p05",
+            "label": {
+              "zh": "彩色的朋友",
+              "en": "Colorful Friends",
+              "i18nKey": "language.animal.p05.title"
+            }
+          },
+          {
+            "targetPageId": "p06",
+            "label": {
+              "zh": "颜色涂涂",
+              "en": "Color and Say",
+              "i18nKey": "language.animal.p06.title"
+            }
+          },
+          {
+            "targetPageId": "p07",
+            "label": {
+              "zh": "我会说",
+              "en": "I Can Say",
+              "i18nKey": "language.animal.p07.title"
+            }
+          },
+          {
+            "targetPageId": "p08",
+            "label": {
+              "zh": "跟读小话筒",
+              "en": "Repeat with the Microphone",
+              "i18nKey": "language.animal.p08.title"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "pageId": "p01",
+      "pageNumber": 3,
+      "pageType": "content",
+      "title": {
+        "zh": "草丛里的朋友",
+        "en": "Friends in the Grass",
+        "i18nKey": "language.animal.p01.title"
+      },
+      "knowledgePoint": {
+        "id": "L1",
+        "level": "L1",
+        "name": {
+          "zh": "核心动物名词",
+          "en": "Core animal nouns"
+        }
+      },
+      "pageImage": {
+        "src": "/content/books/language/animal-friends/p01.webp",
+        "alt": {
+          "zh": "草丛里的朋友",
+          "en": "Friends in the Grass"
+        }
+      },
+      "elements": [
+        {
+          "elementId": "lang-p01-cat",
+          "type": "animal",
+          "label": {
+            "zh": "小猫",
+            "en": "Cat"
+          },
+          "anchor": {
+            "x": 0.3,
+            "y": 0.55,
+            "z": 0.3
+          },
+          "hitArea": {
+            "shape": "circle",
+            "radius": 0.09
+          },
+          "behavior": {
+            "onTrigger": "play-pronunciation",
+            "animation": "peek-out",
+            "stateChange": "revealed",
+            "revealsText": true
+          },
+          "bindKnowledgePoint": "L1",
+          "stage": "L1"
+        },
+        {
+          "elementId": "lang-p01-dog",
+          "type": "animal",
+          "label": {
+            "zh": "小狗",
+            "en": "Dog"
+          },
+          "anchor": {
+            "x": 0.68,
+            "y": 0.5,
+            "z": 0.3
+          },
+          "hitArea": {
+            "shape": "circle",
+            "radius": 0.09
+          },
+          "behavior": {
+            "onTrigger": "play-pronunciation",
+            "animation": "peek-out",
+            "stateChange": "revealed",
+            "revealsText": true
+          },
+          "bindKnowledgePoint": "L1",
+          "stage": "L1"
+        }
+      ],
+      "audio": {
+        "zh-CN": {
+          "text": "草丛里有谁？",
+          "src": "/audio/language/animal-friends/p01.zh.mp3",
+          "review": "pending"
+        },
+        "en-US": {
+          "text": "Who is in the grass?",
+          "src": "/audio/language/animal-friends/p01.en.mp3",
+          "review": "pending"
+        }
+      },
+      "interaction": {
+        "interactionId": "language-animal-p01",
+        "type": "hide-and-seek",
+        "stage": "L1",
+        "autoPlay": true,
+        "prompt": {
+          "zh": "草丛里有谁？",
+          "en": "Who is in the grass?"
+        },
+        "task": null,
+        "success": {
+          "zh": "草丛里朋友多。",
+          "en": "There are friends in the grass."
+        },
+        "retry": null,
+        "records": [
+          "observe"
+        ]
+      },
+      "quiz": {
+        "quizId": "language-animal-p01-quiz",
+        "title": {
+          "zh": "找一找",
+          "en": "Find It"
+        },
+        "scope": "page",
+        "scoring": "none",
+        "allowRetry": true,
+        "items": [
+          {
+            "itemId": "q1",
+            "type": "action",
+            "question": {
+              "zh": "点一点草丛，找出小猫。",
+              "en": "Tap the grass and find the cat."
+            },
+            "feedback": {
+              "correct": {
+                "zh": "找到小猫啦。",
+                "en": "You found the cat."
+              },
+              "retry": {
+                "zh": "再点一点草丛。",
+                "en": "Tap the grass again."
+              }
+            },
+            "scoring": "none"
+          }
+        ]
+      },
+      "feedback": {
+        "type": "sticker",
+        "sticker": {
+          "zh": "小猫贴纸",
+          "en": "Cat sticker"
+        }
+      },
+      "text": {
+        "zh": "草丛里有谁？",
+        "en": "Who is in the grass?"
+      },
+      "explanation": {
+        "zh": "先听中文，再听英文。",
+        "en": "Listen in Chinese, then in English."
+      }
+    },
+    {
+      "pageId": "p02",
+      "pageNumber": 4,
+      "pageType": "content",
+      "title": {
+        "zh": "动物躲猫猫",
+        "en": "Animal Peekaboo",
+        "i18nKey": "language.animal.p02.title"
+      },
+      "knowledgePoint": {
+        "id": "L1",
+        "level": "L1",
+        "name": {
+          "zh": "核心动物名词",
+          "en": "Core animal nouns"
+        }
+      },
+      "pageImage": {
+        "src": "/content/books/language/animal-friends/p02.webp",
+        "alt": {
+          "zh": "动物躲猫猫",
+          "en": "Animal Peekaboo"
+        }
+      },
+      "elements": [
+        {
+          "elementId": "lang-p02-cat",
+          "type": "animal",
+          "label": {
+            "zh": "小猫",
+            "en": "Cat"
+          },
+          "anchor": {
+            "x": 0.25,
+            "y": 0.55,
+            "z": 0.3
+          },
+          "hitArea": {
+            "shape": "circle",
+            "radius": 0.09
+          },
+          "behavior": {
+            "onTrigger": "play-pronunciation",
+            "animation": "peek-out",
+            "stateChange": "revealed",
+            "revealsText": true
+          },
+          "bindKnowledgePoint": "L1",
+          "stage": "L1"
+        },
+        {
+          "elementId": "lang-p02-dog",
+          "type": "animal",
+          "label": {
+            "zh": "小狗",
+            "en": "Dog"
+          },
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5,
+            "z": 0.3
+          },
+          "hitArea": {
+            "shape": "circle",
+            "radius": 0.09
+          },
+          "behavior": {
+            "onTrigger": "play-pronunciation",
+            "animation": "peek-out",
+            "stateChange": "revealed",
+            "revealsText": true
+          },
+          "bindKnowledgePoint": "L1",
+          "stage": "L1"
+        },
+        {
+          "elementId": "lang-p02-rabbit",
+          "type": "animal",
+          "label": {
+            "zh": "兔子",
+            "en": "Rabbit"
+          },
+          "anchor": {
+            "x": 0.75,
+            "y": 0.56,
+            "z": 0.3
+          },
+          "hitArea": {
+            "shape": "circle",
+            "radius": 0.09
+          },
+          "behavior": {
+            "onTrigger": "play-pronunciation",
+            "animation": "peek-out",
+            "stateChange": "revealed",
+            "revealsText": true
+          },
+          "bindKnowledgePoint": "L1",
+          "stage": "L1"
+        }
+      ],
+      "audio": {
+        "zh-CN": {
+          "text": "点一点，它是谁？",
+          "src": "/audio/language/animal-friends/p02.zh.mp3",
+          "review": "pending"
+        },
+        "en-US": {
+          "text": "Who is it? It's a cat.",
+          "src": "/audio/language/animal-friends/p02.en.mp3",
+          "review": "pending"
+        }
+      },
+      "interaction": {
+        "interactionId": "language-animal-p02",
+        "type": "tap-reveal",
+        "stage": "L1",
+        "autoPlay": true,
+        "prompt": {
+          "zh": "点一点，它是谁？",
+          "en": "Tap and see: who is it?"
+        },
+        "task": {
+          "description": {
+            "zh": "点一点动物，听名称",
+            "en": "Tap an animal to hear its name"
+          },
+          "mode": "tap",
+          "target": 1,
+          "acceptAnyOrder": true
+        },
+        "success": {
+          "zh": "它是小猫。",
+          "en": "It's a cat."
+        },
+        "retry": {
+          "zh": "再点一只看看。",
+          "en": "Tap another one."
+        },
+        "records": [
+          "tap-count",
+          "word-said"
+        ]
+      },
+      "quiz": {
+        "quizId": "language-animal-p02-quiz",
+        "title": {
+          "zh": "听一听",
+          "en": "Listen"
+        },
+        "scope": "page",
+        "scoring": "none",
+        "allowRetry": true,
+        "items": [
+          {
+            "itemId": "q1",
+            "type": "single-choice",
+            "question": {
+              "zh": "这是谁？",
+              "en": "Who is this?"
+            },
+            "feedback": {
+              "correct": {
+                "zh": "是小猫。",
+                "en": "It's a cat."
+              },
+              "retry": {
+                "zh": "再听一次名称。",
+                "en": "Listen to the name again."
+              }
+            },
+            "scoring": "none",
+            "options": [
+              {
+                "optionId": "a",
+                "label": {
+                  "zh": "猫",
+                  "en": "Cat"
+                },
+                "correct": true
+              },
+              {
+                "optionId": "b",
+                "label": {
+                  "zh": "狗",
+                  "en": "Dog"
+                },
+                "correct": false
+              },
+              {
+                "optionId": "c",
+                "label": {
+                  "zh": "兔子",
+                  "en": "Rabbit"
+                },
+                "correct": false
+              }
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "type": "sticker",
+        "sticker": {
+          "zh": "小猫贴纸",
+          "en": "Cat sticker"
+        }
+      },
+      "text": {
+        "zh": "点一点，它是谁？",
+        "en": "Tap and see: who is it?"
+      },
+      "explanation": {
+        "zh": "点动物，听名称。",
+        "en": "Tap an animal to hear its name."
+      }
+    },
+    {
+      "pageId": "p03",
+      "pageNumber": 5,
+      "pageType": "content",
+      "title": {
+        "zh": "谁在叫",
+        "en": "Who Is Calling",
+        "i18nKey": "language.animal.p03.title"
+      },
+      "knowledgePoint": {
+        "id": "L2",
+        "level": "L1",
+        "name": {
+          "zh": "动物叫声与拟声词",
+          "en": "Animal sounds"
+        }
+      },
+      "pageImage": {
+        "src": "/content/books/language/animal-friends/p03.webp",
+        "alt": {
+          "zh": "谁在叫",
+          "en": "Who Is Calling"
+        }
+      },
+      "elements": [
+        {
+          "elementId": "lang-p03-sound",
+          "type": "sound-button",
+          "label": {
+            "zh": "叫声",
+            "en": "Animal sound"
+          },
+          "anchor": {
+            "x": 0.5,
+            "y": 0.4
+          },
+          "hitArea": {
+            "shape": "circle",
+            "radius": 0.1
+          },
+          "behavior": {
+            "onTrigger": "play-sound",
+            "animation": "sound-wave",
+            "sfx": "/audio/language/animal-friends/sfx-dog-woof.mp3",
+            "revealsText": true
+          },
+          "bindKnowledgePoint": "L2",
+          "stage": "L1"
+        }
+      ],
+      "audio": {
+        "zh-CN": {
+          "text": "听一听，谁在叫？",
+          "src": "/audio/language/animal-friends/p03.zh.mp3",
+          "review": "pending"
+        },
+        "en-US": {
+          "text": "Listen! Woof, woof. Who is calling?",
+          "src": "/audio/language/animal-friends/p03.en.mp3",
+          "review": "pending"
+        }
+      },
+      "interaction": {
+        "interactionId": "language-animal-p03",
+        "type": "sound-observe",
+        "stage": "L1",
+        "autoPlay": true,
+        "prompt": {
+          "zh": "听一听，谁在叫？",
+          "en": "Listen! Who is calling?"
+        },
+        "task": null,
+        "success": {
+          "zh": "是小狗在叫。",
+          "en": "It's a dog."
+        },
+        "retry": null,
+        "records": [
+          "sound-played"
+        ]
+      },
+      "quiz": {
+        "quizId": "language-animal-p03-quiz",
+        "title": {
+          "zh": "听一听",
+          "en": "Listen"
+        },
+        "scope": "page",
+        "scoring": "none",
+        "allowRetry": true,
+        "items": [
+          {
+            "itemId": "q1",
+            "type": "single-choice",
+            "question": {
+              "zh": "Woof! Woof! 是谁？",
+              "en": "Woof! Woof! Who is it?"
+            },
+            "feedback": {
+              "correct": {
+                "zh": "是小狗。",
+                "en": "It's a dog."
+              },
+              "retry": {
+                "zh": "再听一次叫声。",
+                "en": "Listen to the sound again."
+              }
+            },
+            "scoring": "none",
+            "options": [
+              {
+                "optionId": "a",
+                "label": {
+                  "zh": "狗",
+                  "en": "Dog"
+                },
+                "correct": true
+              },
+              {
+                "optionId": "b",
+                "label": {
+                  "zh": "猫",
+                  "en": "Cat"
+                },
+                "correct": false
+              },
+              {
+                "optionId": "c",
+                "label": {
+                  "zh": "鸭子",
+                  "en": "Duck"
+                },
+                "correct": false
+              }
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "type": "sticker",
+        "sticker": {
+          "zh": "小狗贴纸",
+          "en": "Dog sticker"
+        }
+      },
+      "text": {
+        "zh": "听一听，谁在叫？",
+        "en": "Listen! Who is calling?"
+      },
+      "explanation": {
+        "zh": "英文拟声词，听声音找动物。",
+        "en": "English sound words help us find animals."
+      },
+      "notes": [
+        "拟声词以英文为主还是双语并列待人工审核。"
+      ]
+    },
+    {
+      "pageId": "p04",
+      "pageNumber": 6,
+      "pageType": "content",
+      "title": {
+        "zh": "听声找朋友",
+        "en": "Find the Friend by Sound",
+        "i18nKey": "language.animal.p04.title"
+      },
+      "knowledgePoint": {
+        "id": "L2",
+        "level": "L1",
+        "name": {
+          "zh": "动物叫声与拟声词",
+          "en": "Animal sounds"
+        }
+      },
+      "pageImage": {
+        "src": "/content/books/language/animal-friends/p04.webp",
+        "alt": {
+          "zh": "听声找朋友",
+          "en": "Find the Friend by Sound"
+        }
+      },
+      "elements": [
+        {
+          "elementId": "lang-p04-duck",
+          "type": "animal",
+          "label": {
+            "zh": "鸭子",
+            "en": "Duck"
+          },
+          "anchor": {
+            "x": 0.3,
+            "y": 0.58
+          },
+          "hitArea": {
+            "shape": "circle",
+            "radius": 0.09
+          },
+          "behavior": {
+            "onTrigger": "select-animal",
+            "animation": "duck-quack",
+            "revealsText": true
+          },
+          "bindKnowledgePoint": "L2",
+          "stage": "L1"
+        },
+        {
+          "elementId": "lang-p04-dog",
+          "type": "animal",
+          "label": {
+            "zh": "小狗",
+            "en": "Dog"
+          },
+          "anchor": {
+            "x": 0.5,
+            "y": 0.58
+          },
+          "hitArea": {
+            "shape": "circle",
+            "radius": 0.09
+          },
+          "behavior": {
+            "onTrigger": "select-animal",
+            "animation": "dog-bark",
+            "revealsText": true
+          },
+          "bindKnowledgePoint": "L2",
+          "stage": "L1"
+        },
+        {
+          "elementId": "lang-p04-bird",
+          "type": "animal",
+          "label": {
+            "zh": "小鸟",
+            "en": "Bird"
+          },
+          "anchor": {
+            "x": 0.7,
+            "y": 0.58
+          },
+          "hitArea": {
+            "shape": "circle",
+            "radius": 0.09
+          },
+          "behavior": {
+            "onTrigger": "select-animal",
+            "animation": "bird-flap",
+            "revealsText": true
+          },
+          "bindKnowledgePoint": "L2",
+          "stage": "L1"
+        }
+      ],
+      "audio": {
+        "zh-CN": {
+          "text": "听声音，找朋友。",
+          "src": "/audio/language/animal-friends/p04.zh.mp3",
+          "review": "pending"
+        },
+        "en-US": {
+          "text": "Listen! Which animal?",
+          "src": "/audio/language/animal-friends/p04.en.mp3",
+          "review": "pending"
+        }
+      },
+      "interaction": {
+        "interactionId": "language-animal-p04",
+        "type": "sound-match",
+        "stage": "L1",
+        "autoPlay": true,
+        "prompt": {
+          "zh": "听声音，找朋友。",
+          "en": "Listen and find the friend."
+        },
+        "task": null,
+        "success": {
+          "zh": "找到啦，是鸭子。",
+          "en": "You found it: a duck."
+        },
+        "retry": {
+          "zh": "再听一次声音。",
+          "en": "Listen again."
+        },
+        "records": [
+          "sound-match"
+        ]
+      },
+      "quiz": {
+        "quizId": "language-animal-p04-quiz",
+        "title": {
+          "zh": "找一找",
+          "en": "Find It"
+        },
+        "scope": "page",
+        "scoring": "none",
+        "allowRetry": true,
+        "items": [
+          {
+            "itemId": "q1",
+            "type": "single-choice",
+            "question": {
+              "zh": "Quack! Quack! 是谁？",
+              "en": "Quack! Quack! Who is it?"
+            },
+            "feedback": {
+              "correct": {
+                "zh": "是鸭子。",
+                "en": "It's a duck."
+              },
+              "retry": {
+                "zh": "再听一次声音。",
+                "en": "Listen again."
+              }
+            },
+            "scoring": "none",
+            "options": [
+              {
+                "optionId": "a",
+                "label": {
+                  "zh": "鸭子",
+                  "en": "Duck"
+                },
+                "correct": true
+              },
+              {
+                "optionId": "b",
+                "label": {
+                  "zh": "狗",
+                  "en": "Dog"
+                },
+                "correct": false
+              },
+              {
+                "optionId": "c",
+                "label": {
+                  "zh": "小鸟",
+                  "en": "Bird"
+                },
+                "correct": false
+              }
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "type": "sticker",
+        "sticker": {
+          "zh": "鸭子贴纸",
+          "en": "Duck sticker"
+        }
+      },
+      "text": {
+        "zh": "听声音，找朋友。",
+        "en": "Listen and find the friend."
+      }
+    },
+    {
+      "pageId": "p05",
+      "pageNumber": 7,
+      "pageType": "content",
+      "title": {
+        "zh": "彩色的朋友",
+        "en": "Colorful Friends",
+        "i18nKey": "language.animal.p05.title"
+      },
+      "knowledgePoint": {
+        "id": "L3",
+        "level": "L2",
+        "name": {
+          "zh": "颜色 + 动物",
+          "en": "Color plus animal"
+        }
+      },
+      "pageImage": {
+        "src": "/content/books/language/animal-friends/p05.webp",
+        "alt": {
+          "zh": "彩色的朋友",
+          "en": "Colorful Friends"
+        }
+      },
+      "elements": [
+        {
+          "elementId": "lang-p05-bird",
+          "type": "animal",
+          "label": {
+            "zh": "红色的小鸟",
+            "en": "A red bird"
+          },
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "hitArea": {
+            "shape": "circle",
+            "radius": 0.12
+          },
+          "behavior": {
+            "onTrigger": "reveal-color",
+            "animation": "color-glow",
+            "revealsText": true
+          },
+          "bindKnowledgePoint": "L3",
+          "stage": "L2"
+        }
+      ],
+      "audio": {
+        "zh-CN": {
+          "text": "红色的小鸟。",
+          "src": "/audio/language/animal-friends/p05.zh.mp3",
+          "review": "pending"
+        },
+        "en-US": {
+          "text": "A red bird.",
+          "src": "/audio/language/animal-friends/p05.en.mp3",
+          "review": "pending"
+        }
+      },
+      "interaction": {
+        "interactionId": "language-animal-p05",
+        "type": "color-observe",
+        "stage": "L2",
+        "autoPlay": true,
+        "prompt": {
+          "zh": "红色的小鸟。",
+          "en": "A red bird."
+        },
+        "task": null,
+        "success": {
+          "zh": "这是一只红色的小鸟。",
+          "en": "This is a red bird."
+        },
+        "retry": null,
+        "records": [
+          "word-said"
+        ]
+      },
+      "quiz": {
+        "quizId": "language-animal-p05-quiz",
+        "title": {
+          "zh": "选一选",
+          "en": "Choose"
+        },
+        "scope": "page",
+        "scoring": "none",
+        "allowRetry": true,
+        "items": [
+          {
+            "itemId": "q1",
+            "type": "single-choice",
+            "question": {
+              "zh": "哪一个是 a blue bird？",
+              "en": "Which one is a blue bird?"
+            },
+            "feedback": {
+              "correct": {
+                "zh": "蓝色的小鸟。",
+                "en": "A blue bird."
+              },
+              "retry": {
+                "zh": "先看颜色，再听短语。",
+                "en": "Look at the color, then listen."
+              }
+            },
+            "scoring": "none",
+            "options": [
+              {
+                "optionId": "a",
+                "label": {
+                  "zh": "蓝色的小鸟",
+                  "en": "A blue bird"
+                },
+                "correct": true
+              },
+              {
+                "optionId": "b",
+                "label": {
+                  "zh": "红色的小鸟",
+                  "en": "A red bird"
+                },
+                "correct": false
+              },
+              {
+                "optionId": "c",
+                "label": {
+                  "zh": "黄色的小鸟",
+                  "en": "A yellow bird"
+                },
+                "correct": false
+              }
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "type": "sticker",
+        "sticker": {
+          "zh": "颜色贴纸",
+          "en": "Color sticker"
+        }
+      },
+      "text": {
+        "zh": "红色的小鸟。",
+        "en": "A red bird."
+      },
+      "explanation": {
+        "zh": "颜色放在动物前面。",
+        "en": "The color comes before the animal."
+      },
+      "notes": [
+        "颜色词序与冠词用法待母语审校。"
+      ]
+    },
+    {
+      "pageId": "p06",
+      "pageNumber": 8,
+      "pageType": "content",
+      "title": {
+        "zh": "颜色涂涂",
+        "en": "Color and Say",
+        "i18nKey": "language.animal.p06.title"
+      },
+      "knowledgePoint": {
+        "id": "L3",
+        "level": "L2",
+        "name": {
+          "zh": "颜色 + 动物",
+          "en": "Color plus animal"
+        }
+      },
+      "pageImage": {
+        "src": "/content/books/language/animal-friends/p06.webp",
+        "alt": {
+          "zh": "颜色涂涂",
+          "en": "Color and Say"
+        }
+      },
+      "elements": [
+        {
+          "elementId": "lang-p06-red",
+          "type": "color-swatch",
+          "label": {
+            "zh": "红色",
+            "en": "Red"
+          },
+          "anchor": {
+            "x": 0.3,
+            "y": 0.7
+          },
+          "hitArea": {
+            "shape": "circle",
+            "radius": 0.06
+          },
+          "behavior": {
+            "onTrigger": "select-color",
+            "animation": "paint",
+            "stateChange": "painted-red"
+          },
+          "bindKnowledgePoint": "L3",
+          "stage": "L2"
+        },
+        {
+          "elementId": "lang-p06-blue",
+          "type": "color-swatch",
+          "label": {
+            "zh": "蓝色",
+            "en": "Blue"
+          },
+          "anchor": {
+            "x": 0.5,
+            "y": 0.7
+          },
+          "hitArea": {
+            "shape": "circle",
+            "radius": 0.06
+          },
+          "behavior": {
+            "onTrigger": "select-color",
+            "animation": "paint",
+            "stateChange": "painted-blue"
+          },
+          "bindKnowledgePoint": "L3",
+          "stage": "L2"
+        },
+        {
+          "elementId": "lang-p06-yellow",
+          "type": "color-swatch",
+          "label": {
+            "zh": "黄色",
+            "en": "Yellow"
+          },
+          "anchor": {
+            "x": 0.7,
+            "y": 0.7
+          },
+          "hitArea": {
+            "shape": "circle",
+            "radius": 0.06
+          },
+          "behavior": {
+            "onTrigger": "select-color",
+            "animation": "paint",
+            "stateChange": "painted-yellow"
+          },
+          "bindKnowledgePoint": "L3",
+          "stage": "L2"
+        }
+      ],
+      "audio": {
+        "zh-CN": {
+          "text": "涂一涂，说一说。",
+          "src": "/audio/language/animal-friends/p06.zh.mp3",
+          "review": "pending"
+        },
+        "en-US": {
+          "text": "A blue bird.",
+          "src": "/audio/language/animal-friends/p06.en.mp3",
+          "review": "pending"
+        }
+      },
+      "interaction": {
+        "interactionId": "language-animal-p06",
+        "type": "color-fill",
+        "stage": "L2",
+        "autoPlay": true,
+        "prompt": {
+          "zh": "涂一涂，说一说。",
+          "en": "Color it and say it."
+        },
+        "task": {
+          "description": {
+            "zh": "给小鸟涂色并说出短语",
+            "en": "Color the bird and say the phrase"
+          },
+          "mode": "tap",
+          "target": 1,
+          "acceptAnyOrder": true
+        },
+        "success": {
+          "zh": "蓝色的小鸟。",
+          "en": "A blue bird."
+        },
+        "retry": {
+          "zh": "换一个颜色再试试。",
+          "en": "Try another color."
+        },
+        "records": [
+          "color-selected",
+          "word-said"
+        ]
+      },
+      "quiz": {
+        "quizId": "language-animal-p06-quiz",
+        "title": {
+          "zh": "做一做",
+          "en": "Let's Do It"
+        },
+        "scope": "page",
+        "scoring": "none",
+        "allowRetry": true,
+        "items": [
+          {
+            "itemId": "q1",
+            "type": "action",
+            "question": {
+              "zh": "把小鸟涂成蓝色，说 a blue bird。",
+              "en": "Color the bird blue and say a blue bird."
+            },
+            "feedback": {
+              "correct": {
+                "zh": "蓝色的小鸟。",
+                "en": "A blue bird."
+              },
+              "retry": {
+                "zh": "再涂一次，慢慢说。",
+                "en": "Color again and say it slowly."
+              }
+            },
+            "scoring": "none"
+          }
+        ]
+      },
+      "feedback": {
+        "type": "sticker",
+        "sticker": {
+          "zh": "小鸟贴纸",
+          "en": "Bird sticker"
+        }
+      },
+      "text": {
+        "zh": "涂一涂，说一说。",
+        "en": "Color it and say it."
+      }
+    },
+    {
+      "pageId": "p07",
+      "pageNumber": 9,
+      "pageType": "content",
+      "title": {
+        "zh": "我会说",
+        "en": "I Can Say",
+        "i18nKey": "language.animal.p07.title"
+      },
+      "knowledgePoint": {
+        "id": "L4",
+        "level": "L2",
+        "name": {
+          "zh": "基础句型",
+          "en": "Basic sentence patterns"
+        }
+      },
+      "pageImage": {
+        "src": "/content/books/language/animal-friends/p07.webp",
+        "alt": {
+          "zh": "我会说",
+          "en": "I Can Say"
+        }
+      },
+      "elements": [
+        {
+          "elementId": "lang-p07-bear",
+          "type": "animal",
+          "label": {
+            "zh": "小熊",
+            "en": "Bear"
+          },
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "hitArea": {
+            "shape": "circle",
+            "radius": 0.14
+          },
+          "behavior": {
+            "onTrigger": "sentence-model",
+            "animation": "bear-nod",
+            "revealsText": true
+          },
+          "bindKnowledgePoint": "L4",
+          "stage": "L2"
+        }
+      ],
+      "audio": {
+        "zh-CN": {
+          "text": "这是小熊，我喜欢小熊。",
+          "src": "/audio/language/animal-friends/p07.zh.mp3",
+          "review": "pending"
+        },
+        "en-US": {
+          "text": "This is a bear. I like the bear.",
+          "src": "/audio/language/animal-friends/p07.en.mp3",
+          "review": "pending"
+        }
+      },
+      "interaction": {
+        "interactionId": "language-animal-p07",
+        "type": "sentence-model",
+        "stage": "L2",
+        "autoPlay": true,
+        "prompt": {
+          "zh": "这是小熊。",
+          "en": "This is a bear."
+        },
+        "task": null,
+        "success": {
+          "zh": "我喜欢小熊。",
+          "en": "I like the bear."
+        },
+        "retry": null,
+        "records": [
+          "sentence-played"
+        ]
+      },
+      "quiz": {
+        "quizId": "language-animal-p07-quiz",
+        "title": {
+          "zh": "选一选",
+          "en": "Choose"
+        },
+        "scope": "page",
+        "scoring": "none",
+        "allowRetry": true,
+        "items": [
+          {
+            "itemId": "q1",
+            "type": "single-choice",
+            "question": {
+              "zh": "This is a ___. 看图选词。",
+              "en": "This is a ___. Look and choose."
+            },
+            "feedback": {
+              "correct": {
+                "zh": "This is a bear.",
+                "en": "This is a bear."
+              },
+              "retry": {
+                "zh": "再听一遍句子。",
+                "en": "Listen to the sentence again."
+              }
+            },
+            "scoring": "none",
+            "options": [
+              {
+                "optionId": "a",
+                "label": {
+                  "zh": "bear",
+                  "en": "bear"
+                },
+                "correct": true
+              },
+              {
+                "optionId": "b",
+                "label": {
+                  "zh": "duck",
+                  "en": "duck"
+                },
+                "correct": false
+              },
+              {
+                "optionId": "c",
+                "label": {
+                  "zh": "bird",
+                  "en": "bird"
+                },
+                "correct": false
+              }
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "type": "sticker",
+        "sticker": {
+          "zh": "小熊贴纸",
+          "en": "Bear sticker"
+        }
+      },
+      "text": {
+        "zh": "这是小熊。",
+        "en": "This is a bear."
+      },
+      "explanation": {
+        "zh": "先说“这是”，再说“我喜欢”。",
+        "en": "Say what it is, then say you like it."
+      }
+    },
+    {
+      "pageId": "p08",
+      "pageNumber": 10,
+      "pageType": "content",
+      "title": {
+        "zh": "跟读小话筒",
+        "en": "Repeat with the Microphone",
+        "i18nKey": "language.animal.p08.title"
+      },
+      "knowledgePoint": {
+        "id": "L4",
+        "level": "L2",
+        "name": {
+          "zh": "基础句型",
+          "en": "Basic sentence patterns"
+        }
+      },
+      "pageImage": {
+        "src": "/content/books/language/animal-friends/p08.webp",
+        "alt": {
+          "zh": "跟读小话筒",
+          "en": "Repeat with the Microphone"
+        }
+      },
+      "elements": [
+        {
+          "elementId": "lang-p08-mic",
+          "type": "microphone",
+          "label": {
+            "zh": "小话筒",
+            "en": "Microphone"
+          },
+          "anchor": {
+            "x": 0.5,
+            "y": 0.6
+          },
+          "hitArea": {
+            "shape": "circle",
+            "radius": 0.1
+          },
+          "behavior": {
+            "onTrigger": "repeat-after",
+            "animation": "mic-pulse",
+            "stateChange": "mic-on",
+            "revealsText": true
+          },
+          "bindKnowledgePoint": "L4",
+          "stage": "L2"
+        }
+      ],
+      "audio": {
+        "zh-CN": {
+          "text": "跟我读一读。",
+          "src": "/audio/language/animal-friends/p08.zh.mp3",
+          "review": "pending"
+        },
+        "en-US": {
+          "text": "This is a bear. I like the bear.",
+          "src": "/audio/language/animal-friends/p08.en.mp3",
+          "review": "pending"
+        }
+      },
+      "interaction": {
+        "interactionId": "language-animal-p08",
+        "type": "repeat-after",
+        "stage": "L2",
+        "autoPlay": false,
+        "prompt": {
+          "zh": "跟我读一读。",
+          "en": "Read after me."
+        },
+        "task": {
+          "description": {
+            "zh": "点小话筒跟读一句",
+            "en": "Tap the microphone and repeat"
+          },
+          "mode": "tap",
+          "target": 1,
+          "acceptAnyOrder": true
+        },
+        "success": {
+          "zh": "说得很清楚。",
+          "en": "That was clear."
+        },
+        "retry": {
+          "zh": "再听一遍，慢慢来。",
+          "en": "Listen again. Take your time."
+        },
+        "records": [
+          "repeat-count"
+        ]
+      },
+      "quiz": {
+        "quizId": "language-animal-p08-quiz",
+        "title": {
+          "zh": "读一读",
+          "en": "Read Aloud"
+        },
+        "scope": "page",
+        "scoring": "none",
+        "allowRetry": true,
+        "items": [
+          {
+            "itemId": "q1",
+            "type": "action",
+            "question": {
+              "zh": "点小话筒，跟读一句。",
+              "en": "Tap the microphone and repeat."
+            },
+            "feedback": {
+              "correct": {
+                "zh": "说得很清楚。",
+                "en": "That was clear."
+              },
+              "retry": {
+                "zh": "再听一遍，慢慢来。",
+                "en": "Listen again. Take your time."
+              }
+            },
+            "scoring": "none"
+          }
+        ]
+      },
+      "feedback": {
+        "type": "sticker",
+        "sticker": {
+          "zh": "麦克风贴纸",
+          "en": "Microphone sticker"
+        }
+      },
+      "text": {
+        "zh": "跟我读一读。",
+        "en": "Read after me."
+      },
+      "notes": [
+        "麦克风默认关闭，开启需家长授权；不保存录音、不上传、不做发音评分。"
+      ]
+    },
+    {
+      "pageId": "back-cover",
+      "pageNumber": 11,
+      "pageType": "back-cover",
+      "title": {
+        "zh": "动物印章",
+        "en": "Animal Stamps",
+        "i18nKey": "language.animal.back.title"
+      },
+      "knowledgePoint": null,
+      "pageImage": {
+        "src": "/content/books/language/animal-friends/back-cover.webp",
+        "alt": {
+          "zh": "动物印章",
+          "en": "Animal Stamps"
+        }
+      },
+      "elements": [],
+      "audio": {
+        "zh-CN": {
+          "text": "动物朋友，再见！",
+          "src": "/audio/language/animal-friends/back-cover.zh.mp3",
+          "review": "pending"
+        },
+        "en-US": {
+          "text": "Goodbye, animal friends!",
+          "src": "/audio/language/animal-friends/back-cover.en.mp3",
+          "review": "pending"
+        }
+      },
+      "interaction": {
+        "interactionId": "language-animal-back",
+        "type": "sticker-stamp",
+        "stage": "L0",
+        "autoPlay": false,
+        "prompt": {
+          "zh": "收下动物印章。",
+          "en": "Take the animal stamp."
+        },
+        "task": null,
+        "success": {
+          "zh": "又认识了一遍，真好。",
+          "en": "You met them again. Lovely."
+        },
+        "retry": null,
+        "records": [
+          "sticker-earned"
+        ]
+      },
+      "quiz": null,
+      "feedback": {
+        "type": "sticker",
+        "sticker": {
+          "zh": "动物印章",
+          "en": "Animal stamp"
+        }
+      },
+      "text": {
+        "zh": "动物朋友，再见！",
+        "en": "Goodbye, animal friends!"
+      }
+    }
+  ],
+  "lexicon": {
+    "animals": [
+      {
+        "id": "cat",
+        "zh": "猫",
+        "en": "cat",
+        "ipa": "/kæt/",
+        "pronunciationAudio": "/audio/language/animal-friends/lexicon/cat.en.mp3",
+        "sound": "meow",
+        "soundReview": "pending"
+      },
+      {
+        "id": "dog",
+        "zh": "狗",
+        "en": "dog",
+        "ipa": "/dɔːɡ/",
+        "pronunciationAudio": "/audio/language/animal-friends/lexicon/dog.en.mp3",
+        "sound": "woof",
+        "soundReview": "pending"
+      },
+      {
+        "id": "rabbit",
+        "zh": "兔子",
+        "en": "rabbit",
+        "ipa": "/ˈræbɪt/",
+        "pronunciationAudio": "/audio/language/animal-friends/lexicon/rabbit.en.mp3",
+        "sound": "thump",
+        "soundReview": "pending"
+      },
+      {
+        "id": "bear",
+        "zh": "熊",
+        "en": "bear",
+        "ipa": "/beə(r)/",
+        "pronunciationAudio": "/audio/language/animal-friends/lexicon/bear.en.mp3",
+        "sound": "growl",
+        "soundReview": "pending"
+      },
+      {
+        "id": "duck",
+        "zh": "鸭子",
+        "en": "duck",
+        "ipa": "/dʌk/",
+        "pronunciationAudio": "/audio/language/animal-friends/lexicon/duck.en.mp3",
+        "sound": "quack",
+        "soundReview": "pending"
+      },
+      {
+        "id": "bird",
+        "zh": "鸟",
+        "en": "bird",
+        "ipa": "/bɜːd/",
+        "pronunciationAudio": "/audio/language/animal-friends/lexicon/bird.en.mp3",
+        "sound": "tweet",
+        "soundReview": "pending"
+      }
+    ],
+    "colors": [
+      {
+        "id": "red",
+        "zh": "红色",
+        "en": "red",
+        "hex": "#E53935"
+      },
+      {
+        "id": "brown",
+        "zh": "棕色",
+        "en": "brown",
+        "hex": "#8D6E63"
+      },
+      {
+        "id": "blue",
+        "zh": "蓝色",
+        "en": "blue",
+        "hex": "#1E88E5"
+      },
+      {
+        "id": "yellow",
+        "zh": "黄色",
+        "en": "yellow",
+        "hex": "#FDD835"
+      }
+    ],
+    "note": "6 个动物、4 个颜色；音标、英文发音与拟声词待母语审校。"
+  },
+  "extensions": {
+    "languageSwitch": {
+      "supported": [
+        "zh-CN",
+        "en-US"
+      ],
+      "reserved": [
+        "ja",
+        "ko"
+      ],
+      "syncScope": [
+        "page.title",
+        "page.text",
+        "page.explanation",
+        "page.audio",
+        "element.label",
+        "quiz"
+      ],
+      "behavior": "切换语言时同步替换页面文字与该页音频轨道；同一页不混读两种语言。",
+      "storage": "localizedText 按 zh/en 双键存储，audio.tracks 以 pageId+locale 建索引；新增语言只需补键与音频轨道。"
+    },
+    "lexiconAudio": {
+      "mechanism": "点击动物时按当前语言取 lexiconAudio[animalId][locale] 播放名称；切换语言后同一元素自动改用对应轨道。",
+      "clips": {
+        "cat": {
+          "zh-CN": "/audio/language/animal-friends/lexicon/cat.zh.mp3",
+          "en-US": "/audio/language/animal-friends/lexicon/cat.en.mp3"
+        },
+        "dog": {
+          "zh-CN": "/audio/language/animal-friends/lexicon/dog.zh.mp3",
+          "en-US": "/audio/language/animal-friends/lexicon/dog.en.mp3"
+        },
+        "rabbit": {
+          "zh-CN": "/audio/language/animal-friends/lexicon/rabbit.zh.mp3",
+          "en-US": "/audio/language/animal-friends/lexicon/rabbit.en.mp3"
+        },
+        "bear": {
+          "zh-CN": "/audio/language/animal-friends/lexicon/bear.zh.mp3",
+          "en-US": "/audio/language/animal-friends/lexicon/bear.en.mp3"
+        },
+        "duck": {
+          "zh-CN": "/audio/language/animal-friends/lexicon/duck.zh.mp3",
+          "en-US": "/audio/language/animal-friends/lexicon/duck.en.mp3"
+        },
+        "bird": {
+          "zh-CN": "/audio/language/animal-friends/lexicon/bird.zh.mp3",
+          "en-US": "/audio/language/animal-friends/lexicon/bird.en.mp3"
+        }
+      }
+    }
+  },
+  "audit": {
+    "status": "部分待审核",
+    "flags": [
+      "全部英文译法待母语审校",
+      "拟声词以英文为主还是双语并列待人工审核",
+      "颜色词序与冠词待审校",
+      "麦克风默认关闭待实现确认"
+    ],
+    "note": "首期不进入 L9 自然拼读与 L10 对话轮次。"
+  },
+  "sources": [
+    "product/wonderland-prd.md",
+    "product/book-content-specs.md",
+    "content/wonderland-knowledge-outline.md"
+  ],
+  "notes": [
+    "每页含中英文名称与语音资源；点击动物显示名称并播放发音。",
+    "语言切换同步页文字与语音；translations 与 audio.tracks 按 locale 索引。",
+    "其他语言在 extensions.languageSwitch.reserved 预留，不改页面结构。"
+  ]
+}

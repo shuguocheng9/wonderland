@@ -1,0 +1,95 @@
+{
+  "generatedAt": "2026-12-16T12:20:00+08:00",
+  "source": "https://wonderland-forest-art.shuguocheng9.chatgpt.site/",
+  "summary": {
+    "attempted": 5,
+    "downloadedAsPng": 0,
+    "blocked403": 5,
+    "note": "四张 PNG 与 assets.json 全部 HTTP 403 text/html（Cloudflare），本地仅保留拦截页，禁止当美术使用。"
+  },
+  "assets": [
+    {
+      "file": "01-shelf.png",
+      "url": "https://wonderland-forest-art.shuguocheng9.chatgpt.site/01-shelf.png",
+      "purpose": "分类书架高清背景",
+      "httpStatus": 403,
+      "contentType": "text/html;",
+      "bytes": 4547,
+      "sha256": "7d6aec7116c7bf92a52a3d1a0018a338cd1d43097d0b9a4852ad2dc02d170125",
+      "cfRay": "a6aad56eca07fad6-SJC",
+      "pngMagicOk": false,
+      "decodedSize": null,
+      "usable": false,
+      "failure": "Cloudflare 403 拦截页（HTML），不是图片；未写入可用资源目录"
+    },
+    {
+      "file": "02-desk.png",
+      "url": "https://wonderland-forest-art.shuguocheng9.chatgpt.site/02-desk.png",
+      "purpose": "阅读桌高清环境背景",
+      "httpStatus": 403,
+      "contentType": "text/html;",
+      "bytes": 4547,
+      "sha256": "922e72946b0f21cd2740ff88baa7c33d11dcde0551b15de73914e1ecfd3bd7f6",
+      "cfRay": "a6aad5729c10284e-LAX",
+      "pngMagicOk": false,
+      "decodedSize": null,
+      "usable": false,
+      "failure": "Cloudflare 403 拦截页（HTML），不是图片；未写入可用资源目录"
+    },
+    {
+      "file": "03-cover.png",
+      "url": "https://wonderland-forest-art.shuguocheng9.chatgpt.site/03-cover.png",
+      "purpose": "墨绿皮革烫金封面贴图",
+      "httpStatus": 403,
+      "contentType": "text/html;",
+      "bytes": 4547,
+      "sha256": "27ddc40f6d0f45ddd5216aa958fafc67349c0551197b14829c0d571550d1b490",
+      "cfRay": "a6aad577eb064896-LAX",
+      "pngMagicOk": false,
+      "decodedSize": null,
+      "usable": false,
+      "failure": "Cloudflare 403 拦截页（HTML），不是图片；未写入可用资源目录"
+    },
+    {
+      "file": "04-poetry-reference.png",
+      "url": "https://wonderland-forest-art.shuguocheng9.chatgpt.site/04-poetry-reference.png",
+      "purpose": "《静夜思》立体书美术参考",
+      "httpStatus": 403,
+      "contentType": "text/html;",
+      "bytes": 4547,
+      "sha256": "bcc74bd8ff3acb07255689343ab38c237922387e4cf31274af583fe353ab4eb3",
+      "cfRay": "a6aad57bcc6fad59-LAX",
+      "pngMagicOk": false,
+      "decodedSize": null,
+      "usable": false,
+      "failure": "Cloudflare 403 拦截页（HTML），不是图片；未写入可用资源目录"
+    },
+    {
+      "file": "assets.json",
+      "url": "https://wonderland-forest-art.shuguocheng9.chatgpt.site/assets.json",
+      "purpose": "资源清单",
+      "httpStatus": 403,
+      "contentType": "text/html;",
+      "bytes": 5662,
+      "sha256": "aa924d9bcad080410e0f55bea8aec92901401cdae91a97217f187ec2d5e3a18c",
+      "cfRay": "a6aad580bafb176d-SJC",
+      "pngMagicOk": false,
+      "decodedSize": null,
+      "usable": false,
+      "failure": "Cloudflare 403 拦截页（HTML），不是图片；未写入可用资源目录"
+    }
+  ],
+  "missingAssets": [
+    "01-shelf.png",
+    "02-desk.png",
+    "03-cover.png",
+    "04-poetry-reference.png",
+    "assets.json"
+  ],
+  "mitigation": {
+    "shelf": "改用程序化木书架 + 墨绿护墙板 + 金色铭牌（scene/CategoryShelf.tsx）",
+    "desk": "改用程序化阅读桌、墨绿绒垫与接触阴影（scene/EnvironmentSlots.tsx）",
+    "cover": "改用 CanvasTexture 皮革/烫金封面（book3d/scene/materials.ts）",
+    "poetryReference": "按描述重建纸艺分景，未复制原图；细节度受限"
+  }
+}

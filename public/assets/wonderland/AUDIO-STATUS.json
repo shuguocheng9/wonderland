@@ -1,0 +1,24 @@
+{
+  "generatedAt": "2026-12-16T12:26:00+08:00",
+  "totalReferences": 253,
+  "uniquePaths": 114,
+  "existingOnDisk": 0,
+  "missing": 114,
+  "byBook": {
+    "animal-friends.json": 66,
+    "jingyesi.json": 87,
+    "my-body-my-choice.json": 47,
+    "fruit-number-adventure.json": 53
+  },
+  "policy": "没有真实音频的条目统一回退到 SpeechSynthesis，并真实检测设备是否安装对应语言音色；无音色时明确显示不可用，不伪造声音。",
+  "samples": [
+    "/audio/language/animal-friends/",
+    "/audio/language/animal-friends/back-cover.en.mp3",
+    "/audio/language/animal-friends/back-cover.zh.mp3",
+    "/audio/language/animal-friends/cover.en.mp3",
+    "/audio/language/animal-friends/cover.zh.mp3",
+    "/audio/language/animal-friends/lexicon/bear.en.mp3",
+    "/audio/language/animal-friends/lexicon/bear.zh.mp3",
+    "/audio/language/animal-friends/lexicon/bird.en.mp3"
+  ]
+}

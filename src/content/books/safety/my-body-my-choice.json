@@ -1,0 +1,2073 @@
+{
+  "schemaVersion": "1.0.0",
+  "bookId": "my-body-my-choice",
+  "title": {
+    "zh": "我的身体我做主",
+    "en": "My Body, My Choice",
+    "i18nKey": "book.safety.body.title",
+    "enReview": "pending"
+  },
+  "category": {
+    "id": "safety",
+    "slug": "safety",
+    "order": 4,
+    "title": {
+      "zh": "身体与安全教育",
+      "en": "Body Safety",
+      "i18nKey": "category.safety"
+    }
+  },
+  "ageRange": {
+    "primary": "3-5",
+    "variants": [
+      "3-5",
+      "6-8"
+    ],
+    "note": "首期实现 3–5 岁基线：S1–S3；6–8 岁的 S4–S10 预留，不在本内容包内。"
+  },
+  "cover": {
+    "image": "/content/books/safety/my-body-my-choice/cover.webp",
+    "titleText": {
+      "zh": "我的身体我做主",
+      "en": "My Body, My Choice",
+      "i18nKey": "safety.body.cover.title",
+      "enReview": "pending"
+    },
+    "authorLine": {
+      "zh": "Wonderland 奇妙星球",
+      "en": "Wonderland",
+      "i18nKey": "publisher.wonderland"
+    },
+    "audio": {
+      "zh-CN": {
+        "text": "我的身体我做主。",
+        "src": "/audio/safety/my-body-my-choice/cover.zh.mp3",
+        "review": "pending"
+      },
+      "en-US": {
+        "text": "My Body, My Choice.",
+        "src": "/audio/safety/my-body-my-choice/cover.en.mp3",
+        "review": "pending"
+      }
+    },
+    "elements": [
+      {
+        "elementId": "safety-cover-open",
+        "type": "book-cover",
+        "label": {
+          "zh": "我的身体我做主",
+          "en": "My Body, My Choice",
+          "i18nKey": "safety.body.cover.title",
+          "enReview": "pending"
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5,
+          "z": 0.2
+        },
+        "hitArea": {
+          "shape": "rect",
+          "w": 0.6,
+          "h": 0.7
+        },
+        "behavior": {
+          "onTrigger": "open-book",
+          "animation": "cover-open",
+          "revealsText": true
+        },
+        "stage": "L0"
+      }
+    ],
+    "interaction": {
+      "interactionId": "safety-body-cover",
+      "type": "cover-open",
+      "stage": "L0",
+      "autoPlay": false,
+      "prompt": {
+        "zh": "和爸爸妈妈一起打开。",
+        "en": "Open it with Mom or Dad."
+      },
+      "task": null,
+      "success": {
+        "zh": "一起慢慢读。",
+        "en": "Let's read together."
+      },
+      "retry": null,
+      "records": [
+        "cover-open"
+      ]
+    }
+  },
+  "pageImage": {
+    "width": 1920,
+    "height": 1080,
+    "format": "webp",
+    "safeArea": {
+      "x": 0.08,
+      "y": 0.12,
+      "w": 0.84,
+      "h": 0.76
+    },
+    "backgroundToken": "--wl-bg-warm"
+  },
+  "elements": [
+    {
+      "type": "book-cover",
+      "description": "3D 封面，可开合",
+      "defaultBehavior": "点击翻开"
+    },
+    {
+      "type": "body-part",
+      "description": "中性卡通角色的身体部位",
+      "defaultBehavior": "点击命名或拖拽归位"
+    },
+    {
+      "type": "swimsuit",
+      "description": "小泳衣",
+      "defaultBehavior": "拖拽穿戴并高亮隐私部位"
+    },
+    {
+      "type": "bubble",
+      "description": "安全泡泡",
+      "defaultBehavior": "点击点亮或决定可以/不可以"
+    },
+    {
+      "type": "choice",
+      "description": "可以/不可以选择",
+      "defaultBehavior": "记录选择，不判定失败"
+    },
+    {
+      "type": "parent-card",
+      "description": "家长对话引导卡",
+      "defaultBehavior": "翻转显示亲子对话提示"
+    },
+    {
+      "type": "sticker",
+      "description": "完成后的勇气徽章",
+      "defaultBehavior": "收集到贴纸册"
+    }
+  ],
+  "audio": {
+    "defaultLocale": "zh-CN",
+    "locales": [
+      "zh-CN",
+      "en-US"
+    ],
+    "voiceStatus": "TTS 占位；全部文案与录音须经儿童保护顾问、教研与法务审核（R1–R10）后方可上线。",
+    "baseDir": "/audio/safety/my-body-my-choice/",
+    "tracks": [
+      {
+        "key": "my-body-my-choice.cover.zh-cn",
+        "pageId": "cover",
+        "locale": "zh-CN",
+        "text": "我的身体我做主。",
+        "src": "/audio/safety/my-body-my-choice/cover.zh.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "my-body-my-choice.cover.en-us",
+        "pageId": "cover",
+        "locale": "en-US",
+        "text": "My Body, My Choice.",
+        "src": "/audio/safety/my-body-my-choice/cover.en.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "my-body-my-choice.toc.zh-cn",
+        "pageId": "toc",
+        "locale": "zh-CN",
+        "text": "目录。八页，慢慢读。",
+        "src": "/audio/safety/my-body-my-choice/toc.zh.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "my-body-my-choice.toc.en-us",
+        "pageId": "toc",
+        "locale": "en-US",
+        "text": "Contents. Eight pages to read slowly.",
+        "src": "/audio/safety/my-body-my-choice/toc.en.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "my-body-my-choice.p01.zh-cn",
+        "pageId": "p01",
+        "locale": "zh-CN",
+        "text": "头、手、脚，都是我的。",
+        "src": "/audio/safety/my-body-my-choice/p01.zh.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "my-body-my-choice.p01.en-us",
+        "pageId": "p01",
+        "locale": "en-US",
+        "text": "My head, hands, and feet are mine.",
+        "src": "/audio/safety/my-body-my-choice/p01.en.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "my-body-my-choice.p02.zh-cn",
+        "pageId": "p02",
+        "locale": "zh-CN",
+        "text": "拼一拼，说一说。",
+        "src": "/audio/safety/my-body-my-choice/p02.zh.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "my-body-my-choice.p02.en-us",
+        "pageId": "p02",
+        "locale": "en-US",
+        "text": "Put it together and name it.",
+        "src": "/audio/safety/my-body-my-choice/p02.en.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "my-body-my-choice.p03.zh-cn",
+        "pageId": "p03",
+        "locale": "zh-CN",
+        "text": "泳衣遮住的地方，要保护好。",
+        "src": "/audio/safety/my-body-my-choice/p03.zh.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "my-body-my-choice.p03.en-us",
+        "pageId": "p03",
+        "locale": "en-US",
+        "text": "The parts under a swimsuit are private.",
+        "src": "/audio/safety/my-body-my-choice/p03.en.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "my-body-my-choice.p04.zh-cn",
+        "pageId": "p04",
+        "locale": "zh-CN",
+        "text": "给小熊穿上小泳衣。",
+        "src": "/audio/safety/my-body-my-choice/p04.zh.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "my-body-my-choice.p04.en-us",
+        "pageId": "p04",
+        "locale": "en-US",
+        "text": "Put the swimsuit on the bear.",
+        "src": "/audio/safety/my-body-my-choice/p04.en.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "my-body-my-choice.p05.zh-cn",
+        "pageId": "p05",
+        "locale": "zh-CN",
+        "text": "这是我的身体。",
+        "src": "/audio/safety/my-body-my-choice/p05.zh.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "my-body-my-choice.p05.en-us",
+        "pageId": "p05",
+        "locale": "en-US",
+        "text": "This is my body.",
+        "src": "/audio/safety/my-body-my-choice/p05.en.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "my-body-my-choice.p06.zh-cn",
+        "pageId": "p06",
+        "locale": "zh-CN",
+        "text": "你可以说可以，也可以说不。",
+        "src": "/audio/safety/my-body-my-choice/p06.zh.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "my-body-my-choice.p06.en-us",
+        "pageId": "p06",
+        "locale": "en-US",
+        "text": "You can say yes, and you can say no.",
+        "src": "/audio/safety/my-body-my-choice/p06.en.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "my-body-my-choice.p07.zh-cn",
+        "pageId": "p07",
+        "locale": "zh-CN",
+        "text": "抱抱小熊，暖暖的。",
+        "src": "/audio/safety/my-body-my-choice/p07.zh.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "my-body-my-choice.p07.en-us",
+        "pageId": "p07",
+        "locale": "en-US",
+        "text": "A warm hug with the bear.",
+        "src": "/audio/safety/my-body-my-choice/p07.en.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "my-body-my-choice.p08.zh-cn",
+        "pageId": "p08",
+        "locale": "zh-CN",
+        "text": "和爸爸妈妈聊一聊今天。",
+        "src": "/audio/safety/my-body-my-choice/p08.zh.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "my-body-my-choice.p08.en-us",
+        "pageId": "p08",
+        "locale": "en-US",
+        "text": "Talk with Mom and Dad about today.",
+        "src": "/audio/safety/my-body-my-choice/p08.en.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "my-body-my-choice.back-cover.zh-cn",
+        "pageId": "back-cover",
+        "locale": "zh-CN",
+        "text": "收下勇气徽章。",
+        "src": "/audio/safety/my-body-my-choice/back-cover.zh.mp3",
+        "review": "pending"
+      },
+      {
+        "key": "my-body-my-choice.back-cover.en-us",
+        "pageId": "back-cover",
+        "locale": "en-US",
+        "text": "Take the courage badge.",
+        "src": "/audio/safety/my-body-my-choice/back-cover.en.mp3",
+        "review": "pending"
+      }
+    ]
+  },
+  "interaction": {
+    "autoNarration": {
+      "3-5": true,
+      "6-8": false
+    },
+    "zeroFailure": true,
+    "maxAnimationSeconds": 4,
+    "skippable": true,
+    "feedbackStyle": "勇气徽章、安全泡泡点亮；错误选项只提示“这样做可能会更安全”。",
+    "recordPolicy": "仅生成家长端观察记录与亲子对话卡；不生成安全能力分数、不排名、不显示错误次数。"
+  },
+  "quiz": {
+    "quizId": "safety-body-book-quiz",
+    "title": {
+      "zh": "和家长聊一聊",
+      "en": "Talk with Your Grown-up"
+    },
+    "scope": "book",
+    "scoring": "none",
+    "allowRetry": true,
+    "items": [
+      {
+        "itemId": "bq1",
+        "type": "action",
+        "question": {
+          "zh": "和家长一起说：这是我的身体。",
+          "en": "Say with your grown-up: This is my body."
+        },
+        "feedback": {
+          "correct": {
+            "zh": "说得真好。",
+            "en": "Well said."
+          },
+          "retry": {
+            "zh": "再轻轻说一遍。",
+            "en": "Say it softly again."
+          }
+        },
+        "scoring": "none"
+      },
+      {
+        "itemId": "bq2",
+        "type": "action",
+        "question": {
+          "zh": "和家长聊一聊：不舒服时可以告诉谁？",
+          "en": "Talk with your grown-up: who can you tell when you feel uncomfortable?"
+        },
+        "feedback": {
+          "correct": {
+            "zh": "谢谢你说出来。",
+            "en": "Thank you for telling."
+          },
+          "retry": {
+            "zh": "想好了再聊，也可以。",
+            "en": "You can talk when you are ready."
+          }
+        },
+        "scoring": "none"
+      }
+    ]
+  },
+  "translations": {
+    "defaultLocale": "zh-CN",
+    "locales": [
+      "zh-CN",
+      "en-US"
+    ],
+    "fallback": "zh-CN",
+    "status": "全部中文与英文均为占位稿，待儿童保护顾问与母语审校共同确认。",
+    "review": {
+      "zh": {
+        "status": "pending",
+        "note": "中文用语待儿童保护顾问、教研与法务审核（R1–R10）。"
+      },
+      "en": {
+        "status": "pending",
+        "note": "英文敏感词译法待母语审校（R10）。"
+      }
+    },
+    "notes": [
+      "3–5 岁只使用“泳衣遮住的地方”与“隐私部位”，不解释生殖功能。",
+      "不出现具象解剖图、裸露、恐怖化、羞耻化、恐吓、责任归因、保守秘密、性别刻板或真实可识别信息。",
+      "全部页面标注「待人工审核」，R1–R6 未签字不得上线。"
+    ]
+  },
+  "pages": [
+    {
+      "pageId": "cover",
+      "pageNumber": 1,
+      "pageType": "cover",
+      "title": {
+        "zh": "我的身体我做主",
+        "en": "My Body, My Choice",
+        "i18nKey": "safety.body.cover.title",
+        "enReview": "pending"
+      },
+      "knowledgePoint": null,
+      "pageImage": {
+        "src": "/content/books/safety/my-body-my-choice/cover.webp",
+        "alt": {
+          "zh": "我的身体我做主",
+          "en": "My Body, My Choice"
+        }
+      },
+      "elements": [
+        {
+          "elementId": "safety-cover-open",
+          "type": "book-cover",
+          "label": {
+            "zh": "我的身体我做主",
+            "en": "My Body, My Choice",
+            "i18nKey": "safety.body.cover.title",
+            "enReview": "pending"
+          },
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5,
+            "z": 0.2
+          },
+          "hitArea": {
+            "shape": "rect",
+            "w": 0.6,
+            "h": 0.7
+          },
+          "behavior": {
+            "onTrigger": "open-book",
+            "animation": "cover-open",
+            "revealsText": true
+          },
+          "stage": "L0"
+        }
+      ],
+      "audio": {
+        "zh-CN": {
+          "text": "我的身体我做主。",
+          "src": "/audio/safety/my-body-my-choice/cover.zh.mp3",
+          "review": "pending"
+        },
+        "en-US": {
+          "text": "My Body, My Choice.",
+          "src": "/audio/safety/my-body-my-choice/cover.en.mp3",
+          "review": "pending"
+        }
+      },
+      "interaction": {
+        "interactionId": "safety-body-cover",
+        "type": "cover-open",
+        "stage": "L0",
+        "autoPlay": false,
+        "prompt": {
+          "zh": "和爸爸妈妈一起打开。",
+          "en": "Open it with Mom or Dad."
+        },
+        "task": null,
+        "success": {
+          "zh": "一起慢慢读。",
+          "en": "Let's read together."
+        },
+        "retry": null,
+        "records": [
+          "cover-open"
+        ]
+      },
+      "quiz": null,
+      "feedback": {
+        "type": "sticker",
+        "sticker": {
+          "zh": "勇气徽章",
+          "en": "Courage badge"
+        }
+      },
+      "audit": {
+        "status": "待人工审核",
+        "flags": [
+          "R1",
+          "R2",
+          "R10"
+        ],
+        "note": "本页文案与图示均为占位稿，须经儿童保护顾问、教研与法务审核（R1–R10）后方可上线。"
+      }
+    },
+    {
+      "pageId": "toc",
+      "pageNumber": 2,
+      "pageType": "toc",
+      "title": {
+        "zh": "目录",
+        "en": "Contents",
+        "i18nKey": "safety.body.toc.title",
+        "enReview": "pending"
+      },
+      "knowledgePoint": null,
+      "pageImage": {
+        "src": "/content/books/safety/my-body-my-choice/toc.webp",
+        "alt": {
+          "zh": "目录",
+          "en": "Contents"
+        }
+      },
+      "elements": [],
+      "audio": {
+        "zh-CN": {
+          "text": "目录。八页，慢慢读。",
+          "src": "/audio/safety/my-body-my-choice/toc.zh.mp3",
+          "review": "pending"
+        },
+        "en-US": {
+          "text": "Contents. Eight pages to read slowly.",
+          "src": "/audio/safety/my-body-my-choice/toc.en.mp3",
+          "review": "pending"
+        }
+      },
+      "interaction": {
+        "interactionId": "safety-body-toc",
+        "type": "toc-navigate",
+        "stage": "L0",
+        "autoPlay": true,
+        "prompt": {
+          "zh": "想看哪一页？",
+          "en": "Which page shall we read?"
+        },
+        "task": null,
+        "success": {
+          "zh": "到这一页啦。",
+          "en": "Here we are."
+        },
+        "retry": null,
+        "records": [
+          "toc-select"
+        ]
+      },
+      "quiz": null,
+      "feedback": {
+        "type": "sticker",
+        "sticker": {
+          "zh": "目录贴纸",
+          "en": "Contents sticker"
+        }
+      },
+      "text": {
+        "zh": "八页，慢慢读。",
+        "en": "Eight pages to read slowly."
+      },
+      "toc": {
+        "entries": [
+          {
+            "targetPageId": "p01",
+            "label": {
+              "zh": "我的身体",
+              "en": "My Body",
+              "i18nKey": "safety.body.p01.title",
+              "enReview": "pending"
+            }
+          },
+          {
+            "targetPageId": "p02",
+            "label": {
+              "zh": "身体拼图",
+              "en": "Body Puzzle",
+              "i18nKey": "safety.body.p02.title",
+              "enReview": "pending"
+            }
+          },
+          {
+            "targetPageId": "p03",
+            "label": {
+              "zh": "小泳衣",
+              "en": "The Little Swimsuit",
+              "i18nKey": "safety.body.p03.title",
+              "enReview": "pending"
+            }
+          },
+          {
+            "targetPageId": "p04",
+            "label": {
+              "zh": "小泳衣穿穿",
+              "en": "Dress the Swimsuit",
+              "i18nKey": "safety.body.p04.title",
+              "enReview": "pending"
+            }
+          },
+          {
+            "targetPageId": "p05",
+            "label": {
+              "zh": "我的身体属于我",
+              "en": "My Body Belongs to Me",
+              "i18nKey": "safety.body.p05.title",
+              "enReview": "pending"
+            }
+          },
+          {
+            "targetPageId": "p06",
+            "label": {
+              "zh": "边界泡泡",
+              "en": "Boundary Bubbles",
+              "i18nKey": "safety.body.p06.title",
+              "enReview": "pending"
+            }
+          },
+          {
+            "targetPageId": "p07",
+            "label": {
+              "zh": "温暖的抱抱",
+              "en": "A Warm Hug",
+              "i18nKey": "safety.body.p07.title",
+              "enReview": "pending"
+            }
+          },
+          {
+            "targetPageId": "p08",
+            "label": {
+              "zh": "和爸爸妈妈聊聊",
+              "en": "Talk with Mom and Dad",
+              "i18nKey": "safety.body.p08.title",
+              "enReview": "pending"
+            }
+          }
+        ]
+      },
+      "audit": {
+        "status": "待人工审核",
+        "flags": [
+          "R10"
+        ],
+        "note": "本页文案与图示均为占位稿，须经儿童保护顾问、教研与法务审核（R1–R10）后方可上线。"
+      }
+    },
+    {
+      "pageId": "p01",
+      "pageNumber": 3,
+      "pageType": "content",
+      "title": {
+        "zh": "我的身体",
+        "en": "My Body",
+        "i18nKey": "safety.body.p01.title",
+        "enReview": "pending"
+      },
+      "knowledgePoint": {
+        "id": "S1",
+        "level": "L1",
+        "name": {
+          "zh": "身体部位命名",
+          "en": "Naming body parts"
+        }
+      },
+      "pageImage": {
+        "src": "/content/books/safety/my-body-my-choice/p01.webp",
+        "alt": {
+          "zh": "我的身体",
+          "en": "My Body"
+        }
+      },
+      "elements": [
+        {
+          "elementId": "safety-p01-head",
+          "type": "body-part",
+          "label": {
+            "zh": "头",
+            "en": "Head"
+          },
+          "anchor": {
+            "x": 0.5,
+            "y": 0.26
+          },
+          "hitArea": {
+            "shape": "circle",
+            "radius": 0.06
+          },
+          "behavior": {
+            "onTrigger": "name-part",
+            "animation": "point-glow",
+            "revealsText": true
+          },
+          "bindKnowledgePoint": "S1",
+          "stage": "L1"
+        },
+        {
+          "elementId": "safety-p01-hand",
+          "type": "body-part",
+          "label": {
+            "zh": "手",
+            "en": "Hand"
+          },
+          "anchor": {
+            "x": 0.68,
+            "y": 0.5
+          },
+          "hitArea": {
+            "shape": "circle",
+            "radius": 0.06
+          },
+          "behavior": {
+            "onTrigger": "name-part",
+            "animation": "point-glow",
+            "revealsText": true
+          },
+          "bindKnowledgePoint": "S1",
+          "stage": "L1"
+        },
+        {
+          "elementId": "safety-p01-foot",
+          "type": "body-part",
+          "label": {
+            "zh": "脚",
+            "en": "Foot"
+          },
+          "anchor": {
+            "x": 0.5,
+            "y": 0.78
+          },
+          "hitArea": {
+            "shape": "circle",
+            "radius": 0.06
+          },
+          "behavior": {
+            "onTrigger": "name-part",
+            "animation": "point-glow",
+            "revealsText": true
+          },
+          "bindKnowledgePoint": "S1",
+          "stage": "L1"
+        }
+      ],
+      "audio": {
+        "zh-CN": {
+          "text": "头、手、脚，都是我的。",
+          "src": "/audio/safety/my-body-my-choice/p01.zh.mp3",
+          "review": "pending"
+        },
+        "en-US": {
+          "text": "My head, hands, and feet are mine.",
+          "src": "/audio/safety/my-body-my-choice/p01.en.mp3",
+          "review": "pending"
+        }
+      },
+      "interaction": {
+        "interactionId": "safety-body-p01",
+        "type": "body-naming",
+        "stage": "L1",
+        "autoPlay": true,
+        "prompt": {
+          "zh": "点一点，说一说。",
+          "en": "Tap and name it."
+        },
+        "task": null,
+        "success": {
+          "zh": "头和手，都是我的。",
+          "en": "My head and hands are mine."
+        },
+        "retry": null,
+        "records": [
+          "name-part"
+        ]
+      },
+      "quiz": {
+        "quizId": "safety-body-p01-quiz",
+        "title": {
+          "zh": "指一指",
+          "en": "Point"
+        },
+        "scope": "page",
+        "scoring": "none",
+        "allowRetry": true,
+        "items": [
+          {
+            "itemId": "q1",
+            "type": "single-choice",
+            "question": {
+              "zh": "下面哪个是身体部位？",
+              "en": "Which one is a body part?"
+            },
+            "feedback": {
+              "correct": {
+                "zh": "小手是身体部位。",
+                "en": "A hand is a body part."
+              },
+              "retry": {
+                "zh": "再看看自己的身体。",
+                "en": "Look at your own body."
+              }
+            },
+            "scoring": "none",
+            "options": [
+              {
+                "optionId": "a",
+                "label": {
+                  "zh": "小手",
+                  "en": "Hand"
+                },
+                "correct": true
+              },
+              {
+                "optionId": "b",
+                "label": {
+                  "zh": "小汽车",
+                  "en": "Car"
+                },
+                "correct": false
+              },
+              {
+                "optionId": "c",
+                "label": {
+                  "zh": "小饼干",
+                  "en": "Cookie"
+                },
+                "correct": false
+              }
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "type": "sticker",
+        "sticker": {
+          "zh": "勇气贴纸",
+          "en": "Courage sticker"
+        }
+      },
+      "text": {
+        "zh": "头、手、脚，都是我的。",
+        "en": "My head, hands, and feet are mine."
+      },
+      "explanation": {
+        "zh": "用短句说出部位名称。",
+        "en": "Use short sentences to name body parts."
+      },
+      "audit": {
+        "status": "待人工审核",
+        "flags": [
+          "S1",
+          "R2"
+        ],
+        "note": "本页文案与图示均为占位稿，须经儿童保护顾问、教研与法务审核（R1–R10）后方可上线。"
+      }
+    },
+    {
+      "pageId": "p02",
+      "pageNumber": 4,
+      "pageType": "content",
+      "title": {
+        "zh": "身体拼图",
+        "en": "Body Puzzle",
+        "i18nKey": "safety.body.p02.title",
+        "enReview": "pending"
+      },
+      "knowledgePoint": {
+        "id": "S1",
+        "level": "L1",
+        "name": {
+          "zh": "身体部位命名",
+          "en": "Naming body parts"
+        }
+      },
+      "pageImage": {
+        "src": "/content/books/safety/my-body-my-choice/p02.webp",
+        "alt": {
+          "zh": "身体拼图",
+          "en": "Body Puzzle"
+        }
+      },
+      "elements": [
+        {
+          "elementId": "safety-p02-head",
+          "type": "body-part",
+          "label": {
+            "zh": "头",
+            "en": "Head"
+          },
+          "anchor": {
+            "x": 0.5,
+            "y": 0.24
+          },
+          "hitArea": {
+            "shape": "circle",
+            "radius": 0.07
+          },
+          "behavior": {
+            "onTrigger": "drag-part",
+            "animation": "snap",
+            "stateChange": "head-placed"
+          },
+          "bindKnowledgePoint": "S1",
+          "stage": "L1"
+        },
+        {
+          "elementId": "safety-p02-hand",
+          "type": "body-part",
+          "label": {
+            "zh": "手",
+            "en": "Hand"
+          },
+          "anchor": {
+            "x": 0.72,
+            "y": 0.5
+          },
+          "hitArea": {
+            "shape": "circle",
+            "radius": 0.06
+          },
+          "behavior": {
+            "onTrigger": "drag-part",
+            "animation": "snap",
+            "stateChange": "hand-placed"
+          },
+          "bindKnowledgePoint": "S1",
+          "stage": "L1"
+        },
+        {
+          "elementId": "safety-p02-foot",
+          "type": "body-part",
+          "label": {
+            "zh": "脚",
+            "en": "Foot"
+          },
+          "anchor": {
+            "x": 0.5,
+            "y": 0.8
+          },
+          "hitArea": {
+            "shape": "circle",
+            "radius": 0.06
+          },
+          "behavior": {
+            "onTrigger": "drag-part",
+            "animation": "snap",
+            "stateChange": "foot-placed"
+          },
+          "bindKnowledgePoint": "S1",
+          "stage": "L1"
+        }
+      ],
+      "audio": {
+        "zh-CN": {
+          "text": "拼一拼，说一说。",
+          "src": "/audio/safety/my-body-my-choice/p02.zh.mp3",
+          "review": "pending"
+        },
+        "en-US": {
+          "text": "Put it together and name it.",
+          "src": "/audio/safety/my-body-my-choice/p02.en.mp3",
+          "review": "pending"
+        }
+      },
+      "interaction": {
+        "interactionId": "safety-body-p02",
+        "type": "body-puzzle",
+        "stage": "L1",
+        "autoPlay": true,
+        "prompt": {
+          "zh": "拼一拼，说一说。",
+          "en": "Put it together and name it."
+        },
+        "task": {
+          "description": {
+            "zh": "把身体部位放回原位",
+            "en": "Put the body parts back"
+          },
+          "mode": "drag",
+          "target": 3,
+          "acceptAnyOrder": true
+        },
+        "success": {
+          "zh": "拼好啦，真棒。",
+          "en": "All together. Well done."
+        },
+        "retry": {
+          "zh": "慢慢来，再放一次。",
+          "en": "Slowly, place it again."
+        },
+        "records": [
+          "drag-complete",
+          "name-part"
+        ]
+      },
+      "quiz": {
+        "quizId": "safety-body-p02-quiz",
+        "title": {
+          "zh": "做一做",
+          "en": "Let's Do It"
+        },
+        "scope": "page",
+        "scoring": "none",
+        "allowRetry": true,
+        "items": [
+          {
+            "itemId": "q1",
+            "type": "action",
+            "question": {
+              "zh": "指一指你的小手。",
+              "en": "Point to your hand."
+            },
+            "feedback": {
+              "correct": {
+                "zh": "找到小手啦。",
+                "en": "You found your hand."
+              },
+              "retry": {
+                "zh": "慢慢找，再试一次。",
+                "en": "Slowly, try again."
+              }
+            },
+            "scoring": "none"
+          }
+        ]
+      },
+      "feedback": {
+        "type": "sticker",
+        "sticker": {
+          "zh": "勇气贴纸",
+          "en": "Courage sticker"
+        }
+      },
+      "text": {
+        "zh": "拼一拼，说一说。",
+        "en": "Put it together and name it."
+      },
+      "explanation": {
+        "zh": "只命名部位，不解释器官功能。",
+        "en": "Name the parts only; do not explain organs."
+      },
+      "audit": {
+        "status": "待人工审核",
+        "flags": [
+          "S1",
+          "R2"
+        ],
+        "note": "本页文案与图示均为占位稿，须经儿童保护顾问、教研与法务审核（R1–R10）后方可上线。"
+      }
+    },
+    {
+      "pageId": "p03",
+      "pageNumber": 5,
+      "pageType": "content",
+      "title": {
+        "zh": "小泳衣",
+        "en": "The Little Swimsuit",
+        "i18nKey": "safety.body.p03.title",
+        "enReview": "pending"
+      },
+      "knowledgePoint": {
+        "id": "S2",
+        "level": "L1",
+        "name": {
+          "zh": "隐私部位（泳衣遮住的地方）",
+          "en": "Private parts covered by a swimsuit"
+        }
+      },
+      "pageImage": {
+        "src": "/content/books/safety/my-body-my-choice/p03.webp",
+        "alt": {
+          "zh": "小泳衣",
+          "en": "The Little Swimsuit"
+        }
+      },
+      "elements": [
+        {
+          "elementId": "safety-p03-swimsuit",
+          "type": "swimsuit",
+          "label": {
+            "zh": "小泳衣",
+            "en": "Swimsuit"
+          },
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "hitArea": {
+            "shape": "rect",
+            "w": 0.24,
+            "h": 0.2
+          },
+          "behavior": {
+            "onTrigger": "highlight-private",
+            "animation": "soft-glow",
+            "stateChange": "private-highlighted",
+            "revealsText": true
+          },
+          "bindKnowledgePoint": "S2",
+          "stage": "L1"
+        }
+      ],
+      "audio": {
+        "zh-CN": {
+          "text": "泳衣遮住的地方，要保护好。",
+          "src": "/audio/safety/my-body-my-choice/p03.zh.mp3",
+          "review": "pending"
+        },
+        "en-US": {
+          "text": "The parts under a swimsuit are private.",
+          "src": "/audio/safety/my-body-my-choice/p03.en.mp3",
+          "review": "pending"
+        }
+      },
+      "interaction": {
+        "interactionId": "safety-body-p03",
+        "type": "privacy-highlight",
+        "stage": "L1",
+        "autoPlay": true,
+        "prompt": {
+          "zh": "看看小泳衣。",
+          "en": "Look at the swimsuit."
+        },
+        "task": null,
+        "success": {
+          "zh": "泳衣遮住的地方，要保护好。",
+          "en": "The parts under it are private."
+        },
+        "retry": null,
+        "records": [
+          "observe"
+        ]
+      },
+      "quiz": {
+        "quizId": "safety-body-p03-quiz",
+        "title": {
+          "zh": "想一想",
+          "en": "Think About It"
+        },
+        "scope": "page",
+        "scoring": "none",
+        "allowRetry": true,
+        "items": [
+          {
+            "itemId": "q1",
+            "type": "single-choice",
+            "question": {
+              "zh": "泳衣遮住的地方，可以随便给别人看吗？",
+              "en": "May others see the parts under your swimsuit?"
+            },
+            "feedback": {
+              "correct": {
+                "zh": "对，要保护好。",
+                "en": "Right. Keep them private."
+              },
+              "retry": {
+                "zh": "我们再说一次：这是隐私部位。",
+                "en": "Let's say it again: these parts are private."
+              }
+            },
+            "scoring": "none",
+            "options": [
+              {
+                "optionId": "a",
+                "label": {
+                  "zh": "不可以",
+                  "en": "No"
+                },
+                "correct": true
+              },
+              {
+                "optionId": "b",
+                "label": {
+                  "zh": "可以",
+                  "en": "Yes"
+                },
+                "correct": false
+              }
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "type": "sticker",
+        "sticker": {
+          "zh": "勇气贴纸",
+          "en": "Courage sticker"
+        }
+      },
+      "text": {
+        "zh": "泳衣遮住的地方，要保护好。",
+        "en": "The parts under a swimsuit are private."
+      },
+      "explanation": {
+        "zh": "只用“泳衣遮住的地方”，不解释生殖功能。",
+        "en": "Use only 'the parts under a swimsuit'; do not explain reproduction."
+      },
+      "audit": {
+        "status": "待人工审核",
+        "flags": [
+          "S2",
+          "R1",
+          "R2"
+        ],
+        "note": "本页文案与图示均为占位稿，须经儿童保护顾问、教研与法务审核（R1–R10）后方可上线。"
+      }
+    },
+    {
+      "pageId": "p04",
+      "pageNumber": 6,
+      "pageType": "content",
+      "title": {
+        "zh": "小泳衣穿穿",
+        "en": "Dress the Swimsuit",
+        "i18nKey": "safety.body.p04.title",
+        "enReview": "pending"
+      },
+      "knowledgePoint": {
+        "id": "S2",
+        "level": "L1",
+        "name": {
+          "zh": "隐私部位（泳衣遮住的地方）",
+          "en": "Private parts covered by a swimsuit"
+        }
+      },
+      "pageImage": {
+        "src": "/content/books/safety/my-body-my-choice/p04.webp",
+        "alt": {
+          "zh": "小泳衣穿穿",
+          "en": "Dress the Swimsuit"
+        }
+      },
+      "elements": [
+        {
+          "elementId": "safety-p04-swimsuit",
+          "type": "swimsuit",
+          "label": {
+            "zh": "小泳衣",
+            "en": "Swimsuit"
+          },
+          "anchor": {
+            "x": 0.75,
+            "y": 0.7
+          },
+          "hitArea": {
+            "shape": "rect",
+            "w": 0.16,
+            "h": 0.12
+          },
+          "behavior": {
+            "onTrigger": "drag-piece",
+            "animation": "drag",
+            "stateChange": "piece-dragged"
+          },
+          "bindKnowledgePoint": "S2",
+          "stage": "L1"
+        },
+        {
+          "elementId": "safety-p04-bear",
+          "type": "body-part",
+          "label": {
+            "zh": "小熊",
+            "en": "Little bear"
+          },
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "hitArea": {
+            "shape": "circle",
+            "radius": 0.12
+          },
+          "behavior": {
+            "onTrigger": "drop-target",
+            "animation": "dress",
+            "stateChange": "dressed"
+          },
+          "bindKnowledgePoint": "S2",
+          "stage": "L1"
+        }
+      ],
+      "audio": {
+        "zh-CN": {
+          "text": "给小熊穿上小泳衣。",
+          "src": "/audio/safety/my-body-my-choice/p04.zh.mp3",
+          "review": "pending"
+        },
+        "en-US": {
+          "text": "Put the swimsuit on the bear.",
+          "src": "/audio/safety/my-body-my-choice/p04.en.mp3",
+          "review": "pending"
+        }
+      },
+      "interaction": {
+        "interactionId": "safety-body-p04",
+        "type": "swimsuit-dress",
+        "stage": "L1",
+        "autoPlay": true,
+        "prompt": {
+          "zh": "给小熊穿上小泳衣。",
+          "en": "Put the swimsuit on the bear."
+        },
+        "task": null,
+        "success": {
+          "zh": "穿好啦。",
+          "en": "All dressed."
+        },
+        "retry": {
+          "zh": "再拖一次试试。",
+          "en": "Drag it again."
+        },
+        "records": [
+          "drag-complete"
+        ]
+      },
+      "quiz": {
+        "quizId": "safety-body-p04-quiz",
+        "title": {
+          "zh": "做一做",
+          "en": "Let's Do It"
+        },
+        "scope": "page",
+        "scoring": "none",
+        "allowRetry": true,
+        "items": [
+          {
+            "itemId": "q1",
+            "type": "action",
+            "question": {
+              "zh": "把小泳衣拖到小熊身上。",
+              "en": "Drag the swimsuit onto the bear."
+            },
+            "feedback": {
+              "correct": {
+                "zh": "穿好啦。",
+                "en": "All dressed."
+              },
+              "retry": {
+                "zh": "再拖一次试试。",
+                "en": "Drag it again."
+              }
+            },
+            "scoring": "none"
+          }
+        ]
+      },
+      "feedback": {
+        "type": "sticker",
+        "sticker": {
+          "zh": "勇气贴纸",
+          "en": "Courage sticker"
+        }
+      },
+      "text": {
+        "zh": "给小熊穿上小泳衣。",
+        "en": "Put the swimsuit on the bear."
+      },
+      "explanation": {
+        "zh": "中性卡通角色，不写实、不裸露。",
+        "en": "Neutral cartoon character; not realistic, not nude."
+      },
+      "audit": {
+        "status": "待人工审核",
+        "flags": [
+          "S2",
+          "R1",
+          "R2"
+        ],
+        "note": "本页文案与图示均为占位稿，须经儿童保护顾问、教研与法务审核（R1–R10）后方可上线。"
+      }
+    },
+    {
+      "pageId": "p05",
+      "pageNumber": 7,
+      "pageType": "content",
+      "title": {
+        "zh": "我的身体属于我",
+        "en": "My Body Belongs to Me",
+        "i18nKey": "safety.body.p05.title",
+        "enReview": "pending"
+      },
+      "knowledgePoint": {
+        "id": "S3",
+        "level": "L2",
+        "name": {
+          "zh": "身体自主权",
+          "en": "Body autonomy"
+        }
+      },
+      "pageImage": {
+        "src": "/content/books/safety/my-body-my-choice/p05.webp",
+        "alt": {
+          "zh": "我的身体属于我",
+          "en": "My Body Belongs to Me"
+        }
+      },
+      "elements": [
+        {
+          "elementId": "safety-p05-heart",
+          "type": "tap-hotspot",
+          "label": {
+            "zh": "我的身体",
+            "en": "My body"
+          },
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "hitArea": {
+            "shape": "circle",
+            "radius": 0.14
+          },
+          "behavior": {
+            "onTrigger": "affirm",
+            "animation": "warm-glow",
+            "stateChange": "affirmed",
+            "revealsText": true
+          },
+          "bindKnowledgePoint": "S3",
+          "stage": "L2"
+        }
+      ],
+      "audio": {
+        "zh-CN": {
+          "text": "这是我的身体。",
+          "src": "/audio/safety/my-body-my-choice/p05.zh.mp3",
+          "review": "pending"
+        },
+        "en-US": {
+          "text": "This is my body.",
+          "src": "/audio/safety/my-body-my-choice/p05.en.mp3",
+          "review": "pending"
+        }
+      },
+      "interaction": {
+        "interactionId": "safety-body-p05",
+        "type": "ownership-affirm",
+        "stage": "L2",
+        "autoPlay": true,
+        "prompt": {
+          "zh": "拍拍自己，说一说。",
+          "en": "Pat yourself and say it."
+        },
+        "task": null,
+        "success": {
+          "zh": "这是我的身体。",
+          "en": "This is my body."
+        },
+        "retry": null,
+        "records": [
+          "affirm-count"
+        ]
+      },
+      "quiz": {
+        "quizId": "safety-body-p05-quiz",
+        "title": {
+          "zh": "想一想",
+          "en": "Think About It"
+        },
+        "scope": "page",
+        "scoring": "none",
+        "allowRetry": true,
+        "items": [
+          {
+            "itemId": "q1",
+            "type": "single-choice",
+            "question": {
+              "zh": "你的身体属于谁？",
+              "en": "Whose body is it?"
+            },
+            "feedback": {
+              "correct": {
+                "zh": "对，你的身体属于你。",
+                "en": "Right. Your body belongs to you."
+              },
+              "retry": {
+                "zh": "再说一次：这是我的身体。",
+                "en": "Say it again: this is my body."
+              }
+            },
+            "scoring": "none",
+            "options": [
+              {
+                "optionId": "a",
+                "label": {
+                  "zh": "我自己",
+                  "en": "Mine"
+                },
+                "correct": true
+              },
+              {
+                "optionId": "b",
+                "label": {
+                  "zh": "别人",
+                  "en": "Someone else"
+                },
+                "correct": false
+              }
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "type": "sticker",
+        "sticker": {
+          "zh": "勇气贴纸",
+          "en": "Courage sticker"
+        }
+      },
+      "text": {
+        "zh": "这是我的身体。",
+        "en": "This is my body."
+      },
+      "explanation": {
+        "zh": "温暖、正向，不羞耻化身体。",
+        "en": "Warm and positive; never shame the body."
+      },
+      "audit": {
+        "status": "待人工审核",
+        "flags": [
+          "S3",
+          "R6"
+        ],
+        "note": "本页文案与图示均为占位稿，须经儿童保护顾问、教研与法务审核（R1–R10）后方可上线。"
+      }
+    },
+    {
+      "pageId": "p06",
+      "pageNumber": 8,
+      "pageType": "content",
+      "title": {
+        "zh": "边界泡泡",
+        "en": "Boundary Bubbles",
+        "i18nKey": "safety.body.p06.title",
+        "enReview": "pending"
+      },
+      "knowledgePoint": {
+        "id": "S3",
+        "level": "L2",
+        "name": {
+          "zh": "身体自主权",
+          "en": "Body autonomy"
+        }
+      },
+      "pageImage": {
+        "src": "/content/books/safety/my-body-my-choice/p06.webp",
+        "alt": {
+          "zh": "边界泡泡",
+          "en": "Boundary Bubbles"
+        }
+      },
+      "elements": [
+        {
+          "elementId": "safety-p06-bubble",
+          "type": "bubble",
+          "label": {
+            "zh": "安全泡泡",
+            "en": "Safety bubble"
+          },
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "hitArea": {
+            "shape": "circle",
+            "radius": 0.2
+          },
+          "behavior": {
+            "onTrigger": "choose-yes-no",
+            "animation": "bubble-pulse",
+            "stateChange": "bubble-on",
+            "revealsText": true
+          },
+          "bindKnowledgePoint": "S3",
+          "stage": "L2"
+        },
+        {
+          "elementId": "safety-p06-yes",
+          "type": "choice",
+          "label": {
+            "zh": "可以",
+            "en": "Yes"
+          },
+          "anchor": {
+            "x": 0.32,
+            "y": 0.78
+          },
+          "hitArea": {
+            "shape": "circle",
+            "radius": 0.06
+          },
+          "behavior": {
+            "onTrigger": "choose",
+            "stateChange": "chose-yes"
+          },
+          "bindKnowledgePoint": "S3",
+          "stage": "L2"
+        },
+        {
+          "elementId": "safety-p06-no",
+          "type": "choice",
+          "label": {
+            "zh": "不可以",
+            "en": "No"
+          },
+          "anchor": {
+            "x": 0.68,
+            "y": 0.78
+          },
+          "hitArea": {
+            "shape": "circle",
+            "radius": 0.06
+          },
+          "behavior": {
+            "onTrigger": "choose",
+            "stateChange": "chose-no"
+          },
+          "bindKnowledgePoint": "S3",
+          "stage": "L2"
+        }
+      ],
+      "audio": {
+        "zh-CN": {
+          "text": "你可以说可以，也可以说不。",
+          "src": "/audio/safety/my-body-my-choice/p06.zh.mp3",
+          "review": "pending"
+        },
+        "en-US": {
+          "text": "You can say yes, and you can say no.",
+          "src": "/audio/safety/my-body-my-choice/p06.en.mp3",
+          "review": "pending"
+        }
+      },
+      "interaction": {
+        "interactionId": "safety-body-p06",
+        "type": "boundary-bubble",
+        "stage": "L2",
+        "autoPlay": true,
+        "prompt": {
+          "zh": "你可以说可以，也可以说不。",
+          "en": "You can say yes, and you can say no."
+        },
+        "task": null,
+        "success": {
+          "zh": "你的感觉很重要。",
+          "en": "Your feelings matter."
+        },
+        "retry": null,
+        "records": [
+          "choice-made"
+        ]
+      },
+      "quiz": {
+        "quizId": "safety-body-p06-quiz",
+        "title": {
+          "zh": "想一想",
+          "en": "Think About It"
+        },
+        "scope": "page",
+        "scoring": "none",
+        "allowRetry": true,
+        "items": [
+          {
+            "itemId": "q1",
+            "type": "single-choice",
+            "question": {
+              "zh": "不想被抱抱时，可以怎么说？",
+              "en": "If you do not want a hug, what can you say?"
+            },
+            "feedback": {
+              "correct": {
+                "zh": "说出来，很好。",
+                "en": "It is good to say it."
+              },
+              "retry": {
+                "zh": "我们再聊一次，没关系。",
+                "en": "Let's talk again. It is okay."
+              }
+            },
+            "scoring": "none",
+            "options": [
+              {
+                "optionId": "a",
+                "label": {
+                  "zh": "我现在不想",
+                  "en": "Not right now"
+                },
+                "correct": true
+              },
+              {
+                "optionId": "b",
+                "label": {
+                  "zh": "我忍着不说",
+                  "en": "I keep quiet"
+                },
+                "correct": false
+              }
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "type": "sticker",
+        "sticker": {
+          "zh": "勇气贴纸",
+          "en": "Courage sticker"
+        }
+      },
+      "text": {
+        "zh": "你可以说可以，也可以说不。",
+        "en": "You can say yes, and you can say no."
+      },
+      "explanation": {
+        "zh": "可以同意，也可以拒绝。",
+        "en": "You can say yes, and you can say no."
+      },
+      "audit": {
+        "status": "待人工审核",
+        "flags": [
+          "S3",
+          "R6"
+        ],
+        "note": "本页文案与图示均为占位稿，须经儿童保护顾问、教研与法务审核（R1–R10）后方可上线。"
+      }
+    },
+    {
+      "pageId": "p07",
+      "pageNumber": 9,
+      "pageType": "content",
+      "title": {
+        "zh": "温暖的抱抱",
+        "en": "A Warm Hug",
+        "i18nKey": "safety.body.p07.title",
+        "enReview": "pending"
+      },
+      "knowledgePoint": null,
+      "pageImage": {
+        "src": "/content/books/safety/my-body-my-choice/p07.webp",
+        "alt": {
+          "zh": "温暖的抱抱",
+          "en": "A Warm Hug"
+        }
+      },
+      "elements": [
+        {
+          "elementId": "safety-p07-bubble",
+          "type": "bubble",
+          "label": {
+            "zh": "温暖泡泡",
+            "en": "Warm bubble"
+          },
+          "anchor": {
+            "x": 0.5,
+            "y": 0.55
+          },
+          "hitArea": {
+            "shape": "circle",
+            "radius": 0.18
+          },
+          "behavior": {
+            "onTrigger": "light-bubble",
+            "animation": "bubble-glow",
+            "stateChange": "warm-lit",
+            "revealsText": true
+          },
+          "stage": "L1"
+        }
+      ],
+      "audio": {
+        "zh-CN": {
+          "text": "抱抱小熊，暖暖的。",
+          "src": "/audio/safety/my-body-my-choice/p07.zh.mp3",
+          "review": "pending"
+        },
+        "en-US": {
+          "text": "A warm hug with the bear.",
+          "src": "/audio/safety/my-body-my-choice/p07.en.mp3",
+          "review": "pending"
+        }
+      },
+      "interaction": {
+        "interactionId": "safety-body-p07",
+        "type": "bubble-light",
+        "stage": "L1",
+        "autoPlay": true,
+        "prompt": {
+          "zh": "点亮温暖泡泡。",
+          "en": "Light the warm bubble."
+        },
+        "task": null,
+        "success": {
+          "zh": "暖暖的，很安全。",
+          "en": "Warm and safe."
+        },
+        "retry": null,
+        "records": [
+          "tap-count"
+        ]
+      },
+      "quiz": null,
+      "feedback": {
+        "type": "sticker",
+        "sticker": {
+          "zh": "温暖贴纸",
+          "en": "Warm sticker"
+        }
+      },
+      "text": {
+        "zh": "抱抱小熊，暖暖的。",
+        "en": "A warm hug with the bear."
+      },
+      "explanation": {
+        "zh": "情绪缓冲页，回到安全温暖的场景。",
+        "en": "A buffer page: return to a safe, warm scene."
+      },
+      "audit": {
+        "status": "待人工审核",
+        "flags": [
+          "R2",
+          "R3"
+        ],
+        "note": "本页文案与图示均为占位稿，须经儿童保护顾问、教研与法务审核（R1–R10）后方可上线。"
+      }
+    },
+    {
+      "pageId": "p08",
+      "pageNumber": 10,
+      "pageType": "content",
+      "title": {
+        "zh": "和爸爸妈妈聊聊",
+        "en": "Talk with Mom and Dad",
+        "i18nKey": "safety.body.p08.title",
+        "enReview": "pending"
+      },
+      "knowledgePoint": null,
+      "pageImage": {
+        "src": "/content/books/safety/my-body-my-choice/p08.webp",
+        "alt": {
+          "zh": "和爸爸妈妈聊聊",
+          "en": "Talk with Mom and Dad"
+        }
+      },
+      "elements": [
+        {
+          "elementId": "safety-p08-card",
+          "type": "parent-card",
+          "label": {
+            "zh": "亲子对话卡",
+            "en": "Parent talk card"
+          },
+          "anchor": {
+            "x": 0.5,
+            "y": 0.55
+          },
+          "hitArea": {
+            "shape": "rect",
+            "w": 0.4,
+            "h": 0.28
+          },
+          "behavior": {
+            "onTrigger": "open-parent-card",
+            "animation": "card-flip",
+            "revealsText": true
+          },
+          "stage": "L1"
+        }
+      ],
+      "audio": {
+        "zh-CN": {
+          "text": "和爸爸妈妈聊一聊今天。",
+          "src": "/audio/safety/my-body-my-choice/p08.zh.mp3",
+          "review": "pending"
+        },
+        "en-US": {
+          "text": "Talk with Mom and Dad about today.",
+          "src": "/audio/safety/my-body-my-choice/p08.en.mp3",
+          "review": "pending"
+        }
+      },
+      "interaction": {
+        "interactionId": "safety-body-p08",
+        "type": "parent-dialogue-card",
+        "stage": "L1",
+        "autoPlay": false,
+        "prompt": {
+          "zh": "和爸爸妈妈聊一聊今天。",
+          "en": "Talk with Mom and Dad about today."
+        },
+        "task": null,
+        "success": {
+          "zh": "说出来，会更安心。",
+          "en": "Talking helps you feel safe."
+        },
+        "retry": null,
+        "records": [
+          "parent-talk"
+        ]
+      },
+      "quiz": null,
+      "feedback": {
+        "type": "sticker",
+        "sticker": {
+          "zh": "对话卡",
+          "en": "Talk card"
+        }
+      },
+      "text": {
+        "zh": "和爸爸妈妈聊一聊今天。",
+        "en": "Talk with Mom and Dad about today."
+      },
+      "explanation": {
+        "zh": "家长对话引导页，不计入新知识点。",
+        "en": "A parent-led talk page; no new knowledge point."
+      },
+      "audit": {
+        "status": "待人工审核",
+        "flags": [
+          "R3",
+          "R4",
+          "R7"
+        ],
+        "note": "本页文案与图示均为占位稿，须经儿童保护顾问、教研与法务审核（R1–R10）后方可上线。"
+      },
+      "notes": [
+        "亲子对话卡不要求儿童保守秘密，不归因、不恐吓。",
+        "家长对话卡提示（待 R3/R4 审核）：不舒服时，可以告诉爸爸妈妈或可信任的大人；这是求助的第一步。"
+      ]
+    },
+    {
+      "pageId": "back-cover",
+      "pageNumber": 11,
+      "pageType": "back-cover",
+      "title": {
+        "zh": "勇气徽章",
+        "en": "Courage Badge",
+        "i18nKey": "safety.body.back.title",
+        "enReview": "pending"
+      },
+      "knowledgePoint": null,
+      "pageImage": {
+        "src": "/content/books/safety/my-body-my-choice/back-cover.webp",
+        "alt": {
+          "zh": "勇气徽章",
+          "en": "Courage Badge"
+        }
+      },
+      "elements": [],
+      "audio": {
+        "zh-CN": {
+          "text": "收下勇气徽章。",
+          "src": "/audio/safety/my-body-my-choice/back-cover.zh.mp3",
+          "review": "pending"
+        },
+        "en-US": {
+          "text": "Take the courage badge.",
+          "src": "/audio/safety/my-body-my-choice/back-cover.en.mp3",
+          "review": "pending"
+        }
+      },
+      "interaction": {
+        "interactionId": "safety-body-back",
+        "type": "sticker-stamp",
+        "stage": "L0",
+        "autoPlay": false,
+        "prompt": {
+          "zh": "收下勇气徽章。",
+          "en": "Take the courage badge."
+        },
+        "task": null,
+        "success": {
+          "zh": "今天聊得很棒。",
+          "en": "A good talk today."
+        },
+        "retry": null,
+        "records": [
+          "sticker-earned"
+        ]
+      },
+      "quiz": null,
+      "feedback": {
+        "type": "sticker",
+        "sticker": {
+          "zh": "勇气徽章",
+          "en": "Courage badge"
+        }
+      },
+      "text": {
+        "zh": "收下勇气徽章。",
+        "en": "Take the courage badge."
+      },
+      "audit": {
+        "status": "待人工审核",
+        "flags": [
+          "R2"
+        ],
+        "note": "本页文案与图示均为占位稿，须经儿童保护顾问、教研与法务审核（R1–R10）后方可上线。"
+      }
+    }
+  ],
+  "reviewGate": {
+    "requiredApprovals": [
+      "R1 隐私部位用词",
+      "R2 图示尺度",
+      "R3 好的/不好的接触框架",
+      "R4 秘密的分类表述",
+      "R5 求助电话与流程",
+      "R6 同意概念",
+      "R7 家庭情境",
+      "R8 特殊需要适配",
+      "R9 本地求助资源链接",
+      "R10 双语敏感词"
+    ],
+    "status": "pending：R1–R6 未签字，禁止正式话术与上线",
+    "productionDisplay": "placeholder",
+    "placeholderText": {
+      "zh": "内容审核中，暂以占位方式展示。",
+      "en": "Under review. Placeholder only."
+    }
+  },
+  "audit": {
+    "status": "待人工审核",
+    "flags": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R7",
+      "R8",
+      "R9",
+      "R10"
+    ],
+    "items": [
+      "隐私部位用词（R1）",
+      "图示尺度（R2）",
+      "好的/不好的接触框架（R3）",
+      "秘密的分类表述（R4）",
+      "求助电话与流程（R5）",
+      "同意概念（R6）",
+      "家庭情境（R7）",
+      "特殊需要适配（R8）",
+      "本地求助资源链接（R9）",
+      "双语敏感词（R10）"
+    ],
+    "note": "全书 11 页逐页标注「待人工审核」；本内容包仅用于验证结构与交互，不进入正式话术制作。"
+  },
+  "sources": [
+    "product/wonderland-prd.md",
+    "product/book-content-specs.md",
+    "content/wonderland-knowledge-outline.md"
+  ],
+  "notes": [
+    "8 页内容 = 6 页知识点页 + p07 情绪缓冲页 + p08 家长对话页。",
+    "所有角色为中性、非写实卡通形象；不出现成年人逼近、拉扯、封闭空间。",
+    "不设置答错失败；错误选项只显示“这样做可能会更安全”。"
+  ]
+}
