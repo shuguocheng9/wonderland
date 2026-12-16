@@ -99,23 +99,26 @@
 ## 4. 实测验证（headless Chrome + SwiftShader，dpr 1）
 
 命令：`npx vite preview` + Puppeteer（`/opt/google/chrome/chrome`），流程：首页 → 进门 → 学古诗 → 选《静夜思》→ 开卷 → 翻页 → 翻回 → 合书。
-截图：`/workspace/evidence-v8/`（`desktop-*`、`mobile-*`、`flip-mid-*`）。
+本机截图：`/workspace/evidence-v8/desktop-*.png` / `mobile-*.png`；线上截图：`live-*.png`；原始数据：`*-report.json`。
 
 ### 4.1 控制台与网络
-| 视口 | console error/warning | 失败请求 (requestfailed) | HTTP ≥400 |
-|---|---|---|---|
-| 1600×900 | **0** | **0** | **0** |
-| 390×844 | **0** | **0** | **0** |
+| 环境 | 视口 | console error/warning | 失败请求 | HTTP ≥400 |
+|---|---|---|---|---|
+| 本地 preview | 1600×900 | **0** | **0** | **0** |
+| 本地 preview | 390×844 | **0** | **0** | **0** |
+| 线上 Pages | 1600×900 | **0** | **0** | **0** |
 
-（四张图在 Pages 上均 200；构建产物已包含 `assets/wonderland/*.png`。）
+四张图在 `https://shuguocheng9.github.io/wonderland/assets/wonderland/` 均 `200`，且 `Content-Length`
+与原始字节完全一致（2,545,230 / 2,221,080 / 3,250,564 / 2,793,598）。
 
 ### 4.2 画面
-- `desktop-03-category-shelf.png`：底图整面书柜生效，4 本 3D 书站在壁龛层板线上，书底有接触阴影与背后的柔影；
+- `desktop-03-category-shelf.png` / `live-02-category-shelf.png`：底图整面书柜生效，4 本 3D 书站在壁龛层板线上，书底有接触阴影与背后的柔影；
 - `desktop-04-reading-closed.png`：封面 = 墨绿皮革 + 烫金框 + 金月铃兰 + 动态书名「静夜思」，书本贴桌、有接触阴影；
-- `desktop-05-reading-open.png`：开卷纸面占宽 81.2%，桌面底图与书本透视一致，页面四周无矩形贴片边；
-- `desktop-06-page-2.png`：立体纸艺页，整页纸艺随书页翻转，底图与投影仍在；
+- `live-03-reading-closed.png`：封面开启中间帧（封面板立起），底图与投影同时在场；
+- `desktop-05-reading-open.png` / `live-04-reading-open.png`：开卷纸面占宽 81.2%，桌面底图与书本透视一致，页面四周无矩形贴片边；
+- `desktop-06-page-2.png` / `live-05-page-2.png`：立体纸艺页，整页纸艺随书页翻转，底图与投影仍在；
 - `flip-mid-1.png`：翻页中间帧（右页带着纸艺立起约 70°），未见与桌面/另一页穿插；
-- `desktop-08-back-to-shelf.png`：合书后回到分类页，4 本书全部归位、底图切回 01-shelf。
+- `desktop-08-back-to-shelf.png` / `mobile-08-back-to-shelf.png`：合书后回到分类页，4 本书全部归位、底图切回 01-shelf。
 
 ### 4.3 性能（只代表软件光栅，不代表真机）
 | 状态 | draw calls | triangles | textures | programs | 说明 |
@@ -124,8 +127,18 @@
 | 阅读（合卷/开卷） | 28 | 23,100 | 20 | 36 | 阴影接收面 +1 |
 | 立体纸艺页 | 337 | 44,734 | 25 | 42 | 纸艺对象多，沿用 v7 |
 
-帧率：`requestAnimationFrame` 3 秒采样只有 3–14 帧（0.7–4.5 fps），因为本机是 **SwiftShader 软件光栅**；
+帧率：`requestAnimationFrame` 3 秒采样只有 3–15 帧（0.7–4.5 fps），因为本机是 **SwiftShader 软件光栅**；
 **不能作为真机 / 移动端性能结论**，真机帧率仍需在目标机型复测（与 v7 的说明一致）。
+
+### 4.4 线上部署验证（含受限网络的说明）
+- `main`：源码（含 `DELIVERY-V8.md`、`ASSET-STATUS.json`）；`gh-pages`：构建产物（含 `.nojekyll`）；
+- 线上 `index.html` 引用的 JS 哈希 `index-DdSTjaG9.js` 与本机构建一致，SHA-256 `50a62000…5b09521` 与
+  `raw.githubusercontent.com/.../gh-pages/…` 逐字节一致；
+- 四张图在 `gh-pages` 分支上的 SHA-256 与上表完全相同（已用 raw 直链核对）；
+- 线上渲染验证用的那份页面：HTML 实时取自 `https://shuguocheng9.github.io/wonderland/`，
+  JS/CSS/图片由 Puppeteer 从本机 `dist`（与线上同哈希）应答——因为本容器到 github.io 的下行只有约 **1.7 KB/s**
+  （实测 458 KB 用了 259 s、1.5 MB 用了 816 s），11 MB 美术按原速要下十几分钟以上，无法在单次会话内跑完。
+  页面代码、DOM、WebGL 全部按线上版本执行，只有静态资源传输走了本地磁盘。**这一点如实说明，不当作“全链路公网测速”。**
 
 ---
 
@@ -150,3 +163,8 @@
    这是 v7 既有的响应式布局，属于前端工程师的 UI 范围，未改。
 5. **真机性能未测**：只有 SwiftShader 软件光栅数据；阴影接收面在低端机上的开销需目标机型复测（降级路径 `?quality=low` 已保留）。
 6. **04 未做色调微调**：对照取色后判断冷暖关系已一致，故未强行调色；若美术要求更贴近 04 的奶油高光，可再迭代纸艺材质。
+7. **包体变大**：四张图原字节共 10.81 MB（01 2.43MB / 02 2.12MB / 03 3.10MB / 04 2.66MB），其中 04 只作参照、
+   运行期从不请求，但仍随构建产物上传到 Pages。按要求「保留原始字节、不压缩」，没有转 WebP/AVIF；
+   若允许生成压缩副本，建议补一套 1600px WebP（约可降到 1MB 以内）作为弱网降级。
+8. **弱网时序**：官方底图改成「进分类页才拉 01-shelf、选中绘本才拉 02-desk」，避免 11MB 阻塞进门；
+   代价是极慢网络下分类页会先出现 3D 书、底图随后淡入（本机 1.7KB/s 环境里可见，正常宽带不可感知）。
